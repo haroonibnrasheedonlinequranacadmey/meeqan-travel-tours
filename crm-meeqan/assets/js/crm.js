@@ -80,7 +80,7 @@ function toast(msg,error=false){
 function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
-  if(role()==="staff")return page!=="staff" && page!=="expenses";
+  if(role()==="staff")return !["staff","expenses","supplier-transactions"].includes(page);
   if(role()==="accounts")return ["dashboard","overview","payments","suppliers","quotations","invoices","expenses","supplier-transactions","reports"].includes(page);
   return false;
 }
