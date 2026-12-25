@@ -53,6 +53,8 @@ Deno.serve(async (req: Request) => {
 
   const userId = String(body.user_id || "").trim();
   const customerId = String(body.customer_id || "").trim();
+  const bookingId = String(body.booking_id || "").trim();
+  const expiry = body.expires_at ? new Date(String(body.expires_at)) : null;
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   if (!uuid.test(userId) || !uuid.test(customerId) || (bookingId && !uuid.test(bookingId))) {
     return json({ error: "A valid portal user ID and CRM customer ID are required." }, 400);
@@ -96,6 +98,9 @@ Deno.serve(async (req: Request) => {
   const { error: insertError } = await adminClient.from("customer_accounts").insert({
     user_id: userId,
     customer_id: customerId,
+    booking_id: bookingId || null,
+    expires_at: expiry.toISOString(),
+    status: "active",
   });
   if (insertError) {
     if (insertError.code === "23505") {
