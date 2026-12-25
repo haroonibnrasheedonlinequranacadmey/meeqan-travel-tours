@@ -19,7 +19,7 @@
   });
   root.innerHTML=items.map(function(x){
    const url='hotel-details.html?hotel='+encodeURIComponent(x.hotel.slug);
-   return '<article class="mee-gallery-card"><a href="'+url+'"><img src="'+esc(x.src)+'" alt="'+esc(x.hotel.name)+' hotel photograph '+(x.index+1)+'" loading="lazy"></a><div><span>'+esc(x.hotel.city)+' · HOTEL</span><h3><a href="'+url+'">'+esc(x.hotel.name)+'</a></h3><a class="mee-gallery-source" href="'+esc(x.hotel.photoSource||'https://meezabgroup.com/')+'" target="_blank" rel="noopener noreferrer">Photo source / property details ↗</a></div></article>';
+   return '<article class="mee-gallery-card"><a href="'+url+'" aria-label="Open '+esc(x.hotel.name)+' details on Meeqan"><img src="'+esc(x.src)+'" alt="'+esc(x.hotel.name)+' hotel photograph '+(x.index+1)+'" loading="lazy"></a><div><span>'+esc(x.hotel.city)+' · HOTEL</span><h3><a href="'+url+'">'+esc(x.hotel.name)+'</a></h3><a class="mee-gallery-source" href="'+url+'">View hotel details on Meeqan ↗</a></div></article>';
   }).join('')||'<p class="gallery-placeholder">No matching hotel photographs. Try another search.</p>';
   const count=document.getElementById('galleryCount');
   if(count)count.textContent=items.length+' property photographs · '+hotels.length+' hotel listings';
