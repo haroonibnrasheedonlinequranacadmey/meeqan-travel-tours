@@ -7,7 +7,7 @@ const CRM = {
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
-    ["suppliers","Suppliers"],["quotations","Quotations"],["invoices","Invoices"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
+    ["suppliers","Suppliers"],["vouchers","Voucher Management"],["quotations","Quotations"],["invoices","Invoices"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
   ]
 };
@@ -81,13 +81,13 @@ function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
   if(role()==="staff")return !["staff","expenses","supplier-transactions"].includes(page);
-  if(role()==="accounts")return ["dashboard","overview","payments","suppliers","quotations","invoices","expenses","supplier-transactions","reports"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","suppliers","vouchers","quotations","invoices","expenses","supplier-transactions","reports"].includes(page);
   return false;
 }
 function canWrite(page){
   const currentRole=role();
   if(page==="staff") return currentRole==="admin";
-  if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content","suppliers","quotations"].includes(page)) return ["admin","staff"].includes(currentRole);
+  if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content","suppliers","vouchers","quotations"].includes(page)) return ["admin","staff"].includes(currentRole);
   if(page==="invoices") return ["admin","staff","accounts"].includes(currentRole);
   if(page==="expenses" || page==="supplier-transactions") return ["admin","accounts"].includes(currentRole);
   if(page==="payments") return ["admin","accounts"].includes(currentRole);
@@ -381,6 +381,7 @@ async function initPage(){
   if(page==="notifications")return initNotifications();
   if(page==="reports")return initReports();
   if(page==="settings")return initSettings();
+  if(page==="vouchers")return initVoucherPage();
   return initCrud();
 }
 (async()=>{if(await enforceLogin()){if(document.body.dataset.page==="login")await initLogin();else{try{await initPage()}catch(e){toast(e.message||"Unable to load CRM.",true)}}}})();function setupLayout(){
@@ -633,3 +634,82 @@ async function initPage(){
   return initCrud();
 }
 (async()=>{if(await enforceLogin()){if(document.body.dataset.page==="login")await initLogin();else{try{await initPage()}catch(e){toast(e.message||"Unable to load CRM.",true)}}}})();
+
+
+async function initVoucherPage(){
+  const rowsEl=$("#voucher-rows"), form=$("#voucher-form"), modal=$("#voucher-modal");
+  let rows=[], customers=[], bookings=[];
+  const money=(n,cur)=>String(cur||"PKR")+" "+Number(n||0).toLocaleString("en-PK",{maximumFractionDigits:2});
+  const val=id=>$("#"+id)?.value?.trim()||"";
+  const set=(id,v)=>{const el=$("#"+id);if(el)el.value=v??""};
+  const customerSelect=$("#v-customer"), bookingSelect=$("#v-booking");
+  const fillOptions=()=>{
+    customerSelect.innerHTML='<option value="">Select customer (optional)</option>'+customers.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.full_name||x.name||"Customer")+' · '+esc(x.phone||"")+'</option>').join("");
+    bookingSelect.innerHTML='<option value="">No linked booking</option>'+bookings.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.booking_number||"Booking")+' · '+esc(x.customer||"")+' · '+esc(x.service_type||"")+'</option>').join("");
+  };
+  try{
+    const [cr,br,vr]=await Promise.all([
+      supabaseClient.from("customers").select("id,full_name,name,phone").order("created_at",{ascending:false}),
+      supabaseClient.from("bookings").select("id,booking_number,customer_id,customer,service_type,travel_date,return_date,passengers,total_amount,currency").order("created_at",{ascending:false}),
+      supabaseClient.from("vouchers").select("*").order("created_at",{ascending:false})
+    ]);
+    if(cr.error)throw cr.error;if(br.error)throw br.error;if(vr.error)throw vr.error;
+    customers=cr.data||[];bookings=br.data||[];rows=vr.data||[];
+    fillOptions();draw();
+  }catch(error){toast(error.message||"Unable to load vouchers.",true);return}
+  function draw(){
+    const q=(val("voucher-search")).toLowerCase();
+    const filtered=rows.filter(x=>[x.voucher_number,x.customer_name,x.customer_phone,x.voucher_type,x.destination,x.supplier_name,x.status].join(" ").toLowerCase().includes(q));
+    rowsEl.innerHTML=filtered.map(x=>'<tr><td><strong>'+esc(x.voucher_number)+'</strong><small style="display:block;color:#718096">Issued '+esc(x.issue_date||"")+'</small></td><td>'+esc(x.customer_name)+'<small style="display:block;color:#718096">'+esc(x.customer_phone||"")+'</small></td><td>'+esc(x.voucher_type)+'<small style="display:block;color:#718096">'+esc(x.service_name||"")+'</small></td><td>'+esc(x.destination||"—")+'</td><td>'+esc(x.start_date||"—")+(x.end_date?" → "+esc(x.end_date):"")+'</td><td>'+money(x.total_amount,x.currency)+'</td><td><span class="status '+esc(String(x.status).toLowerCase())+'">'+esc(x.status)+'</span></td><td><button class="btn" data-print="'+esc(x.id)+'">Print / PDF</button> <button class="btn" data-share="'+esc(x.id)+'">WhatsApp</button> '+(canWrite("vouchers")?'<button class="btn" data-edit="'+esc(x.id)+'">Edit</button> ':"")+(canDelete("vouchers")?'<button class="btn danger" data-delete="'+esc(x.id)+'">Delete</button>':"")+'</td></tr>').join("")||'<tr><td colspan="8" class="empty">No vouchers found. Create the first voucher using “Create Voucher”.</td></tr>';
+    $("#voucher-count").textContent=filtered.length+" voucher"+(filtered.length===1?"":"s");
+  }
+  function customerChanged(){
+    const c=customers.find(x=>x.id===val("v-customer"));
+    if(c){set("v-customer-name",c.full_name||c.name||"");set("v-phone",c.phone||"");}
+  }
+  function bookingChanged(){
+    const b=bookings.find(x=>x.id===val("v-booking"));if(!b)return;
+    if(b.customer_id){set("v-customer",b.customer_id);customerChanged();}
+    if(b.customer&&!val("v-customer-name"))set("v-customer-name",b.customer);
+    if(b.service_type){set("v-service",b.service_type);const type=b.service_type.toLowerCase();set("v-type",type.includes("flight")?"Flight/Ticket":type.includes("transport")?"Transport":type.includes("tour")?"Tour/Ziyarat":type.includes("hotel")?"Hotel":"Umrah Package");}
+    set("v-start",b.travel_date||"");set("v-end",b.return_date||"");set("v-guests",b.passengers||1);set("v-amount",b.total_amount||0);set("v-currency",b.currency||"PKR");
+  }
+  function openVoucher(x={}){
+    set("v-id",x.id||"");set("v-customer",x.customer_id||"");set("v-booking",x.booking_id||"");set("v-customer-name",x.customer_name||"");set("v-phone",x.customer_phone||"");
+    set("v-type",x.voucher_type||"Hotel");set("v-service",x.service_name||"");set("v-supplier",x.supplier_name||"");set("v-reference",x.supplier_reference||"");set("v-destination",x.destination||"");set("v-start",x.start_date||"");set("v-end",x.end_date||"");set("v-guests",x.guest_count||1);set("v-room",x.room_or_vehicle||"");set("v-currency",x.currency||"PKR");set("v-amount",x.total_amount??0);set("v-status",x.status||"Pending");set("v-notes",x.notes||"");set("v-terms",x.terms||"");
+    $("#voucher-modal-title").textContent=x.id?"Edit Voucher":"Create Voucher";
+    modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+  }
+  function closeVoucher(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");}
+  function printVoucher(x){
+    const w=window.open("","_blank","width=900,height=900");if(!w){toast("Please allow pop-ups to print the voucher.",true);return;}
+    const qrText="MEEQAN VOUCHER | "+x.voucher_number+" | VERIFY: "+x.verification_code;
+    const qr="https://api.qrserver.com/v1/create-qr-code/?size=170x170&data="+encodeURIComponent(qrText);
+    w.document.write('<!doctype html><html><head><title>'+esc(x.voucher_number)+'</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font:14px Arial,sans-serif;color:#18263b;margin:34px}.head{display:flex;justify-content:space-between;border-bottom:3px solid #0b4777;padding-bottom:16px}.brand{font-size:24px;font-weight:bold;color:#07548b}.no{font-size:20px;font-weight:bold}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.item{border:1px solid #d8e1ea;border-radius:8px;padding:12px}.item small{display:block;color:#64748b;margin-bottom:5px}.item strong{font-size:15px}.section{margin-top:20px}.qr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #d8e1ea;padding-top:18px;margin-top:26px}.muted{color:#64748b;font-size:12px} @media print{body{margin:18mm}button{display:none}}</style></head><body><div class="head"><div><div class="brand">MEEQAN TRAVEL & TOURS</div><div class="muted">OFFICIAL SERVICE VOUCHER</div></div><div class="no">'+esc(x.voucher_number)+'</div></div><div class="grid">'+[
+    ["Customer",x.customer_name],["Phone",x.customer_phone],["Voucher type",x.voucher_type],["Service",x.service_name],["Supplier / Hotel",x.supplier_name],["Supplier reference",x.supplier_reference],["Destination",x.destination],["Travel / Check-in",x.start_date],["Return / Check-out",x.end_date],["Guests / Passengers",x.guest_count],["Room / Vehicle",x.room_or_vehicle],["Status",x.status],["Total amount",money(x.total_amount,x.currency)],["Issue date",x.issue_date]
+    ].map(([a,b])=>'<div class="item"><small>'+esc(a)+'</small><strong>'+esc(b||"—")+'</strong></div>').join("")+'</div><div class="section"><strong>Notes</strong><p>'+esc(x.notes||"—")+'</p><strong>Terms & Conditions</strong><p>'+esc(x.terms||"Please present this voucher to the service provider. Subject to supplier confirmation and applicable terms.")+'</p></div><div class="qr"><div><strong>Voucher verification</strong><p class="muted">Voucher: '+esc(x.voucher_number)+'<br>Verification code: '+esc(x.verification_code)+'<br>Keep this code for verification with Meeqan Travel & Tours.</p></div><img src="'+qr+'" width="150" height="150" alt="Voucher QR code"></div><p class="muted">This voucher confirms the service details shown above. It is not a payment receipt.</p><script>window.onload=function(){setTimeout(function(){window.print()},500)};</script></body></html>');
+    w.document.close();
+  }
+  customerSelect.addEventListener("change",customerChanged);bookingSelect.addEventListener("change",bookingChanged);
+  $("#voucher-search").addEventListener("input",draw);
+  $("#voucher-add").addEventListener("click",()=>{if(canWrite("vouchers"))openVoucher()});
+  $("#voucher-close").addEventListener("click",closeVoucher);$("#voucher-cancel").addEventListener("click",closeVoucher);
+  modal.addEventListener("click",e=>{if(e.target===modal)closeVoucher()});
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();if(!canWrite("vouchers")){toast("Your role cannot create or edit vouchers.",true);return;}
+    const id=val("v-id"),customerName=val("v-customer-name");if(!customerName){toast("Please enter the customer name.",true);return;}
+    const payload={customer_id:val("v-customer")||null,booking_id:val("v-booking")||null,customer_name:customerName,customer_phone:val("v-phone")||null,voucher_type:val("v-type"),service_name:val("v-service")||null,supplier_name:val("v-supplier")||null,supplier_reference:val("v-reference")||null,destination:val("v-destination")||null,start_date:val("v-start")||null,end_date:val("v-end")||null,guest_count:Number(val("v-guests")||1),room_or_vehicle:val("v-room")||null,currency:val("v-currency")||"PKR",total_amount:Number(val("v-amount")||0),status:val("v-status"),notes:val("v-notes")||null,terms:val("v-terms")||null};
+    if(!id)payload.issued_by=currentSession.user.id;else payload.updated_at=new Date().toISOString();
+    const result=id?await supabaseClient.from("vouchers").update(payload).eq("id",id).select("*"):await supabaseClient.from("vouchers").insert(payload).select("*");
+    if(result.error){toast(result.error.message||"Unable to save voucher.",true);return;}if(!result.data?.length){toast("Supabase did not confirm the voucher save.",true);return;}
+    toast(id?"Voucher updated.":"Voucher created.");closeVoucher();const refreshed=await supabaseClient.from("vouchers").select("*").order("created_at",{ascending:false});if(refreshed.error){toast(refreshed.error.message,true);return;}rows=refreshed.data||[];draw();
+  });
+  rowsEl.addEventListener("click",async e=>{
+    const b=e.target.closest("button");if(!b)return;const x=rows.find(v=>v.id===b.dataset.edit||v.id===b.dataset.print||v.id===b.dataset.share||v.id===b.dataset.delete);if(!x)return;
+    if(b.dataset.print)printVoucher(x);
+    if(b.dataset.share){const msg="Meeqan Travel & Tours voucher "+x.voucher_number+"%0AType: "+encodeURIComponent(x.voucher_type)+"%0ACustomer: "+encodeURIComponent(x.customer_name)+"%0ADestination: "+encodeURIComponent(x.destination||"—")+"%0ADates: "+encodeURIComponent((x.start_date||"—")+" to "+(x.end_date||"—"))+"%0AStatus: "+encodeURIComponent(x.status)+"%0AVerification code: "+encodeURIComponent(x.verification_code);window.open("https://wa.me/?text="+msg,"_blank","noopener");}
+    if(b.dataset.edit)openVoucher(x);
+    if(b.dataset.delete&&canDelete("vouchers")&&confirm("Delete this voucher permanently?")){const r=await supabaseClient.from("vouchers").delete().eq("id",x.id).select("id");if(r.error){toast(r.error.message,true);return;}if(!r.data?.length){toast("Voucher was not deleted.",true);return;}rows=rows.filter(v=>v.id!==x.id);draw();toast("Voucher deleted.");}
+  });
+  if(!canWrite("vouchers"))$("#voucher-add").disabled=true;
+}
