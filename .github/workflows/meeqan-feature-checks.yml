@@ -279,6 +279,56 @@ jobs:
               raise SystemExit('Public main.js cache version is stale on: ' + ', '.join(stale))
           print('Public pages load the current main.js and CMS reader.')
           PY
+      - name: Verify Meeqan Pilgrim Portal workflows and access boundaries
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          portal = Path('customer-portal.html').read_text(encoding='utf-8')
+          portal_js = Path('assets/js/customer-portal.js').read_text(encoding='utf-8')
+          admin = Path('crm-meeqan/customer-accounts.html').read_text(encoding='utf-8')
+          admin_js = Path('crm-meeqan/assets/js/customer-accounts.js').read_text(encoding='utf-8')
+          invite = Path('supabase/functions/admin-invite-pilgrim/index.ts').read_text(encoding='utf-8')
+          listing = Path('supabase/functions/admin-list-customer-links/index.ts').read_text(encoding='utf-8')
+          access = Path('supabase/functions/admin-update-pilgrim-access/index.ts').read_text(encoding='utf-8')
+          activation = Path('supabase/functions/activate-pilgrim-portal/index.ts').read_text(encoding='utf-8')
+          scoped = Path('supabase/migrations/20261226190000_scope_pilgrim_portal_to_assigned_booking.sql').read_text(encoding='utf-8')
+          proof = Path('supabase/migrations/20261226200000_pilgrim_payment_proof_submissions.sql').read_text(encoding='utf-8')
+          booking_fk = Path('supabase/migrations/20261226201500_customer_portal_booking_fk.sql').read_text(encoding='utf-8')
+          for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file']:
+              if item not in portal:
+                  raise SystemExit('Customer portal UI missing: ' + item)
+          for item in ['pilgrim_submissions','pilgrim_payment_submissions','activate-pilgrim-portal','payment-proof-form','Print / Save PDF']:
+              if item not in portal_js:
+                  raise SystemExit('Customer portal workflow missing: ' + item)
+          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','linked-rows']:
+              if item not in admin:
+                  raise SystemExit('Admin pilgrim workspace missing: ' + item)
+          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions']:
+              if item not in admin_js:
+                  raise SystemExit('Admin review/access workflow missing: ' + item)
+          for item in ['profile.role!=="admin"','bookingId','status:"invited"']:
+              if item not in invite:
+                  raise SystemExit('Admin-only invitation or booking validation missing: ' + item)
+          for item in ['status: "expired"','customer_bookings: bookings || []','expires_at']:
+              if item not in listing:
+                  raise SystemExit('Account lifecycle and booking listing missing: ' + item)
+          for item in ['profile.role!=="admin"','suspended','archived']:
+              if item not in access:
+                  raise SystemExit('Admin-only account lifecycle control missing: ' + item)
+          if 'link.status!=="active"' not in activation:
+              raise SystemExit('Portal activation must reject non-active accounts')
+          for item in ['ca.booking_id=bookings.id','ca.booking_id=vouchers.booking_id','ca.booking_id=invoices.booking_id','ca.booking_id=payments.booking_id']:
+              if item not in scoped:
+                  raise SystemExit('Assigned-booking RLS scope missing: ' + item)
+          for item in ['pilgrim_payment_submissions','pilgrim_payment_customer_insert','pilgrim_payment_admin_accounts_update']:
+              if item not in proof:
+                  raise SystemExit('Payment proof RLS workflow missing: ' + item)
+          if 'customer_accounts_booking_id_fkey' not in booking_fk:
+              raise SystemExit('Portal booking foreign-key integrity missing')
+          if 'service_role' in portal_js or 'SUPABASE_SERVICE_ROLE_KEY' in portal_js:
+              raise SystemExit('Privileged Supabase key must never be present in customer browser code')
+          print('Pilgrim portal, booking isolation, Admin controls, private payment proof and customer access safeguards verified.')
+          PY
       - name: Verify local HTML asset references
         run: |
           python3 - <<'PY'
