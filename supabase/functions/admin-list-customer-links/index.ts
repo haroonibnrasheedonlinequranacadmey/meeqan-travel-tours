@@ -47,9 +47,6 @@ Deno.serve(async (req: Request) => {
   const { data: bookings, error: bookingsError } = await admin.from("bookings")
     .select("id,customer_id,booking_number,travel_date,return_date,status").order("created_at", { ascending: false });
   if (bookingsError) return json({ error: "Unable to load customer bookings." }, 500);
-  const { data: bookings, error: bookingsError } = await admin.from("bookings")
-    .select("id,customer_id,booking_number,travel_date,return_date,status").order("created_at", { ascending: false });
-  if (bookingsError) return json({ error: "Unable to load customer bookings." }, 500);
 
   const { data: customers, error: customersError } = await admin.from("customers")
     .select("id,full_name,email,phone,country").order("created_at", { ascending: false });
@@ -76,6 +73,7 @@ Deno.serve(async (req: Request) => {
     success: true,
     pending_portal_users: pending,
     unlinked_customers: unlinkedCustomers,
+    customer_bookings: bookings || [],
     linked_accounts: linked,
   });
 });
