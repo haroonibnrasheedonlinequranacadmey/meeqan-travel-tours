@@ -832,14 +832,63 @@ async function initVoucherPage(){
   $("#voucher-close").addEventListener("click",closeVoucher);$("#voucher-cancel").addEventListener("click",closeVoucher);
   modal.addEventListener("click",e=>{if(e.target===modal)closeVoucher()});
   form.addEventListener("submit",async e=>{
-    e.preventDefault();if(!canWrite("vouchers")){toast("Your role cannot create or edit vouchers.",true);return;}
-    const id=val("v-id"),customerName=val("v-customer-name");if(!customerName){toast("Please enter the customer name.",true);return;}
-    const startDate=val("v-start"),endDate=val("v-end"),guestCount=Number(val("v-guests")||1),totalAmount=Number(val("v-amount")||0);if(startDate&&endDate&&endDate<startDate){toast("End date cannot be before the start date.",true);return;}if(!Number.isInteger(guestCount)||guestCount<1||totalAmount<0||!Number.isFinite(totalAmount)){toast("Please check the guest count and amount.",true);return;}const requestedStatus=val("v-status")||"Draft";if(!id&&["Final","Void","Used","Expired","Cancelled"].includes(requestedStatus)){toast("Create the voucher as Draft or Pending first, then use Change status. Final and Void require Admin approval.",true);return;}const payload={customer_id:val("v-customer")||null,booking_id:val("v-booking")||null,group_name:val("v-group-name")||null,family_head:val("v-family-head")||null,branch:val("v-branch")||null,visa_company:val("v-visa-company")||null,makkah_hotel_id:val("v-makkah-hotel")||null,madinah_hotel_id:val("v-madinah-hotel")||null,voucher_date:val("v-voucher-date")||new Date().toISOString().slice(0,10),customer_name:customerName,customer_phone:val("v-phone")||null,voucher_type:val("v-type"),service_name:val("v-service")||null,supplier_name:val("v-supplier")||null,supplier_reference:val("v-reference")||null,destination:val("v-destination")||null,start_date:startDate||null,end_date:endDate||null,guest_count:guestCount,room_or_vehicle:val("v-room")||null,currency:val("v-currency")||"PKR",total_amount:totalAmount,notes:val("v-notes")||null,terms:val("v-terms")||null,airline:val("v-airline")||null,flight_number:val("v-flight-number")||null,departure_time:val("v-departure-time")||null,pickup_time:val("v-pickup-time")||null,pickup_location:val("v-pickup-location")||null,dropoff_location:val("v-dropoff-location")||null,hotel_address:val("v-hotel-address")||null,room_type:val("v-room-type")||null,lead_guest_name:val("v-lead-guest")||null,service_details:{description:val("v-service-details")||""}};
-    if(!id){payload.issued_by=currentSession.user.id;payload.status=requestedStatus;}else payload.updated_at=new Date().toISOString();
-    const result=id?await supabaseClient.from("vouchers").update(payload).eq("id",id).select("*"):await supabaseClient.from("vouchers").insert(payload).select("*");
-    if(result.error){toast(result.error.message||"Unable to save voucher.",true);return;}if(!result.data?.length){toast("Supabase did not confirm the voucher save.",true);return;}
-    if(id&&requestedStatus!==rows.find(v=>v.id===id)?.status){const transition=await supabaseClient.rpc("transition_voucher_status",{p_voucher_id:id,p_new_status:requestedStatus,p_note:"Changed from Voucher Management"});if(transition.error){toast("Voucher details saved, but status was not changed: "+transition.error.message,true);return;}}
-    toast(id?"Voucher updated.":"Voucher created.");closeVoucher();const refreshed=await supabaseClient.from("vouchers").select("*").order("created_at",{ascending:false});if(refreshed.error){toast(refreshed.error.message,true);return;}rows=refreshed.data||[];draw();
+    e.preventDefault();
+    if(!canWrite("vouchers")){toast("Your role cannot create or edit vouchers. Admin or Staff access is required.",true);return;}
+    const saveButton=form.querySelector('button[type="submit"]');
+    if(saveButton?.disabled)return;
+    if(saveButton){saveButton.disabled=true;saveButton.textContent="Saving voucher…";}
+    try{
+      const id=val("v-id"),customerName=val("v-customer-name");
+      if(!customerName)throw new Error("Please enter the customer name.");
+      const startDate=val("v-start"),endDate=val("v-end"),guestCount=Number(val("v-guests")||1),totalAmount=Number(val("v-amount")||0);
+      if(startDate&&endDate&&endDate<startDate)throw new Error("End date cannot be before the start date.");
+      if(!Number.isInteger(guestCount)||guestCount<1||totalAmount<0||!Number.isFinite(totalAmount))throw new Error("Please check the guest count and amount.");
+      const requestedStatus=val("v-status")||"Draft";
+      if(!id&&["Final","Void","Used","Expired","Cancelled"].includes(requestedStatus))throw new Error("Create the voucher as Draft or Pending first, then use Change status. Final and Void require Admin approval.");
+      const payload={
+        customer_id:val("v-customer")||null,booking_id:val("v-booking")||null,group_name:val("v-group-name")||null,
+        family_head:val("v-family-head")||null,branch:val("v-branch")||null,visa_company:val("v-visa-company")||null,
+        makkah_hotel_id:val("v-makkah-hotel")||null,madinah_hotel_id:val("v-madinah-hotel")||null,
+        voucher_date:val("v-voucher-date")||new Date().toISOString().slice(0,10),customer_name:customerName,
+        customer_phone:val("v-phone")||null,voucher_type:val("v-type"),service_name:val("v-service")||null,
+        supplier_name:val("v-supplier")||null,supplier_reference:val("v-reference")||null,destination:val("v-destination")||null,
+        start_date:startDate||null,end_date:endDate||null,guest_count:guestCount,room_or_vehicle:val("v-room")||null,
+        currency:val("v-currency")||"PKR",total_amount:totalAmount,notes:val("v-notes")||null,terms:val("v-terms")||null,
+        airline:val("v-airline")||null,flight_number:val("v-flight-number")||null,departure_time:val("v-departure-time")||null,
+        pickup_time:val("v-pickup-time")||null,pickup_location:val("v-pickup-location")||null,
+        dropoff_location:val("v-dropoff-location")||null,hotel_address:val("v-hotel-address")||null,
+        room_type:val("v-room-type")||null,lead_guest_name:val("v-lead-guest")||null,
+        service_details:{description:val("v-service-details")||""}
+      };
+      if(!id){payload.issued_by=currentSession.user.id;payload.status=requestedStatus;}
+      else payload.updated_at=new Date().toISOString();
+      const result=id
+        ? await supabaseClient.from("vouchers").update(payload).eq("id",id).select("*")
+        : await supabaseClient.from("vouchers").insert(payload).select("*");
+      if(result.error){
+        const err=result.error;
+        const detail=[err.message,err.code&&("Code: "+err.code),err.details&&("Details: "+err.details),err.hint&&("Hint: "+err.hint)].filter(Boolean).join(" · ");
+        throw new Error(detail||"Supabase rejected the voucher save.");
+      }
+      if(!result.data?.length)throw new Error("Supabase did not confirm the voucher save. Check your active account role and database permissions.");
+      if(id&&requestedStatus!==rows.find(v=>v.id===id)?.status){
+        const transition=await supabaseClient.rpc("transition_voucher_status",{p_voucher_id:id,p_new_status:requestedStatus,p_note:"Changed from Voucher Management"});
+        if(transition.error)throw new Error("Voucher details saved, but status was not changed: "+transition.error.message);
+      }
+      closeVoucher();
+      const refreshed=await supabaseClient.from("vouchers").select("*").order("created_at",{ascending:false});
+      if(refreshed.error){
+        toast("Voucher saved, but list refresh failed: "+refreshed.error.message,true);
+        return;
+      }
+      rows=refreshed.data||[];draw();
+      toast(id?"Voucher updated successfully.":"Voucher created successfully.");
+    }catch(error){
+      console.error("Meeqan voucher save failed:",error);
+      toast(error?.message||"Unexpected error while saving the voucher. Check the browser console.",true);
+    }finally{
+      if(saveButton){saveButton.disabled=false;saveButton.textContent="Save Voucher";}
+    }
   });
   rowsEl.addEventListener("click",async e=>{
     const b=e.target.closest("button");if(!b)return;const x=rows.find(v=>v.id===b.dataset.edit||v.id===b.dataset.print||v.id===b.dataset.share||v.id===b.dataset.delete||v.id===b.dataset.transition||v.id===b.dataset.history);if(!x)return;
