@@ -52,6 +52,28 @@ jobs:
               raise SystemExit('CRM script cache version is stale on: ' + ', '.join(stale))
           print(f'All {len(ids)} CRM module pages exist; CRM script cache version is current.')
           PY
+      - name: Verify package calculator integration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('crm-meeqan/packages.html').read_text(encoding='utf-8')
+          js = Path('crm-meeqan/assets/js/package-calculator.js').read_text(encoding='utf-8')
+          required_ids = ['package-calculator', 'pc-package', 'pc-adults', 'pc-children', 'pc-infants',
+                          'pc-makkah-hotel', 'pc-madinah-hotel', 'pc-transport', 'pc-visa',
+                          'pc-flight', 'pc-discount', 'pc-tax', 'pc-calculate', 'pc-total-cost',
+                          'pc-per-pax', 'pc-profit', 'pc-margin']
+          missing = [item for item in required_ids if item not in html]
+          if missing:
+              raise SystemExit('Package calculator UI is missing: ' + ', '.join(missing))
+          for table in ['packages', 'hotels', 'hotel_room_inventory', 'hotel_seasonal_rates', 'hotel_contracts']:
+              if 'from("' + table + '")' not in js:
+                  raise SystemExit('Calculator is not loading live table: ' + table)
+          if 'window.print()' not in js:
+              raise SystemExit('Calculator print action is missing')
+          if any(token in js for token in ['.insert(', '.upsert(', '.update(']):
+              raise SystemExit('Package calculator must remain estimate-only and must not write database records')
+          print('Package calculator UI, live pricing sources, print action and read-only behavior verified.')
+          PY
       - name: Verify public CMS loader cache version
         run: |
           python3 - <<'PY'
