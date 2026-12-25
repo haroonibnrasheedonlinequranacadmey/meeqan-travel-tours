@@ -19,6 +19,38 @@ create policy voucher_status_history_staff_read
 revoke all on public.voucher_status_history from anon, public;
 grant select on public.voucher_status_history to authenticated;
 
+-- Enforce lifecycle rules even if a client attempts a direct table update instead of the RPC.
+create or replace function public.enforce_voucher_status_rules()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $
+declare
+  v_role text := private.crm_role();
+begin
+  if auth.uid() is null or v_role not in ('admin','staff') then
+    raise exception 'Not authorized to create or change vouchers' using errcode = '42501';
+  end if;
+  if new.status not in ('Draft','Pending','Confirmed','Final','Void','Cancelled','Used','Expired') then
+    raise exception 'Invalid voucher status';
+  end if;
+  if new.status in ('Final','Void') and v_role <> 'admin' then
+    raise exception 'Only an Admin can finalize or void a voucher' using errcode = '42501';
+  end if;
+  if tg_op = 'UPDATE' and old.status in ('Void','Cancelled','Used','Expired')
+     and new.status is distinct from old.status then
+    raise exception 'This voucher is closed and cannot be reopened through a normal status change';
+  end if;
+  return new;
+end;
+$;
+revoke all on function public.enforce_voucher_status_rules() from public, anon, authenticated;
+drop trigger if exists vouchers_enforce_status_rules on public.vouchers;
+create trigger vouchers_enforce_status_rules
+before insert or update of status on public.vouchers
+for each row execute function public.enforce_voucher_status_rules();
+
 create or replace function public.capture_voucher_status_history()
 returns trigger
 language plpgsql
