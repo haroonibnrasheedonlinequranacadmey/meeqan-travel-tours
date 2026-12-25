@@ -144,3 +144,27 @@ if(contactForm)contactForm.addEventListener("submit",e=>{
   const message=`Meeqan Travel & Tours — Contact Enquiry\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email||"Not provided"}\nService: ${d.service}\nDetails: ${d.details||"Not provided"}`;
   submitPublicInquiry(e.currentTarget,d,message);
 });
+
+/* Dedicated public service forms. All submissions use the same restricted
+   anonymous INSERT policy and are stored as CRM inquiries; no documents are
+   uploaded from unauthenticated public pages. */
+document.querySelectorAll("form[data-inquiry-form]").forEach(form=>{
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const fd=new FormData(form);
+    const name=String(fd.get("name")||fd.get("contact_person")||fd.get("agency")||"Website enquiry").trim();
+    const phone=String(fd.get("phone")||fd.get("whatsapp")||"").trim();
+    const email=String(fd.get("email")||"").trim();
+    const service=form.dataset.service||"Travel enquiry";
+    const excluded=new Set(["name","phone","whatsapp","email","website","service"]);
+    const fields=[];
+    for(const key of new Set([...fd.keys()])){
+      if(excluded.has(key))continue;
+      const values=fd.getAll(key).map(v=>String(v).trim()).filter(Boolean);
+      if(values.length)fields.push(key.replace(/[_-]/g," ")+": "+values.join(", "));
+    }
+    const details=fields.join("\n");
+    const message=`Meeqan Travel & Tours — ${service}\nName / Agency: ${name}\nPhone: ${phone||"Not provided"}\nEmail: ${email||"Not provided"}\n${details}`;
+    submitPublicInquiry(form,{name,phone,email,service,details,website:fd.get("website")},message);
+  });
+});
