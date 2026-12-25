@@ -5,7 +5,7 @@ Public travel website and private staff CRM for Meeqan Travel & Tours.
 ## Public website
 The marketing website is a static GitHub Pages site. Main pages include Home, About, Hajj & Umrah packages, hotels, flights, tours, services, visa information, transport, companies, careers, and contact.
 
-## Private CRM
+## Customer portal (in development on feature branch)\n- Customer entry: `customer-portal.html`\n- Customer sign-up creates a separate customer record and trusted Auth-to-customer mapping through the database trigger.\n- Customer data is read-only and scoped by RLS to the signed-in customer's linked record.\n- The portal foundation migration is `supabase/migrations/20261225133000_customer_portal_foundation.sql`; it has been applied to the existing Supabase project. The page is on the feature branch and is not yet deployed to the public GitHub Pages site.\n- Existing customers whose email already exists in CRM are not auto-linked by email; they must be linked through a secure staff-controlled workflow to prevent account takeover.\n\n## Private CRM
 - Public CRM entry: `crm-login.html`
 - Protected CRM workspace: `crm-meeqan/dashboard.html`
 - CRM modules: customers, inquiries, bookings, packages, hotels, flight requests, transport requests, visa cases, tours, payments, staff, reports, website content, notifications, and settings.
@@ -13,7 +13,8 @@ The marketing website is a static GitHub Pages site. Main pages include Home, Ab
 - Protected CRM pages require a valid Supabase session and an active row in `public.profiles`.
 - Public self-registration is not exposed in the UI. Any Auth user created outside the Admin invitation flow receives an Inactive `staff` profile; only the Admin-only invitation function activates an invited account.
 - Roles in the existing database are `admin`, `staff`, and `accounts`. The existing owner profile is `admin`.
-- All 16 public tables have Row Level Security enabled. Database policies remain the final access-control boundary.
+- All 24 public tables have Row Level Security enabled. Database policies remain the final access-control boundary.
+- The database includes quotations, invoices, invoice/quotation items, expenses, suppliers, and supplier transactions; their complete admin UI workflows still need integration and verification.
 
 ## Existing Supabase connection
 The CRM uses the existing Supabase project `jrzxymykwcelpxxkbwlz` (Meeqan Travel & Tours). Browser code uses only the publishable key. Never place a Supabase secret/service-role key in frontend code.
