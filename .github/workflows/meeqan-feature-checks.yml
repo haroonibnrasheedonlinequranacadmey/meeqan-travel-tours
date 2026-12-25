@@ -142,7 +142,7 @@ jobs:
           js = Path('crm-meeqan/assets/js/travel-operations.js').read_text(encoding='utf-8')
           if 'id="assign-passenger" multiple' not in html:
               raise SystemExit('Multi-passenger selector is missing')
-          for guard in ['new Set(selected)', 'voucher.guest_count', 'voucher.booking_id', 'assigned_by:session.user.id', 'result.data.length!==payload.length']:
+          for guard in ['new Set(selected)', 'voucher.guest_count', 'voucher.booking_id', 'assigned_by:session.user.id', 'Number(result.data)!==payload.length']:
               if guard not in js:
                   raise SystemExit('Passenger assignment safeguard is missing: ' + guard)
           if 'db.rpc("assign_voucher_passengers"' not in js:
