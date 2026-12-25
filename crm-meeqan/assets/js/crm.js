@@ -5,7 +5,7 @@ const CRM = {
   modules: [
     ["overview","Dashboard Overview"],["travel-suite","Travel ERP Suite"],["admin-center","Admin Control Center"],["employee-portal","Employee Self-Service"],["notifications","Notifications"],["operations-reports","Operations Reports"],["customers","Customers"],
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["travel-operations","Travel Operations"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
-    ["hotels","Hotels"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
+    ["hotels","Hotels"],["hotel-contracts","Hotel Contracts & Seasonal Rates"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
     ["suppliers","Suppliers"],["vouchers","Voucher Management"],["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
@@ -27,6 +27,12 @@ const PAGE_MAP = {
   hotels: {table:"hotels", singular:"Hotel", order:"created_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"HTL"),name:r.name||"",city:r.city||"",country:r.country||"",contact:r.contact||r.phone||"",status:r.status||(r.active===false?"Inactive":"Active"),notes:r.notes||""}),
     fromUi:o=>({name:o.name,city:o.city||"Not specified",country:o.country||null,contact:o.contact||null,phone:o.contact||null,status:o.status||"Active",active:o.status!=="Inactive",notes:o.notes||null})},
+  "hotel-contracts": {table:"hotel_contracts", singular:"Hotel Contract", order:"created_at",
+    toUi:r=>({id:r.id,code:r.contract_number,hotel:r.hotel_id,supplier:r.supplier_id||"",start:dateOnly(r.start_date),end:dateOnly(r.end_date),currency:r.currency,status:r.status,notes:r.notes||""}),
+    fromUi:o=>({contract_number:o.code||("HC-"+Date.now()),hotel_id:o.hotel,supplier_id:o.supplier||null,start_date:o.start,end_date:o.end,currency:o.currency||"SAR",status:o.status||"draft",notes:o.notes||null,created_by:currentSession?.user?.id})},
+  "hotel-seasonal-rates": {table:"hotel_seasonal_rates", singular:"Hotel Seasonal Rate", order:"created_at",
+    toUi:r=>({id:r.id,hotel:r.hotel_id,season:r.season_name,room:r.room_type,start:dateOnly(r.start_date),end:dateOnly(r.end_date),rate:Number(r.nightly_rate||0),currency:r.currency,meal:r.meal_plan,minNights:r.min_nights,active:r.is_active?"Active":"Inactive"}),
+    fromUi:o=>({hotel_id:o.hotel,season_name:o.season,room_type:o.room,start_date:o.start,end_date:o.end,nightly_rate:Number(o.rate||0),currency:o.currency||"SAR",meal_plan:o.meal||"R/O",min_nights:Number(o.minNights||1),is_active:o.active==="Active",created_by:currentSession?.user?.id})},
   flights: {table:"flight_requests", singular:"Flight Request", order:"created_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"FLT"),customer:r.customer||r.customer_name||"",route:r.route||[r.origin,r.destination].filter(Boolean).join(" → "),date:dateOnly(r.date||r.departure_date),pnr:r.pnr||r.reference_number||"",status:({requested:"Requested",quoted:"Quoted",booked:"Booked",ticketed:"Ticketed",cancelled:"Cancelled"})[String(r.status||"requested").toLowerCase()]||r.status||"Requested",notes:r.notes||""}),
     fromUi:o=>({customer:o.customer||null,route:o.route||null,date:o.date||null,departure_date:o.date||null,pnr:o.pnr||null,reference_number:o.pnr||null,status:({requested:"requested",quoted:"quoted",booked:"booked",ticketed:"ticketed",cancelled:"cancelled"})[String(o.status||"Requested").trim().toLowerCase()]||"requested",notes:o.notes||null,passengers:1})},
@@ -95,7 +101,7 @@ function canAccessPage(page){
 function canWrite(page){
   const currentRole=role();
   if(page==="staff") return currentRole==="admin";
-  if(["customers","inquiries","bookings","packages","hotels","flights","ticketing","transport","visas","tours","website-content","vouchers"].includes(page)) return ["admin","staff"].includes(currentRole);
+  if(["customers","inquiries","bookings","packages","hotels","hotel-contracts","hotel-seasonal-rates","flights","ticketing","transport","visas","tours","website-content","vouchers"].includes(page)) return ["admin","staff"].includes(currentRole);
   if(["payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions"].includes(page)) return ["admin","accounts"].includes(currentRole);
   return false;
 }
