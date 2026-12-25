@@ -114,7 +114,7 @@ jobs:
               raise SystemExit('Profile settings must not permit self-role or profile privilege updates')
           if 'db.rpc("update_my_profile_contact"' not in js:
               raise SystemExit('Restricted self-service profile contact RPC is missing')
-          if 'update_my_profile_contact' not in Path('supabase/migrations/20261225172600_add_self_service_profile_contact_fields.sql').read_text(encoding='utf-8'):
+          if 'update_my_profile_contact' not in Path('supabase/migrations/20261225173359_add_self_service_profile_contact_fields.sql').read_text(encoding='utf-8'):
               raise SystemExit('Profile contact migration is missing')
           print('Profile contact fields, restricted self-update RPC and Supabase Auth password-change safeguards verified.')
           PY
@@ -201,8 +201,8 @@ jobs:
           from pathlib import Path
           finance_html = Path('crm-meeqan/finance-center.html').read_text(encoding='utf-8')
           finance_js = Path('crm-meeqan/assets/js/finance-center.js').read_text(encoding='utf-8')
-          migration = Path('supabase/migrations/20261225172700_finance_allocations_hotel_capacity_ticket_lifecycle.sql').read_text(encoding='utf-8')
-          hardening = Path('supabase/migrations/20261225172730_harden_profile_rpc_and_finance_allocation_policies.sql').read_text(encoding='utf-8')
+          migration = Path('supabase/migrations/20261225173952_finance_allocations_hotel_capacity_ticket_lifecycle.sql').read_text(encoding='utf-8')
+          hardening = Path('supabase/migrations/20261225174108_harden_profile_rpc_and_finance_allocation_policies.sql').read_text(encoding='utf-8')
           for item in ['customer-allocation-form','allocation-payment','allocation-invoice','supplier-allocation-form','supplier-payment','supplier-bill','bank-reconciliation-rows','supplier-allocation-rows']:
               if 'id="' + item + '"' not in finance_html:
                   raise SystemExit('Finance reconciliation UI is missing: ' + item)
