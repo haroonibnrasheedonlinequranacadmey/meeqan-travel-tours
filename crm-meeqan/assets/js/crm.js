@@ -7,7 +7,7 @@ const CRM = {
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["travel-operations","Travel Operations"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
     ["hotels","Hotels"],["hotel-contracts","Hotel Contracts"],["hotel-seasonal-rates","Seasonal Room Rates"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
-    ["suppliers","Suppliers"],["accounts","Accounts & Finance"],["vouchers","Voucher Management"],["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
+    ["suppliers","Suppliers"],["accounts","Accounts & Finance"],["finance-center","Finance Workspace"],["vouchers","Voucher Management"],["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
   ]
 };
