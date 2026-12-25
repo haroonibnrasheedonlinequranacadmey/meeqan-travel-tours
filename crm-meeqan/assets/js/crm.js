@@ -584,7 +584,7 @@ async function initSettings(){
 async function initPage(){
   const page=document.body.dataset.page;
   setupLayout();
-  if(page==="dashboard"){const result=await initDashboard();startDashboardAutoRefresh();return result;}
+  if(page==="overview"||page==="dashboard"){const result=await initDashboard();startDashboardAutoRefresh();return result;}
   if(page==="notifications")return initNotifications();
   if(page==="reports")return initReports();
   if(page==="settings")return initSettings();
