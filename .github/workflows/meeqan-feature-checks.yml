@@ -224,6 +224,39 @@ jobs:
                   raise SystemExit('Profile / allocation policy hardening missing: ' + guard)
           print('Customer and supplier allocations, bank reconciliation, hotel overbooking guard and ticket lifecycle safeguards verified.')
           PY
+      - name: Verify voucher routing and expense supplier UUID safeguards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          crm = Path('crm-meeqan/assets/js/crm.js').read_text(encoding='utf-8')
+          expense = Path('crm-meeqan/assets/js/expenses.config.js').read_text(encoding='utf-8')
+          expense_html = Path('crm-meeqan/expenses.html').read_text(encoding='utf-8')
+          router = re.search(r'async function initPage\\(\\)\\s*\\{(.*?)\\n\\}', crm, re.S)
+          if not router or 'if(page==="vouchers")return initVoucherPage();' not in router.group(1):
+              raise SystemExit('Voucher Management route is missing')
+          if crm.count('(async()=>{if(await enforceLogin())') != 1:
+              raise SystemExit('CRM login/bootstrap must initialize exactly once')
+          if 'async function initVoucherPage()' not in crm or 'if(!hr.error)hotelDirectory=hr.data||[];' not in crm:
+              raise SystemExit('Voucher loader or optional hotel-directory handling is missing')
+          if '"key":"supplier","label":"Supplier (optional)","type":"supplier","required":false' not in expense:
+              raise SystemExit('Expense supplier must be an optional registered-supplier selector')
+          if '<th>Supplier</th>' not in expense_html or '<th>Supplier ID</th>' in expense_html:
+              raise SystemExit('Expense table header does not match the supplier selector')
+          if 'supabaseClient.from("suppliers").select("id,supplier_code,name,status")' not in crm:
+              raise SystemExit('Expense form does not load real supplier UUIDs')
+          print('Voucher route, single CRM bootstrap, optional hotel lookup and expense supplier UUID safeguards verified.')
+          PY
+      - name: Verify hotel creator indexes migration
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          migration = Path('supabase/migrations/20261225220000_add_missing_hotel_creator_fk_indexes.sql').read_text(encoding='utf-8')
+          for name in ['hotel_contracts_created_by_idx','hotel_seasonal_rates_created_by_idx']:
+              if name not in migration:
+                  raise SystemExit('Missing hotel creator index: ' + name)
+          print('Hotel contract and seasonal rate creator foreign-key indexes are present.')
+          PY
       - name: Verify public CMS loader cache version
         run: |
           python3 - <<'PY'
