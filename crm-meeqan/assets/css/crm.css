@@ -349,3 +349,6 @@ body[data-page="dashboard"] .health-ring.ring-orange{--ring-color:#ff9a2e!import
 body[data-page="dashboard"] .health-ring strong{color:#1c3857!important;text-shadow:0 0 10px rgba(0,180,230,.18)!important}
 @keyframes meeeqanRingPulse{from{filter:brightness(1);transform:scale(1)}to{filter:brightness(1.12);transform:scale(1.025)}}
 @media(prefers-reduced-motion:reduce){body[data-page="dashboard"] .activity-bar,body[data-page="dashboard"] .health-ring{animation:none!important}}
+
+@keyframes meeqanBarPulse{from{filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor)}to{filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 17px currentColor) drop-shadow(0 0 25px currentColor)}}
+@keyframes meeqanRingPulse{from{filter:brightness(1);transform:scale(1)}to{filter:brightness(1.12);transform:scale(1.025)}}
