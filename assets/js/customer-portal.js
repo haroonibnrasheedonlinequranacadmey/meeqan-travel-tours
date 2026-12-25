@@ -61,7 +61,7 @@
     if(sessionError || !session){dashboard.hidden=true;authPanel.hidden=false;return;}
     const {data:activation,error:activationError}=await client.functions.invoke("activate-pilgrim-portal",{body:{}});
     if(activationError||!activation?.success){dashboard.hidden=true;authPanel.hidden=false;showMessage(activation?.error||activationError?.message||"Your invitation is not active. Contact Meeqan support.","error");return;}
-    if(inviteFlow){showMode("password");showMessage("Welcome to Meeqan. Please create your private password to continue.","success");}
+    if(inviteFlow){showMode("password");showMessage("Welcome to Meeqan. Please create your private password to continue.","success");return;}
     const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id,status,expires_at").eq("user_id",session.user.id).maybeSingle();
     if(linkError || !link){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage(linkError?.message || "This login is not linked to a customer profile yet. Please contact Meeqan to link an existing customer account.", "error");return;}
     const customerId=link.customer_id;
