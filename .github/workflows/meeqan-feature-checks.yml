@@ -106,7 +106,7 @@ jobs:
                        'change-password-form', 'new-password', 'confirm-new-password']:
               if 'id="' + item + '"' not in html:
                   raise SystemExit('Missing account settings field: ' + item)
-          for item in ['supabase.auth.updateUser({password})', '/[A-Z]/', '/[a-z]/', '/[0-9]/']:
+          for item in ['db.auth.updateUser({password})', '/[A-Z]/', '/[a-z]/', '/[0-9]/', '/[^A-Za-z0-9]/']:
               if item not in js:
                   raise SystemExit('Missing password update validation: ' + item)
           if '.from("profiles").update(' in js:
