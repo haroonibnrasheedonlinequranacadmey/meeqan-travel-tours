@@ -19,4 +19,4 @@ Production items still requiring dashboard configuration or testing:
 - Enable leaked-password protection in Supabase Auth settings.
 - Verify email and password-reset delivery/redirect URLs.
 - Test sign-in, recovery, staff provisioning, and each role's access before storing real customer/passport/visa/payment data.
-- Audit logging and automated business-event notifications are not yet configured.
+- Admin-only audit logging and automatic inquiry, booking, payment, and visa status notifications are configured.
