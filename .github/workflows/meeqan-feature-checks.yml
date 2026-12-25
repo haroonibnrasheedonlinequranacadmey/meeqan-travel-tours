@@ -304,10 +304,11 @@ jobs:
           safe_notifications = Path('supabase/migrations/20261226223000_safe_pilgrim_notification_trigger_branches.sql').read_text(encoding='utf-8')
           support_body = Path('supabase/migrations/20261226224500_bound_support_notification_body.sql').read_text(encoding='utf-8')
           notification_rpc = Path('supabase/migrations/20261226225500_revoke_anon_pilgrim_notification_rpc.sql').read_text(encoding='utf-8')
+          notification_read = Path('supabase/migrations/20261226230000_limit_notification_updates_to_read_marker.sql').read_text(encoding='utf-8')
           for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file','travel-document-list','notification-list','support-form','support-list']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
-          for item in ['pilgrim_submissions','pilgrim_payment_submissions','pilgrim_travel_documents','activate-pilgrim-portal','payment-proof-form','travel-document-list','travelDocsRes','pilgrim_support_requests','pilgrim_notifications','mark_pilgrim_notification_read','support-form','notification-list','Print / Save PDF']:
+          for item in ['pilgrim_submissions','pilgrim_payment_submissions','pilgrim_travel_documents','activate-pilgrim-portal','payment-proof-form','travel-document-list','travelDocsRes','pilgrim_support_requests','pilgrim_notifications','support-form','notification-list','Print / Save PDF']:
               if item not in portal_js:
                   raise SystemExit('Customer portal workflow missing: ' + item)
           for item in ['pilgrim-review-rows','pilgrim-payment-rows','travel-doc-user','travel-doc-booking','travel-doc-file','travel-doc-upload','travel-doc-rows','pilgrim-support-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
@@ -351,6 +352,11 @@ jobs:
               raise SystemExit('Support notification body must fit notification storage limits')
           if 'maxlength="1000"' not in admin_js:
               raise SystemExit('Admin support reply must be bounded')
+          for item in ['drop function if exists public.mark_pilgrim_notification_read(uuid)','revoke update on table public.pilgrim_notifications from anon, authenticated','grant update(read_at) on table public.pilgrim_notifications to authenticated','pilgrim_notifications_customer_mark_read']:
+              if item not in notification_read:
+                  raise SystemExit('Notification read-marker column security missing: ' + item)
+          if 'from("pilgrim_notifications").update({read_at:' not in portal_js:
+              raise SystemExit('Customer notification read action must use column-limited RLS update')
           if 'old.status is distinct from new.status' not in safe_notifications:
               raise SystemExit('Notification trigger must compare status only on update')
           if 'ca.booking_id=pilgrim_travel_documents.booking_id' not in doc_scope:
