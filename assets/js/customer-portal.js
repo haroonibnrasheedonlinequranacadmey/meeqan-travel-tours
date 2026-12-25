@@ -144,8 +144,8 @@
   });
   $("notification-list").addEventListener("click",async e=>{
     const button=e.target.closest("[data-notification-read]");if(!button)return;
-    button.disabled=true;const {data,error}=await client.rpc("mark_pilgrim_notification_read",{p_notification_id:button.dataset.notificationRead});
-    if(error||data!==true){showMessage(error?.message||"Could not update notification.", "error");button.disabled=false;return;}
+    button.disabled=true;const {error}=await client.from("pilgrim_notifications").update({read_at:new Date().toISOString()}).eq("id",button.dataset.notificationRead);
+    if(error){showMessage(error.message||"Could not update notification.", "error");button.disabled=false;return;}
     await loadPortal();
   });
   $("payment-proof-form").addEventListener("submit",async e=>{
