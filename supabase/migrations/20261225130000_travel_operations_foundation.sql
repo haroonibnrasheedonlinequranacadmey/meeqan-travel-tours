@@ -83,6 +83,8 @@ do $$ declare t text; begin
   execute format('create policy %I on public.%I for all to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff''))) with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'')))',t||'_write_operations',t);
  end loop;
 end $$;
+drop policy if exists booking_passengers_read_active_crm on public.booking_passengers;
+create policy booking_passengers_read_staff_only on public.booking_passengers for select to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in ('admin','staff')));
 grant select,insert,update,delete on public.booking_passengers,public.voucher_accommodation_segments,public.voucher_transport_segments,public.voucher_passengers,public.mutamer_transfer_history,public.hotel_room_allocations,public.travel_checkpoints,public.travel_advances to authenticated;
 create or replace function public.transfer_booking_passenger(p_passenger_id uuid,p_to_booking_id uuid,p_reason text default null)
 returns void language plpgsql security invoker set search_path=public as $$
