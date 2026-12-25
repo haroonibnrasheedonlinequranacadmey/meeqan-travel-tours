@@ -1,18 +1,27 @@
 # Meeqan Public Website CMS Integration
 
-## Current status
-- The authenticated CRM editor already stores page key, title, content, status, and update metadata in the existing `website_content` table.
-- The public website reader in `assets/js/public-cms.js` only reads rows whose status is Published.
-- The migration in `supabase/migrations/20261225190000_public_cms_published_read_policy.sql` grants anonymous SELECT through RLS only for Published rows. It is prepared, not applied.
-- No public visitor can write CMS records.
+## Connected public pages
+The authenticated CRM editor stores page key, title, content, status, and update metadata in the existing `website_content` table. The public website reader is connected on these pages:
 
-## Connect a public page
-1. Include the Supabase JS v2 CDN before `assets/js/public-cms.js`.
-2. Set the page body attribute, for example `data-cms-page="home"`.
-3. Add `data-cms-key="Hero Heading"` to the element whose text should be managed.
-4. In CRM Website Content, create a record with Page / section = `home`, Title = the exact key (e.g. `Hero Heading`), Content = desired text, and Status = Published.
+- `home` — index.html
+- `about-us`, `contact-us`, `careers`, `our-companies`, `services`
+- `hotel-directory`, `hotel-details`, `makkah-hotels`, `madinah-hotels`
+- `umrah-packages`, `umrah-visa`, `ticketing`, `voucher-verify`
 
-The reader deliberately uses textContent, not innerHTML, so published content cannot inject scripts or arbitrary markup. Rich media, galleries, hotel/package structured records, SEO metadata, forms and public write workflows require their own reviewed data model and UI integration. They are not represented as completed by this foundation.
+Each connected page exposes the hero description as the CMS key `Hero Description`. The reader updates only text content, so it does not interpret published content as HTML.
 
-## Safety
-Apply the migration only after creating an approved development database branch or obtaining explicit approval for a production migration. Do not disable RLS.
+## Publish content
+1. Open CRM → Website Content.
+2. Add a record.
+3. Set Page / section to the exact page key above (for the homepage use `home`).
+4. Set Title to `Hero Description`.
+5. Enter the replacement text and set Status to `Published`.
+6. Save. The public page reads the latest Published value for that page and key.
+
+To prepare content without displaying it, keep Status as Draft. Archived content is not displayed.
+
+## Security
+The public reader is read-only. The database policy allows anonymous SELECT only where status is Published. Writes remain protected by the existing authenticated CRM policy and RLS. The reader uses `textContent`, not `innerHTML`, to prevent published text from injecting scripts or arbitrary markup.
+
+## Scope limitations
+This integration currently publishes the hero description only. Rich media, galleries, hotel/package structured records, SEO metadata, public forms and visitor write workflows require separate reviewed data models and UI integration. It does not create or imply live hotel inventory or live booking availability.
