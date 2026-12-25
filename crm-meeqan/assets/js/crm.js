@@ -252,6 +252,18 @@ async function openForm(row={}){
       return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.readonly?"readonly":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>`;
     }));
     fields.innerHTML=parts.join("");
+    const invoiceSelect=fields.querySelector('[name="invoice"]');
+    invoiceSelect?.addEventListener("change",async()=>{
+      if(!invoiceSelect.value)return;
+      const {data,error}=await supabaseClient.from("invoices").select("customer_id,booking_id,currency").eq("id",invoiceSelect.value).maybeSingle();
+      if(error||!data){toast(error?.message||"Unable to load invoice details.",true);return;}
+      const customerSelect=fields.querySelector('[name="customer"]');
+      const bookingSelect=fields.querySelector('[name="booking"]');
+      const currencySelect=fields.querySelector('[name="currency"]');
+      if(customerSelect)customerSelect.value=data.customer_id||"";
+      if(bookingSelect)bookingSelect.value=data.booking_id||"";
+      if(currencySelect)currencySelect.value=data.currency||"PKR";
+    });
     modal.classList.add("open");modal.setAttribute("aria-hidden","false");
   }catch(error){toast("Unable to load linked records: "+(error.message||"Please retry"),true)}
 }
