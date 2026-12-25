@@ -121,10 +121,8 @@ jobs:
           html = Path('crm-meeqan/finance-center.html').read_text(encoding='utf-8')
           js = Path('crm-meeqan/assets/js/finance-center.js').read_text(encoding='utf-8')
           for table, order in [('invoices','issue_date'),('payments','payment_date'),('expenses','expense_date'),('supplier_transactions','transaction_date')]:
-              if "read('" + table + "'" in js or 'read("' + table + '"' not in js:
-                  raise SystemExit('Finance Workspace table source is missing or malformed: ' + table)
-              if "'" + order + "'" not in js and '"' + order + '"' not in js:
-                  raise SystemExit('Finance Workspace order field is missing: ' + order)
+              if "['" + table + "','" + order + "']" not in js:
+                  raise SystemExit('Finance Workspace table/order source is missing: ' + table)
           if "String(x.status||'paid').toLowerCase()==='paid'" not in js:
               raise SystemExit('Expense summary must count only paid expenses')
           if 'grouped(suppliers)' not in js or 'gross recorded movement' not in js:
