@@ -21,7 +21,7 @@ async function listFiles(){
  message("Loading private documents…");
  const {data,error}=await db.storage.from(bucket).list("visa-files/"+id,{limit:100,sortBy:{column:"created_at",order:"desc"}});
  if(error)throw error;
- const files=(data||[]).filter(x=>x.name&&!x.id===false);
+ const files=(data||[]).filter(x=>x.name&&x.id);
  if(!files.length){const tr=document.createElement("tr");cell(tr,"No private documents uploaded for this application.");body.append(tr);message("Documents loaded.");return}
  for(const file of files){
    const tr=document.createElement("tr");cell(tr,file.name);cell(tr,file.created_at?new Date(file.created_at).toLocaleString():"—");
