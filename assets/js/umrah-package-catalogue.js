@@ -56,9 +56,9 @@
        flightHtml(v.outbound,"Outbound flight")+flightHtml(v.return,"Return flight")+
        '<p><strong>Package includes:</strong> '+esc((v.inclusions||[]).join(", ")||"Confirm with Meeqan")+'</p>'+
        '<p class="reference-note">Published source itinerary only. Dates do not include a confirmed year; reconfirm dates, fare, hotel, seats and baggage before booking.</p>'+
-       '<p class="umrah-option-links"><a class="text-link" href="'+esc(v.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View source itinerary ↗</a> · <a class="text-link" href="contact-us.html?service=Umrah%20Package&package='+encodeURIComponent(v.code)+'">Enquire with Meeqan ↗</a></p></section>';
+       '<p class="umrah-option-links"><a class="text-link" href="'+esc(v.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View source itinerary ↗</a> · <a class="text-link" href="contact-us.html?service=Umrah%20Package&package='+encodeURIComponent("UG-"+v.code)+'">Enquire with Meeqan ↗</a></p></section>';
      }).join("");
-     return '<article class="package-card"><div class="package-content"><span class="pill">'+esc(p.code)+' · '+esc(p.city.toUpperCase())+'</span>'+
+     return '<article class="package-card"><div class="package-content"><span class="pill">'+'UG-'+esc(p.code)+' · '+esc(p.city.toUpperCase())+'</span>'+
       '<h3>'+esc(p.days)+' Days Umrah Journey</h3><p><strong>'+options.length+'</strong> hotel / flight option'+(options.length===1?"":"s")+'</p>'+
       '<p><strong>Makkah hotels:</strong> '+esc(makkah.join(", ")||"See options below")+'</p>'+
       '<p><strong>Madinah hotels:</strong> '+esc(madinah.join(", ")||"See options below")+'</p>'+
