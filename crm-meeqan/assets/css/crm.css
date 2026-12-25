@@ -478,3 +478,32 @@ body[data-page="dashboard"] .health-ring::after{
   body[data-page="dashboard"] .activity-bar::after,
   body[data-page="dashboard"] .health-ring::after{animation:none!important}
 }
+
+
+/* Business Activity only: stable GPU-composited, seamless light sweep */
+body[data-page="dashboard"] .activity-bar{
+  animation:none!important;
+  filter:none!important;
+  contain:paint!important;
+  transform:translateZ(0)!important;
+  box-shadow:0 0 7px currentColor,0 0 15px currentColor,0 0 24px color-mix(in srgb,currentColor 58%,transparent),inset 0 2px 7px rgba(255,255,255,.82)!important;
+}
+body[data-page="dashboard"] .activity-bar::after{
+  content:""!important;
+  position:absolute!important;
+  top:-100%!important;
+  bottom:-100%!important;
+  left:0!important;
+  right:0!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  background:linear-gradient(to bottom,transparent 0%,rgba(255,255,255,.04) 38%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.08) 62%,transparent 100%)!important;
+  transform:translate3d(0,-50%,0)!important;
+  animation:meeqanBusinessActivitySweep 2.6s linear infinite!important;
+  will-change:transform!important;
+  backface-visibility:hidden!important;
+}
+@keyframes meeqanBusinessActivitySweep{
+  from{transform:translate3d(0,-50%,0)}
+  to{transform:translate3d(0,50%,0)}
+}
