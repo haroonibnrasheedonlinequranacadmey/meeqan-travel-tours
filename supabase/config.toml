@@ -1,0 +1,4 @@
+project_id = "jrzxymykwcelpxxkbwlz"
+
+[functions.invite-crm-staff]
+verify_jwt = true
