@@ -427,3 +427,54 @@ body[data-page="dashboard"] .health-ring>div{display:flex!important;visibility:v
 body[data-page="dashboard"] .health-ring em{font-size:9px!important;font-style:normal!important;letter-spacing:1px!important;color:#7c91a5!important;font-weight:800!important}
 @media(max-width:1000px){body[data-page="dashboard"] .analytics-grid{grid-template-columns:1fr!important}body[data-page="dashboard"] .activity-bars{grid-template-columns:repeat(5,minmax(0,1fr))!important;height:auto!important;row-gap:18px!important}}
 @media(max-width:600px){body[data-page="dashboard"] .health-ring{width:120px!important;height:120px!important;flex-basis:120px!important}body[data-page="dashboard"] .activity-bars{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+
+/* Smooth continuous moving neon — no sudden flashing or stop/start pulse */
+body[data-page="dashboard"] .activity-bar{
+  overflow:hidden!important;
+  isolation:isolate!important;
+  animation:none!important;
+  box-shadow:0 0 9px currentColor,0 0 19px currentColor,0 0 31px color-mix(in srgb,currentColor 72%,transparent),inset 0 2px 8px rgba(255,255,255,.85)!important;
+}
+body[data-page="dashboard"] .activity-bar::after{
+  content:""!important;
+  position:absolute!important;
+  inset:-70% 0!important;
+  z-index:2!important;
+  pointer-events:none!important;
+  border-radius:inherit!important;
+  background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,0) 34%,rgba(255,255,255,.88) 49%,rgba(255,255,255,.16) 56%,transparent 72%)!important;
+  transform:translateY(-65%)!important;
+  animation:meeqanBarLightTravel 1.35s linear infinite!important;
+  will-change:transform!important;
+}
+@keyframes meeqanBarLightTravel{
+  0%{transform:translateY(-65%)}
+  100%{transform:translateY(65%)}
+}
+body[data-page="dashboard"] .health-ring{
+  animation:none!important;
+  overflow:visible!important;
+}
+body[data-page="dashboard"] .health-ring::after{
+  content:""!important;
+  position:absolute!important;
+  inset:-8px!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  border-radius:50%!important;
+  background:conic-gradient(from 0deg,transparent 0deg,transparent 245deg,var(--ring-color) 278deg,#fff 300deg,var(--ring-color) 315deg,transparent 342deg,transparent 360deg)!important;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))!important;
+  mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))!important;
+  filter:drop-shadow(0 0 5px var(--ring-color)) drop-shadow(0 0 10px var(--ring-color))!important;
+  animation:meeqanRingLightTravel 1.8s linear infinite!important;
+  will-change:transform!important;
+}
+@keyframes meeqanRingLightTravel{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="dashboard"] .activity-bar::after,
+  body[data-page="dashboard"] .health-ring::after{animation:none!important}
+}
