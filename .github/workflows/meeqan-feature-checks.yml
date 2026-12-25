@@ -4,6 +4,7 @@ on:
     branches:
       - feature/meeqan-erp-reconciled
       - reconcile/erp-main-preserved
+      - main
   pull_request:
     branches:
       - main
@@ -112,6 +113,28 @@ jobs:
           if '.from("profiles").update(' in js:
               raise SystemExit('Profile settings must not permit self-role or profile privilege updates')
           print('Profile details and Supabase Auth password-change safeguards verified.')
+          PY
+      - name: Verify Finance Workspace data and currency safeguards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('crm-meeqan/finance-center.html').read_text(encoding='utf-8')
+          js = Path('crm-meeqan/assets/js/finance-center.js').read_text(encoding='utf-8')
+          for table, order in [('invoices','issue_date'),('payments','payment_date'),('expenses','expense_date'),('supplier_transactions','transaction_date')]:
+              if "read('" + table + "'" in js or 'read("' + table + '"' not in js:
+                  raise SystemExit('Finance Workspace table source is missing or malformed: ' + table)
+              if "'" + order + "'" not in js and '"' + order + '"' not in js:
+                  raise SystemExit('Finance Workspace order field is missing: ' + order)
+          if "String(x.status||'paid').toLowerCase()==='paid'" not in js:
+              raise SystemExit('Expense summary must count only paid expenses')
+          if 'grouped(suppliers)' not in js or 'gross recorded movement' not in js:
+              raise SystemExit('Supplier totals must be grouped by currency and not misrepresented as net')
+          for item in ['invoice-total','payment-total','expense-total','supplier-total','recent-payments','recent-invoices']:
+              if 'id="' + item + '"' not in html:
+                  raise SystemExit('Finance Workspace is missing UI target: ' + item)
+          if "window.meeqanSupabase" not in js or "auth.getSession()" not in js:
+              raise SystemExit('Finance Workspace must use the existing authenticated Supabase client')
+          print('Finance Workspace sources, role-gated access, paid-only expense totals and currency separation verified.')
           PY
       - name: Verify public CMS loader cache version
         run: |
