@@ -1,0 +1,75 @@
+/* Meeqan customer self-service portal. All customer data access is enforced by Supabase RLS. */
+(() => {
+  const client = window.meeqanSupabase;
+  const $ = id => document.getElementById(id);
+  const authPanel = $("auth-panel"), dashboard = $("dashboard-panel"), message = $("auth-message");
+  const loginForm = $("login-form"), registerForm = $("register-form"), resetForm = $("reset-form");
+  if (!client) { message.textContent = "Secure connection is unavailable. Please contact Meeqan."; message.className = "portal-message error"; return; }
+  $("year").textContent = new Date().getFullYear();
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const showMessage = (text, type="") => { message.textContent = text; message.className = "portal-message" + (type ? " "+type : ""); };
+  const showMode = mode => {
+    loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset";
+    $("tab-login").classList.toggle("active", mode === "login"); $("tab-register").classList.toggle("active", mode === "register");
+    $("tab-login").parentElement.hidden = mode === "reset"; showMessage("");
+  };
+  $("tab-login").addEventListener("click", () => showMode("login"));
+  $("tab-register").addEventListener("click", () => showMode("register"));
+  $("forgot-link").addEventListener("click", e => { e.preventDefault(); $("reset-email").value = $("login-email").value.trim(); showMode("reset"); });
+  $("back-login").addEventListener("click", e => { e.preventDefault(); showMode("login"); });
+  const busy = (form, value, label) => { const button=form.querySelector('button[type="submit"]'); if(button){button.disabled=value;button.textContent=value?"Please wait…":label;} };
+  loginForm.addEventListener("submit", async e => {
+    e.preventDefault(); showMessage(""); busy(loginForm,true,"Sign In to Customer Portal");
+    const {error}=await client.auth.signInWithPassword({email:$("login-email").value.trim(),password:$("login-password").value});
+    busy(loginForm,false,"Sign In to Customer Portal");
+    if(error){showMessage(error.message || "Unable to sign in.", "error");return;}
+    await loadPortal();
+  });
+  registerForm.addEventListener("submit", async e => {
+    e.preventDefault(); showMessage(""); busy(registerForm,true,"Create Customer Account");
+    const email=$("register-email").value.trim();
+    const {data,error}=await client.auth.signUp({
+      email,password:$("register-password").value,
+      options:{data:{account_type:"customer",full_name:$("register-name").value.trim(),phone:$("register-phone").value.trim(),country:$("register-country").value.trim()},emailRedirectTo:window.location.origin+window.location.pathname}
+    });
+    busy(registerForm,false,"Create Customer Account");
+    if(error){showMessage(error.message || "Unable to create your account.", "error");return;}
+    if(data.session){showMessage("Account created successfully.", "success");await loadPortal();}
+    else {showMode("login");$("login-email").value=email;showMessage("Account created. Please verify your email using the message we sent, then sign in.", "success");}
+  });
+  resetForm.addEventListener("submit", async e => {
+    e.preventDefault(); busy(resetForm,true,"Send Password Reset Email");
+    const {error}=await client.auth.resetPasswordForEmail($("reset-email").value.trim(),{redirectTo:window.location.origin+window.location.pathname});
+    busy(resetForm,false,"Send Password Reset Email");
+    showMessage(error ? (error.message || "Unable to send reset email.") : "Password reset email sent. Check your inbox.", error?"error":"success");
+  });
+  $("signout-button").addEventListener("click", async () => { await client.auth.signOut(); dashboard.hidden=true;authPanel.hidden=false;showMode("login"); });
+  async function loadPortal(){
+    showMessage(""); const {data:{session},error:sessionError}=await client.auth.getSession();
+    if(sessionError || !session){dashboard.hidden=true;authPanel.hidden=false;return;}
+    const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id").eq("user_id",session.user.id).maybeSingle();
+    if(linkError || !link){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage(linkError?.message || "This login is not linked to a customer profile yet. Please contact Meeqan to link an existing customer account.", "error");return;}
+    const customerId=link.customer_id;
+    const [customerRes,bookingRes,paymentRes,visaRes]=await Promise.all([
+      client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
+      client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
+      client.from("payments").select("amount,currency,payment_method,reference_number,payment_date,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
+      client.from("visa_cases").select("country,type,submitted,application_status,documents_status,passport_expiry,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20)
+    ]);
+    const failed=[customerRes,bookingRes,paymentRes,visaRes].find(x=>x.error);
+    if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
+    const customer=customerRes.data||{};
+    $("welcome-name").textContent="Welcome, "+(customer.full_name||"Customer");
+    $("customer-email").textContent=customer.email||session.user.email||"";
+    const bookings=bookingRes.data||[],payments=paymentRes.data||[],visas=visaRes.data||[];
+    $("booking-count").textContent=bookings.length;$("payment-count").textContent=payments.length;$("visa-count").textContent=visas.length;
+    $("booking-list").innerHTML=bookings.length?bookings.map(b=>'<div class="portal-row"><span><strong>'+escapeHtml(b.booking_number||"Booking")+' · '+escapeHtml(b.service_type||"Travel service")+'</strong><small>Travel: '+escapeHtml(b.travel_date||"To be scheduled")+(b.return_date?" · Return: "+escapeHtml(b.return_date):"")+' · Passengers: '+escapeHtml(b.passengers??1)+' · '+escapeHtml(Number(b.total_amount||0).toLocaleString())+' '+escapeHtml(b.currency||"PKR")+'</small></span><span class="portal-pill">'+escapeHtml(b.status||"Pending")+'</span></div>').join(""):'<div class="portal-empty">No bookings are linked to your account yet.</div>';
+    $("payment-list").innerHTML=payments.length?payments.map(p=>'<div class="portal-row"><span><strong>'+escapeHtml(Number(p.amount||0).toLocaleString())+' '+escapeHtml(p.currency||"PKR")+'</strong><small>'+escapeHtml(p.payment_date||"")+' · '+escapeHtml(p.payment_method||"Payment")+' · '+escapeHtml(p.reference_number||"No reference")+'</small></span><span class="portal-pill">'+escapeHtml(p.status||"Pending")+'</span></div>').join(""):'<div class="portal-empty">No payment records are linked to your account yet.</div>';
+    $("visa-list").innerHTML=visas.length?visas.map(v=>'<div class="portal-row"><span><strong>'+escapeHtml(v.country||"Visa application")+' · '+escapeHtml(v.type||"Visa")+'</strong><small>Documents: '+escapeHtml(v.documents_status||"Pending")+(v.passport_expiry?" · Passport expiry: "+escapeHtml(v.passport_expiry):"")+'</small></span><span class="portal-pill">'+escapeHtml(v.application_status||"Not started")+'</span></div>').join(""):'<div class="portal-empty">No visa applications are linked to your account yet.</div>';
+    authPanel.hidden=true;dashboard.hidden=false;
+  }
+  client.auth.onAuthStateChange((event) => {
+    if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("reset");showMessage("Enter your new password in your email recovery link flow. If you need to set a new password, contact Meeqan support.");}
+  });
+  loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
+})();
