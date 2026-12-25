@@ -288,6 +288,7 @@ jobs:
           admin = Path('crm-meeqan/customer-accounts.html').read_text(encoding='utf-8')
           admin_js = Path('crm-meeqan/assets/js/customer-accounts.js').read_text(encoding='utf-8')
           invite = Path('supabase/functions/admin-invite-pilgrim/index.ts').read_text(encoding='utf-8')
+          link_fn = Path('supabase/functions/admin-link-customer/index.ts').read_text(encoding='utf-8')
           listing = Path('supabase/functions/admin-list-customer-links/index.ts').read_text(encoding='utf-8')
           access = Path('supabase/functions/admin-update-pilgrim-access/index.ts').read_text(encoding='utf-8')
           activation = Path('supabase/functions/activate-pilgrim-portal/index.ts').read_text(encoding='utf-8')
@@ -301,13 +302,13 @@ jobs:
           for item in ['pilgrim_submissions','pilgrim_payment_submissions','activate-pilgrim-portal','payment-proof-form','Print / Save PDF']:
               if item not in portal_js:
                   raise SystemExit('Customer portal workflow missing: ' + item)
-          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','linked-rows']:
+          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
               if item not in admin:
                   raise SystemExit('Admin pilgrim workspace missing: ' + item)
-          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions']:
+          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions','booking_id:bookingId','link-expiry']:
               if item not in admin_js:
                   raise SystemExit('Admin review/access workflow missing: ' + item)
-          for item in ['profile.role!=="admin"','bookingId','status:"invited"']:
+          for item in ['profile.role!=="admin"','bookingId','!uuid.test(bookingId)','Choose a future portal expiry date','status:"invited"']:
               if item not in invite:
                   raise SystemExit('Admin-only invitation or booking validation missing: ' + item)
           for item in ['status: "expired"','customer_bookings: bookings || []','expires_at']:
@@ -316,6 +317,9 @@ jobs:
           for item in ['profile.role!=="admin"','suspended','archived']:
               if item not in access:
                   raise SystemExit('Admin-only account lifecycle control missing: ' + item)
+          for item in ['!uuid.test(bookingId)','expiry.toISOString()','booking.customer_id !== customerId']:
+              if item not in link_fn:
+                  raise SystemExit('Manual link booking/expiry validation missing: ' + item)
           if 'link.status!=="active"' not in activation:
               raise SystemExit('Portal activation must reject non-active accounts')
           for item in ['ca.booking_id=bookings.id','ca.booking_id=vouchers.booking_id','ca.booking_id=invoices.booking_id','ca.booking_id=payments.booking_id']:
