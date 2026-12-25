@@ -232,7 +232,7 @@ jobs:
           crm = Path('crm-meeqan/assets/js/crm.js').read_text(encoding='utf-8')
           expense = Path('crm-meeqan/assets/js/expenses.config.js').read_text(encoding='utf-8')
           expense_html = Path('crm-meeqan/expenses.html').read_text(encoding='utf-8')
-          router = re.search(r'async function initPage\\(\\)\\s*\\{(.*?)\\n\\}', crm, re.S)
+          router = re.search(r'async function initPage\(\)\s*\{(.*?)\n\}', crm, re.S)
           if not router or 'if(page==="vouchers")return initVoucherPage();' not in router.group(1):
               raise SystemExit('Voucher Management route is missing')
           if crm.count('(async()=>{if(await enforceLogin())') != 1:
