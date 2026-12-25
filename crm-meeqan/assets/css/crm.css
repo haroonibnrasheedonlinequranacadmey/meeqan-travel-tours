@@ -210,3 +210,22 @@ body[data-page]:not([data-page="dashboard"]) .stat{border-radius:15px}
  body[data-page="dashboard"] .launcher-tile strong{font-size:10px}
 }
 @media(max-width:420px){body[data-page="dashboard"] .stats{grid-template-columns:1fr 1fr}body[data-page="dashboard"] .launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Pearl analytics styling for the dedicated Overview app */
+body[data-page="overview"] .content{background:radial-gradient(ellipse at 12% 0%,#eaf6ff 0,transparent 38%),linear-gradient(180deg,#fbfdff,#f4f7fb)!important}
+body[data-page="overview"] .stat-glow{background:linear-gradient(145deg,#fff,#fbfdff)!important;border:1px solid #e5edf4!important;box-shadow:0 8px 24px #254b7010!important;color:#243b56!important}
+body[data-page="overview"] .stat-glow .stat-top{color:#536a82}
+body[data-page="overview"] .stat-glow .stat-icon{background:linear-gradient(145deg,#42dafa,#1783c7);color:#fff;box-shadow:0 0 14px #16c9e866}
+body[data-page="overview"] .stat-glow strong{color:#1c3857;text-shadow:none}
+body[data-page="overview"] .stat-glow small{color:#8292a4}
+body[data-page="overview"] .analytics-panel{background:linear-gradient(145deg,#fff,#fbfdff);border:1px solid #e4edf5;box-shadow:0 9px 26px #2449680c}
+body[data-page="overview"] .analytics-head{color:#263f5c}
+body[data-page="overview"] .analytics-head small{color:#8191a3}
+body[data-page="overview"] .activity-item{color:#60758c}
+body[data-page="overview"] .activity-item small{color:#687e94}
+body[data-page="overview"] .activity-item b{color:#2a4562}
+body[data-page="overview"] .health-ring{box-shadow:0 0 20px color-mix(in srgb,var(--ring-color) 32%,transparent),0 0 0 7px #fff}
+body[data-page="overview"] .health-ring:before{background:#fff;border:1px solid #e8eef5}
+body[data-page="overview"] .health-ring strong{color:#243d5b}
+body[data-page="overview"] .health-ring small{color:#7a8b9e}
+@media(max-width:650px){body[data-page="overview"] .analytics-grid{grid-template-columns:1fr}}
