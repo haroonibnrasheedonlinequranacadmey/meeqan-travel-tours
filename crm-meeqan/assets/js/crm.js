@@ -83,7 +83,7 @@ const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dateOnly=v=>v?String(v).slice(0,10):"";
 const shortId=(id,prefix)=>id?prefix+"-"+String(id).replaceAll("-","").slice(0,8).toUpperCase():"";
-let currentSession=null,currentProfile=null,currentData=[],pageConfig=null,relationCache={suppliers:[],bookings:[]};
+let currentSession=null,currentProfile=null,currentData=[],pageConfig=null,relationCache={suppliers:[],bookings:[],hotels:[],contracts:[]};
 
 function toast(msg,error=false){
   const t=$("#toast"); if(!t)return;
@@ -184,6 +184,12 @@ function setupMeeqanAppShell(){
 function applyMeeqanBackground(){const content=$(".content");if(content){content.style.backgroundImage="none";content.classList.remove("crm-content-backdrop");}}
 async function loadRows(page){
   const cfg=PAGE_MAP[page]; if(!cfg)return [];
+  if(page==="hotel-contracts"||page==="hotel-seasonal-rates"){
+    const jobs=[supabaseClient.from("hotels").select("id,name,city").order("name"),supabaseClient.from("suppliers").select("id,name").order("name")];
+    if(page==="hotel-seasonal-rates")jobs.push(supabaseClient.from("hotel_contracts").select("id,contract_number").order("created_at",{ascending:false}));
+    const refs=await Promise.all(jobs);for(const ref of refs)if(ref.error)throw ref.error;
+    relationCache={...relationCache,hotels:refs[0].data||[],suppliers:refs[1].data||[],contracts:refs[2]?.data||[]};
+  }
   if(page==="supplier-transactions"){
     const [sr,br]=await Promise.all([supabaseClient.from("suppliers").select("id,name,supplier_code").order("name"),supabaseClient.from("bookings").select("id,booking_number,customer").order("created_at",{ascending:false}).limit(500)]);
     if(sr.error)throw sr.error;if(br.error)throw br.error;relationCache={suppliers:sr.data||[],bookings:br.data||[]};
@@ -219,6 +225,7 @@ function openForm(row={}){
   fields.innerHTML=formFields.map(f=>{
     const val=row[f.key]??"";
     if(f.type==="select")return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}>${f.options.map(o=>`<option value="${esc(o)}" ${String(val||f.options[0])===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+    if(["hotel","supplier","contract"].includes(f.type)){const rows=relationCache[f.type==="hotel"?"hotels":f.type==="supplier"?"suppliers":"contracts"]||[];const label=x=>f.type==="hotel"?x.name+" · "+x.city:f.type==="supplier"?x.name:x.contract_number;return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}><option value="">${f.required?"Select "+f.label:"None"}</option>${rows.map(x=>`<option value="${esc(x.id)}" ${String(val)===x.id?"selected":""}>${esc(label(x))}</option>`).join("")}</select></div>`;}
     if(f.type==="supplier"||f.type==="booking"){const rows=relationCache[f.type==="supplier"?"suppliers":"bookings"]||[];const label=x=>f.type==="supplier"?(x.name+(x.supplier_code?" · "+x.supplier_code:"")):((x.booking_number||x.id.slice(0,8))+" · "+(x.customer||"Booking"));return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}><option value="">${f.type==="supplier"?"Select supplier":"No linked booking"}</option>${rows.map(x=>`<option value="${esc(x.id)}" ${String(val)===x.id?"selected":""}>${esc(label(x))}</option>`).join("")}</select></div>`;}
     if(f.type==="textarea")return `<div class="field full"><label for="f-${f.key}">${esc(f.label)}</label><textarea id="f-${f.key}" name="${f.key}" rows="3">${esc(val)}</textarea></div>`;
     return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>`;
