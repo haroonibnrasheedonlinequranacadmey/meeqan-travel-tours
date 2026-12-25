@@ -7,7 +7,7 @@ const CRM = {
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
-    ["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
+    ["suppliers","Suppliers"],["quotations","Quotations"],["invoices","Invoices"],["expenses","Expenses"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
   ]
 };
@@ -39,6 +39,18 @@ const PAGE_MAP = {
   tours: {table:"tours", singular:"Tour", order:"created_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"TOUR"),name:r.name||"",destination:r.destination||"",date:dateOnly(r.start_date),capacity:r.capacity||0,status:r.status||"Planned",description:r.description||""}),
     fromUi:o=>({name:o.name,destination:o.destination||null,start_date:o.date||null,capacity:Number(o.capacity||0),status:o.status||"Planned",description:o.description||null})},
+  suppliers: {table:"suppliers", singular:"Supplier", order:"created_at",
+    toUi:r=>({id:r.id,code:r.supplier_code||shortId(r.id,"SUP"),name:r.name||"",contact:r.contact_person||"",phone:r.phone||"",email:r.email||"",service:r.service_type||"",country:r.country||"",status:r.status||"active",notes:r.notes||""}),
+    fromUi:o=>({name:o.name,contact_person:o.contact||null,phone:o.phone||null,email:o.email||null,service_type:o.service||null,country:o.country||null,status:o.status||"active",notes:o.notes||null})},
+  quotations: {table:"quotations", singular:"Quotation", order:"created_at",
+    toUi:r=>({id:r.id,code:r.quotation_number||shortId(r.id,"QUO"),customer:r.customer_id||"",booking:r.booking_id||"",issue:dateOnly(r.issue_date),valid:dateOnly(r.valid_until),currency:r.currency||"PKR",total:Number(r.total||0),status:r.status||"draft",notes:r.notes||""}),
+    fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,issue_date:o.issue||null,valid_until:o.valid||null,currency:o.currency||"PKR",total:Number(o.total||0),status:o.status||"draft",notes:o.notes||null,created_by:currentSession.user.id})},
+  invoices: {table:"invoices", singular:"Invoice", order:"created_at",
+    toUi:r=>({id:r.id,code:r.invoice_number||shortId(r.id,"INV"),customer:r.customer_id||"",quotation:r.quotation_id||"",issue:dateOnly(r.issue_date),due:dateOnly(r.due_date),currency:r.currency||"PKR",total:Number(r.total||0),paid:Number(r.paid_amount||0),status:r.status||"draft",notes:r.notes||""}),
+    fromUi:o=>({customer_id:o.customer||null,quotation_id:o.quotation||null,issue_date:o.issue||null,due_date:o.due||null,currency:o.currency||"PKR",total:Number(o.total||0),paid_amount:Number(o.paid||0),status:o.status||"draft",notes:o.notes||null,created_by:currentSession.user.id})},
+  expenses: {table:"expenses", singular:"Expense", order:"expense_date",
+    toUi:r=>({id:r.id,code:r.expense_number||shortId(r.id,"EXP"),date:dateOnly(r.expense_date),category:r.category||"",description:r.description||"",supplier:r.supplier_id||"",amount:Number(r.amount||0),currency:r.currency||"PKR",method:r.payment_method||"",status:r.status||"pending"}),
+    fromUi:o=>({expense_date:o.date||null,category:o.category,description:o.description||null,supplier_id:o.supplier||null,amount:Number(o.amount||0),currency:o.currency||"PKR",payment_method:o.method||null,status:o.status||"pending",created_by:currentSession.user.id})},
   payments: {table:"payments", singular:"Payment", order:"created_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"PAY"),reference:r.reference||r.reference_number||"",customer:r.customer||"",amount:Number(r.amount||0),due:dateOnly(r.due||r.payment_date),status:({pending:"Pending",verified:"Verified",rejected:"Rejected",refunded:"Refunded"})[String(r.status||"pending").toLowerCase()]||r.status||"Pending",notes:r.notes||""}),
     fromUi:o=>({reference:o.reference||null,reference_number:o.reference||null,customer:o.customer||null,amount:Number(o.amount||0),due:o.due||null,payment_date:o.due||null,status:({"Pending":"pending","Verified":"verified","Rejected":"rejected","Refunded":"refunded"})[o.status]||"pending",notes:o.notes||null})},
@@ -65,14 +77,16 @@ function toast(msg,error=false){
 function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
-  if(role()==="staff")return page!=="staff";
-  if(role()==="accounts")return ["dashboard","overview","payments"].includes(page);
+  if(role()==="staff")return page!=="staff" && page!=="expenses";
+  if(role()==="accounts")return ["dashboard","overview","payments","suppliers","quotations","invoices","expenses","reports"].includes(page);
   return false;
 }
 function canWrite(page){
   const currentRole=role();
   if(page==="staff") return currentRole==="admin";
-  if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content"].includes(page)) return ["admin","staff"].includes(currentRole);
+  if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content","suppliers","quotations"].includes(page)) return ["admin","staff"].includes(currentRole);
+  if(page==="invoices") return ["admin","staff","accounts"].includes(currentRole);
+  if(page==="expenses") return ["admin","accounts"].includes(currentRole);
   if(page==="payments") return ["admin","accounts"].includes(currentRole);
   return false;
 }
