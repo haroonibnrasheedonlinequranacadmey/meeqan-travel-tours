@@ -92,6 +92,8 @@ jobs:
                   raise SystemExit('Missing KSA filter: ' + control)
           if 'KSA notification was sent' not in js:
               raise SystemExit('KSA report must clearly remain read-only')
+          if 'id="print"' not in html or 'window.print()' not in js:
+              raise SystemExit('KSA report print / Save PDF action is missing')
           print('Six KSA report types, source tables, filters and read-only behavior verified.')
           PY
       - name: Verify public CMS loader cache version
