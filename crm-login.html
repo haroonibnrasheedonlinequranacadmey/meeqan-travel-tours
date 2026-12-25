@@ -63,6 +63,18 @@
 <script src="crm-meeqan/assets/js/supabase-config.js"></script>
 <script>
 const supabaseClient=window.meeqanSupabase;
+async function getCrmLoginProfile(userId){
+ const readProfile=field=>supabaseClient.from('profiles').select('id,role,'+field).eq('id',userId).maybeSingle();
+ let result=await readProfile('active');
+ const message=String(result.error?.message||'').toLowerCase();
+ const code=String(result.error?.code||'');
+ const missing=code==='42703'||code==='PGRST204'||/could not find.*active.*column|column .*active.*does not exist|active.*schema cache/.test(message);
+ if(result.error&&missing){
+  result=await readProfile('is_active');
+  if(!result.error&&result.data)result.data={...result.data,active:result.data.is_active};
+ }
+ return result;
+}
 document.getElementById('year').textContent = new Date().getFullYear();
 const loginForm=document.getElementById('crmLoginForm');
 const loginError=document.getElementById('loginError');
@@ -109,7 +121,7 @@ loginForm.addEventListener('submit', async function(event){
  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
  if(error){button.disabled=false; button.textContent='Login to Meeqan CRM'; loginError.textContent=error.message||'Invalid login credentials.';return;}
  if(!data.user){button.disabled=false; button.textContent='Login to Meeqan CRM'; loginError.textContent='Login failed. Please try again.';return;}
- const {data:profile,error:profileError}=await supabaseClient.from('profiles').select('id,role,active').eq('id',data.user.id).maybeSingle();
+ const {data:profile,error:profileError}=await getCrmLoginProfile(data.user.id);
  if(profileError){await supabaseClient.auth.signOut();button.disabled=false;button.textContent='Login to Meeqan CRM';loginError.textContent='CRM profile lookup failed: '+(profileError.message||'Unable to read profile.');return;}
  if(!profile){await supabaseClient.auth.signOut();button.disabled=false;button.textContent='Login to Meeqan CRM';loginError.textContent='Your CRM profile is not configured. Contact the administrator.';return;}
  if(profile.active===false){await supabaseClient.auth.signOut();button.disabled=false;button.textContent='Login to Meeqan CRM';loginError.textContent='Your CRM account is inactive.';return;}
