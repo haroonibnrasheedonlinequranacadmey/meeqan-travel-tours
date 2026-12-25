@@ -748,17 +748,33 @@ async function initVoucherPage(){
     bookingSelect.innerHTML='<option value="">No linked booking</option>'+bookings.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.booking_number||"Booking")+' · '+esc(x.customer||"")+' · '+esc(x.service_type||"")+'</option>').join("");
   };
   try{
-    const [cr,br,vr,hr]=await Promise.all([
+    // Core voucher data must load independently of the optional hotel directory.
+    // Accounts users can read vouchers but intentionally cannot browse hotel master data.
+    const [cr,br,vr]=await Promise.all([
       supabaseClient.from("customers").select("id,full_name,name,phone").order("created_at",{ascending:false}),
       supabaseClient.from("bookings").select("id,booking_number,customer_id,customer,service_type,travel_date,return_date,passengers,total_amount,currency").order("created_at",{ascending:false}),
-      supabaseClient.from("vouchers").select("*").order("created_at",{ascending:false}),
-      supabaseClient.from("hotels").select("id,name,city").eq("active",true).order("name")
+      supabaseClient.from("vouchers").select("*").order("created_at",{ascending:false})
     ]);
-    if(cr.error)throw cr.error;if(br.error)throw br.error;if(vr.error)throw vr.error;if(hr.error)throw hr.error;
-    customers=cr.data||[];bookings=br.data||[];rows=vr.data||[];hotelDirectory=hr.data||[];
-    const hotelOptions=hotelDirectory.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name+" · "+x.city)+'</option>').join("");$("#v-makkah-hotel").innerHTML='<option value="">Select hotel</option>'+hotelOptions;$("#v-madinah-hotel").innerHTML='<option value="">Select hotel</option>'+hotelOptions;$("#filter-makkah").innerHTML='<option value="">All Makkah hotels</option>'+hotelDirectory.filter(x=>x.city==="Makkah").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");$("#filter-madinah").innerHTML='<option value="">All Madinah hotels</option>'+hotelDirectory.filter(x=>x.city==="Madinah").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
+    if(cr.error)throw new Error("Customers: "+cr.error.message);
+    if(br.error)throw new Error("Bookings: "+br.error.message);
+    if(vr.error)throw new Error("Vouchers: "+vr.error.message);
+    customers=cr.data||[];bookings=br.data||[];rows=vr.data||[];
+    const hr=await supabaseClient.from("hotels").select("id,name,city").eq("active",true).order("name");
+    if(!hr.error)hotelDirectory=hr.data||[];
+    else console.warn("Voucher hotel filters unavailable for this role:",hr.error.message);
+    const hotelOptions=hotelDirectory.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name+" · "+x.city)+'</option>').join("");
+    $("#v-makkah-hotel").innerHTML='<option value="">Select hotel</option>'+hotelOptions;
+    $("#v-madinah-hotel").innerHTML='<option value="">Select hotel</option>'+hotelOptions;
+    $("#filter-makkah").innerHTML='<option value="">All Makkah hotels</option>'+hotelDirectory.filter(x=>x.city==="Makkah").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
+    $("#filter-madinah").innerHTML='<option value="">All Madinah hotels</option>'+hotelDirectory.filter(x=>x.city==="Madinah").map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");
     fillOptions();draw();
-  }catch(error){toast(error.message||"Unable to load vouchers.",true);return}
+  }catch(error){
+    const message=error.message||"Unable to load vouchers.";
+    toast(message,true);
+    if(rowsEl)rowsEl.innerHTML='<tr><td colspan="8" class="empty">Voucher list could not load: '+esc(message)+'. Check your account access or refresh the page.</td></tr>';
+    const count=$("#voucher-count");if(count)count.textContent="Unable to load";
+    return;
+  }
   function draw(){
     const q=val("voucher-search").toLowerCase(),status=val("filter-status"),group=val("filter-group").toLowerCase(),family=val("filter-family").toLowerCase(),branch=val("filter-branch").toLowerCase(),visa=val("filter-visa").toLowerCase(),room=val("filter-room").toLowerCase(),makkah=val("filter-makkah"),madinah=val("filter-madinah"),unbooked=$("#filter-unbooked").checked;
     const between=(v,a,b)=>{const d=String(v||"").slice(0,10);return (!a||d>=a)&&(!b||d<=b)};
