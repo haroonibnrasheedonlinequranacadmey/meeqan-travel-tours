@@ -224,6 +224,24 @@ async function writeWithSchemaFallback(builderFactory,payload){
   }
   return {error:new Error("Unable to save record because the Supabase table schema could not be reconciled."),data:null};
 }
+async function deleteCrudRow(table,id){
+  const existing=await supabaseClient.from(table).select("id").eq("id",id).maybeSingle();
+  if(existing.error)return {error:existing.error};
+  if(!existing.data)return {message:"This record is no longer in the database. Refresh the page."};
+  if(table==="suppliers"){
+    const linked=await supabaseClient.from("supplier_transactions").select("id",{count:"exact",head:true}).eq("supplier_id",id);
+    if(linked.error)return {error:linked.error};
+    if((linked.count||0)>0)return {message:"This supplier has "+linked.count+" ledger transaction(s). Keep the financial history safe: mark the supplier Inactive instead of deleting it."};
+  }
+  const result=await supabaseClient.from(table).delete().eq("id",id).select("id");
+  if(result.error)return {error:result.error};
+  if(result.data?.length)return {deleted:true};
+  const check=await supabaseClient.from(table).select("id").eq("id",id).maybeSingle();
+  if(check.error)return {error:check.error};
+  return {message:check.data
+    ?"The record still exists. Supabase blocked the delete; check the signed-in Admin role and this table's DELETE policy."
+    :"The record was already removed. Refresh the page."};
+}
 async function initCrud(){
   const page=document.body.dataset.page; const cfg=PAGE_MAP[page]; if(!cfg)return;
   pageConfig=cfg;
@@ -266,9 +284,9 @@ async function initCrud(){
     const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
     if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row){if(page==="staff" && row.role==="Admin"){toast("The Admin owner profile is protected.",true);return}openForm(row)}}
     if(del && canDelete(page) && confirm("Delete this record?")){
-      const {data,error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete).select("id");
-      if(error){toast(error.message||"Delete failed.",true);return}
-      if(!data?.length){toast("Supabase did not confirm the record was deleted.",true);return}
+      const result=await deleteCrudRow(cfg.table,del.dataset.delete);
+      if(result.error){toast(result.error.message||"Delete failed.",true);return}
+      if(!result.deleted){toast(result.message||"Delete could not be confirmed.",true);return}
       toast("Record deleted.");currentData=await loadRows(page);renderTable(currentData);
     }
   });
@@ -481,9 +499,9 @@ async function initCrud(){
     const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
     if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row){if(page==="staff" && row.role==="Admin"){toast("The Admin owner profile is protected.",true);return}openForm(row)}}
     if(del && canDelete(page) && confirm("Delete this record?")){
-      const {data,error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete).select("id");
-      if(error){toast(error.message||"Delete failed.",true);return}
-      if(!data?.length){toast("Supabase did not confirm the record was deleted.",true);return}
+      const result=await deleteCrudRow(cfg.table,del.dataset.delete);
+      if(result.error){toast(result.error.message||"Delete failed.",true);return}
+      if(!result.deleted){toast(result.message||"Delete could not be confirmed.",true);return}
       toast("Record deleted.");currentData=await loadRows(page);renderTable(currentData);
     }
   });
@@ -709,7 +727,7 @@ async function initVoucherPage(){
     if(b.dataset.print)printVoucher(x);
     if(b.dataset.share){const verifyUrl=new URL("../voucher-verify.html?code="+encodeURIComponent(x.verification_code),window.location.href).href;const msg="Meeqan Travel & Tours voucher "+x.voucher_number+"\nType: "+x.voucher_type+"\nCustomer: "+x.customer_name+"\nDestination: "+(x.destination||"—")+"\nDates: "+(x.start_date||"—")+" to "+(x.end_date||"—")+"\nStatus: "+x.status+"\nVerify online: "+verifyUrl;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener");}
     if(b.dataset.edit)openVoucher(x);
-    if(b.dataset.delete&&canDelete("vouchers")&&confirm("Delete this voucher permanently?")){const r=await supabaseClient.from("vouchers").delete().eq("id",x.id).select("id");if(r.error){toast(r.error.message,true);return;}if(!r.data?.length){toast("Voucher was not deleted.",true);return;}rows=rows.filter(v=>v.id!==x.id);draw();toast("Voucher deleted.");}
+    if(b.dataset.delete&&canDelete("vouchers")&&confirm("Delete this voucher permanently?")){const r=await supabaseClient.from("vouchers").delete().eq("id",x.id).select("id");if(r.error){toast(r.error.message,true);return;}if(!r.data?.length){const check=await supabaseClient.from("vouchers").select("id").eq("id",x.id).maybeSingle();toast(check.data?"Supabase blocked voucher deletion. Check Admin role and voucher DELETE policy.":"Voucher was already removed. Refresh the list.",true);return;}rows=rows.filter(v=>v.id!==x.id);draw();toast("Voucher deleted.");}
   });
   if(!canWrite("vouchers"))$("#voucher-add").disabled=true;
 }
