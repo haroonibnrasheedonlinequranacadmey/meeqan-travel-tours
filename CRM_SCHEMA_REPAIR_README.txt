@@ -1,9 +1,22 @@
-MEEQAN CRM — DATABASE COMPATIBILITY NOTE
+MEEQAN CRM — LIVE DATABASE COMPATIBILITY NOTE
 
-This package updates the CRM JavaScript mappings to use the existing Supabase tables and columns reported by the project schema. It does not change the website design or login flow.
+The existing Meeqan Travel & Tours Supabase project is connected to the CRM frontend. The project already has its own live schema and RLS policies.
 
-IMPORTANT: Do not run the older 05_repair_existing_schema.sql from any previous ZIP. It creates duplicate tables and expects columns that are not in your live schema. This package intentionally does not include that unsafe repair script.
+IMPORTANT:
+- Do not run the legacy SQL scripts in crm-meeqan/sql/00_core.sql through 04_payments_notifications_settings.sql against the live project. They describe an older schema and may create conflicting/duplicate tables.
+- Do not run older repair scripts that create replacement tables.
+- Existing public tables have RLS enabled. Preserve the current policies and data unless a reviewed change is specifically required.
+- Browser code must use only the Supabase publishable key. Never expose service_role or secret keys.
 
-The frontend can only save if the signed-in account has permission under the existing Supabase Row Level Security (RLS) policies. This ZIP does not change or reset RLS policies, user roles, or existing records. If saving still reports a permission/RLS error, share the exact error text before changing database policies.
+Authentication:
+- CRM login and password recovery use Supabase Auth.
+- CRM routes require a valid session and an active public.profiles record.
+- Existing database roles are admin, staff, and accounts.
+- New Auth users receive a default staff profile through the on_auth_user_created_crm trigger.
+- The trigger function cannot be invoked directly by anon or authenticated API roles.
 
-Please upload the website files and test one record per section. This package has not been connected to your live Supabase project, so a live save cannot be guaranteed from offline checks alone.
+Production items still requiring dashboard configuration or testing:
+- Enable leaked-password protection in Supabase Auth settings.
+- Verify email and password-reset delivery/redirect URLs.
+- Test sign-in, recovery, staff provisioning, and each role's access before storing real customer/passport/visa/payment data.
+- Audit logging and automated business-event notifications are not yet configured.
