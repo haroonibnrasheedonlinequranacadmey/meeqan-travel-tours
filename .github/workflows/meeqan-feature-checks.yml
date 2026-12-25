@@ -150,7 +150,7 @@ jobs:
           if 'db.from("voucher_passengers").insert(payload)' in js:
               raise SystemExit('Client must not write voucher passenger assignments directly')
           migration = Path('supabase/migrations/20261225172520_make_voucher_capacity_concurrency_safe.sql').read_text(encoding='utf-8')
-          for guard in ['assigned_guest_count', 'private.guard_voucher_passenger_assignment', 'private.release_voucher_passenger_capacity', 'for update']:
+          for guard in ['assigned_guest_count', 'private.guard_voucher_passenger_assignment', 'private.release_voucher_passenger_capacity', 'assigned_guest_count < v.guest_count']:
               if guard not in migration:
                   raise SystemExit('Server-side capacity migration is missing: ' + guard)
           print('Transactional passenger assignment RPC, booking validation and atomic capacity guard verified.')
