@@ -39,7 +39,7 @@
 <p>Sign in to open the Meeqan CRM workspace.</p>
 <div class="crm-note"><strong>Secure CRM access</strong><br>Sign in with your Supabase CRM account.</div>
 <form id="crmLoginForm">
-<label for="username">Work email or username</label><input id="username" name="username" autocomplete="username" required>
+<label for="username">Work email</label><input id="username" name="username" type="email" inputmode="email" autocomplete="email" required>
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <p style="margin:10px 0 0;text-align:right"><a href="#" id="forgotPasswordLink">Forgot password?</a></p>
 <p class="crm-error" id="loginError" role="alert" aria-live="polite"></p>

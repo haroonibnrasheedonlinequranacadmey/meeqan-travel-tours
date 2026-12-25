@@ -64,14 +64,13 @@ function toast(msg,error=false){
 }
 function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canWrite(page){
-  if(page==="staff") return role()==="admin";
-  if(["customers","inquiries","bookings"].includes(page)) return ["admin","manager","agent"].includes(role());
-  if(["packages","hotels","flights","transport","visas","tours"].includes(page)) return ["admin","manager"].includes(role());
-  if(page==="payments") return ["admin","manager","finance"].includes(role());
-  if(page==="website-content") return ["admin","manager"].includes(role());
+  const currentRole=role();
+  if(page==="staff") return currentRole==="admin";
+  if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content"].includes(page)) return ["admin","staff"].includes(currentRole);
+  if(page==="payments") return ["admin","accounts"].includes(currentRole);
   return false;
 }
-function canDelete(page){return role()==="admin" || (page==="payments" && ["admin","manager","finance"].includes(role()))}
+function canDelete(page){return role()==="admin"}
 function setConnectionUI(){
   const name=currentProfile?.full_name||currentSession?.user?.email||"CRM User";
   const roleText=(currentProfile?.role||"staff").replace("_"," ");
@@ -304,7 +303,7 @@ async function initSettings(){
   if(currency)currency.value=settings.default_currency?.value??settings.default_currency??"PKR";
   if(tz)tz.value=settings.timezone?.value??settings.timezone??"Asia/Karachi";
   $("#save-settings")?.addEventListener("click",async()=>{
-    if(!["admin","manager"].includes(role())){toast("Only Admin or Manager can save settings.",true);return}
+    if(!["admin","staff"].includes(role())){toast("Only Admin or Staff can save settings.",true);return}
     const rows=[
       {key:"business_name",value:{value:name.value.trim()}},
       {key:"business_email",value:{value:email.value.trim()}},
@@ -316,7 +315,7 @@ async function initSettings(){
     if(error){toast(error.message||"Unable to save settings.",true);return}
     toast("Settings saved to Supabase.");
   });
-  if(!["admin","manager"].includes(role()))$("#save-settings")?.setAttribute("disabled","true");
+  if(!["admin","staff"].includes(role()))$("#save-settings")?.setAttribute("disabled","true");
 }
 async function initPage(){
   const page=document.body.dataset.page;

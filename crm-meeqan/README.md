@@ -1,29 +1,37 @@
-# Meeqan Travel & Tours — CRM frontend starter
+# Meeqan Travel & Tours — CRM
 
-This package contains CRM-only pages. It does not replace or include your public marketing website.
+This is the private CRM workspace. It is separate from the public marketing website.
 
-## Included pages
-- `crm-login.html`
-- `dashboard.html`, `notifications.html`, `customers.html`, `bookings.html`, `inquiries.html`
+## Pages and modules
+- `crm-login.html` — staff login and password recovery
+- `dashboard.html`, `notifications.html`
+- `customers.html`, `inquiries.html`, `bookings.html`
 - `packages.html`, `hotels.html`, `flights.html`, `transport.html`, `visas.html`, `tours.html`
 - `payments.html`, `staff.html`, `reports.html`, `website-content.html`, `settings.html`
-- Shared CSS and JS under `assets/`
-- Supabase SQL scripts under `sql/`, split by implementation phase
+- Shared styles and scripts are under `assets/`.
 
-## Important current status
-- Frontend is prepared first as requested; Supabase is not connected yet.
-- CRUD pages run in browser-only demo mode using localStorage. Do not enter real customer, passport, visa, or payment information.
-- Login is intentionally disabled until Supabase Auth is configured; there are no hard-coded credentials.
-- SQL scripts are provided for staged review, not executed automatically. Run them only in a Supabase project after reviewing. Start with `00_core.sql`, then modules in numerical order.
-- Before production use, test RLS with separate admin/manager/agent/finance/read-only accounts, configure password reset, email verification, audit logging, backups, and storage policies.
+## Authentication and protected routes
+- Supabase Auth email/password login and password reset are connected.
+- Every CRM page checks for a valid Supabase session and an active `public.profiles` row before initializing.
+- Logout clears the Supabase session.
+- Public self-registration is intentionally not available; this is an authorized-staff CRM.
+- To add staff, create/invite the user in Supabase Authentication. The `on_auth_user_created_crm` trigger creates a default `staff` profile.
+- Existing database roles are `admin`, `staff`, and `accounts`. The current owner profile is admin.
+- Role checks in the browser are convenience controls only; Supabase RLS policies enforce access to database rows.
 
-## Deploying to GitHub
-Upload the files/folders into your repository root (or into a dedicated CRM folder). If hosted inside a subfolder, update relative links if needed. GitHub Pages serves static frontend files only; Supabase supplies authentication/database later.
+## Existing Supabase project
+Project ref: `jrzxymykwcelpxxkbwlz`
 
-## Planned integration sequence
-1. Supabase project URL + publishable/anon key in a separate config file (never service_role key in browser code).
-2. Auth, protected routes, profile/role loading and logout.
-3. Customers, then inquiries, then bookings.
-4. Travel service modules.
-5. Payments, notifications, staff, reports, website content, settings.
-6. RLS verification and production security review.
+The project already contains the CRM schema. Do not run the old `sql/00_core.sql` through `sql/04_payments_notifications_settings.sql` files against this live project: those scripts describe an older, incompatible schema and include duplicate table names. Do not run any legacy repair script that creates replacement tables.
+
+## Security and production checklist
+- Keep only the publishable key in `assets/js/supabase-config.js`. Never expose a secret/service-role key in browser code.
+- RLS is enabled on all current public tables.
+- Profile creation runs through a database trigger; the trigger function is not directly executable by anon/authenticated API roles.
+- Enable leaked-password protection in Supabase Auth settings.
+- Verify email confirmation and password-reset redirect URLs in the Supabase Dashboard.
+- The audit-log table and automated business-event notifications are not configured yet.
+- Test each role and every CRM workflow before entering real customer, passport, visa, or payment data.
+
+## Deployment
+GitHub Pages hosts the static frontend. The public website links to `/crm-login.html`; successful login redirects to this protected CRM directory.

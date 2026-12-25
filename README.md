@@ -1,31 +1,30 @@
-# Meeqan Travel & Tours Website
+# Meeqan Travel & Tours
 
-Static, GitHub Pages-ready website for Meeqan Travel & Tours.
+Public travel website and private staff CRM for Meeqan Travel & Tours.
 
-## Main pages
-- `index.html` — Home
-- `about-us.html` — About Us
-- `umrah-packages.html` — Hajj & Umrah
-- `hotels.html` — All hotels
-- `makkah-hotels.html` — Makkah hotel directory
-- `madinah-hotels.html` — Madinah hotel directory
-- `hotel-details.html` — hotel details/gallery template
-- `flights.html`, `tours.html`, `services.html`
-- `umrah-visa.html`, `transport.html`, `ticketing.html`
-- `our-companies.html`, `careers.html`, `contact-us.html`
+## Public website
+The marketing website is a static GitHub Pages site. Main pages include Home, About, Hajj & Umrah packages, hotels, flights, tours, services, visa information, transport, companies, careers, and contact.
 
-## Contact and channels
-- Phone/WhatsApp: 03097570707
-- Email: info.meeqanofficial@gmail.com
-- Office: Blue Area, Islamabad, Pakistan
-- Instagram: https://instagram.com/meeqantravel
-- Facebook: https://www.facebook.com/share/1Fk7o1yTkS/
-- Threads: https://www.threads.com/@meeqantravel
-- TikTok: https://www.tiktok.com/@meeqan.travel
-- WhatsApp Channel: https://whatsapp.com/channel/0029VbDAL8H3bbUvzDMEtM2F
+## Private CRM
+- Public CRM entry: `crm-login.html`
+- Protected CRM workspace: `crm-meeqan/dashboard.html`
+- CRM modules: customers, inquiries, bookings, packages, hotels, flight requests, transport requests, visa cases, tours, payments, staff, reports, website content, notifications, and settings.
+- Authentication and password recovery use Supabase Auth.
+- Protected CRM pages require a valid Supabase session and an active row in `public.profiles`.
+- No public self-registration is exposed. Add authorized staff accounts in Supabase Authentication; the database trigger creates a default `staff` profile.
+- Roles in the existing database are `admin`, `staff`, and `accounts`. The existing owner profile is `admin`.
+- All 15 public tables have Row Level Security enabled. Database policies remain the final access-control boundary.
 
-## Important notes
-This is a static frontend. CRM login is visible as a placeholder only and is not connected to authentication. Forms open WhatsApp or provide enquiry guidance; there is no live hotel/flight inventory, payment gateway, saved booking database, or live visa processing integration. Hotel imagery is illustrative unless explicitly verified. Confirm rates, availability, property details and visa requirements before booking.
+## Existing Supabase connection
+The CRM uses the existing Supabase project `jrzxymykwcelpxxkbwlz` (Meeqan Travel & Tours). Browser code uses only the publishable key. Never place a Supabase secret/service-role key in frontend code.
 
-## Deploy on GitHub Pages
-Keep `index.html` in the repository root and preserve the `assets/` folder structure. Enable GitHub Pages from the repository's main branch/root.
+## Current limitations to complete before full commercial production
+- No live airline inventory, hotel availability feed, visa-processing provider, or payment gateway is connected.
+- Public enquiry forms guide visitors to contact the business; they do not create confirmed third-party reservations.
+- An audit-log table and automated business-event notification triggers are not configured.
+- Enable Supabase leaked-password protection and verify email/password reset delivery in the project Auth settings.
+- Test sign-in, password recovery, staff provisioning, and every CRM module with separate admin, staff, and accounts users before handling real customer/passport/payment information.
+- Verify all travel rates, hotel details, and visa requirements with providers before publishing or confirming bookings.
+
+## Deploy
+GitHub Pages serves the static website. Keep `index.html` in the repository root and preserve the `assets/` folder structure. CRM pages are served from the `crm-meeqan/` directory.
