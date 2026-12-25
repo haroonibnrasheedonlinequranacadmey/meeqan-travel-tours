@@ -294,6 +294,7 @@ jobs:
           scoped = Path('supabase/migrations/20261226190000_scope_pilgrim_portal_to_assigned_booking.sql').read_text(encoding='utf-8')
           proof = Path('supabase/migrations/20261226200000_pilgrim_payment_proof_submissions.sql').read_text(encoding='utf-8')
           booking_fk = Path('supabase/migrations/20261226201500_customer_portal_booking_fk.sql').read_text(encoding='utf-8')
+          review_lock = Path('supabase/migrations/20261226203000_lock_pilgrim_review_metadata.sql').read_text(encoding='utf-8')
           for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
@@ -325,6 +326,10 @@ jobs:
                   raise SystemExit('Payment proof RLS workflow missing: ' + item)
           if 'customer_accounts_booking_id_fkey' not in booking_fk:
               raise SystemExit('Portal booking foreign-key integrity missing')
+          if 'win.opener=null' not in portal_js:
+              raise SystemExit('Voucher print popup must open safely and reliably')
+          if 'drop policy if exists pilgrim_submissions_customer_update' not in review_lock:
+              raise SystemExit('Customer must not edit Admin-reviewed pilgrim metadata')
           if 'service_role' in portal_js or 'SUPABASE_SERVICE_ROLE_KEY' in portal_js:
               raise SystemExit('Privileged Supabase key must never be present in customer browser code')
           print('Pilgrim portal, booking isolation, Admin controls, private payment proof and customer access safeguards verified.')
