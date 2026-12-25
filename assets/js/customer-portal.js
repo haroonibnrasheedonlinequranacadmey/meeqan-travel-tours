@@ -9,7 +9,11 @@
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const showMessage = (text, type="") => { message.textContent = text; message.className = "portal-message" + (type ? " "+type : ""); };
   let customerVouchers = [];
-  let inviteFlow = /(?:^|[&#])type=invite(?:&|$)/.test(window.location.hash);
+  const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const queryParams = new URLSearchParams(window.location.search);
+  let inviteFlow = hashParams.get("type") === "invite" || queryParams.get("type") === "invite";
+  const authError = hashParams.get("error_description") || queryParams.get("error_description");
+  if (authError) showMessage(decodeURIComponent(authError.replace(/\\+/g, " ")), "error");
   $("tab-register").hidden = true;
   const showMode = mode => {
     loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset"; newPasswordForm.hidden = mode !== "password";
@@ -171,6 +175,7 @@
 
   client.auth.onAuthStateChange((event) => {
     if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Choose a new password for your account.");}
+    if(event==="SIGNED_IN" && inviteFlow){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Welcome to Meeqan. Please create your private password to continue.","success");}
   });
   loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
 })();
