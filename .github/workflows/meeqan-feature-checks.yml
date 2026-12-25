@@ -300,16 +300,18 @@ jobs:
           doc_library = Path('supabase/migrations/20261226210000_pilgrim_travel_document_library.sql').read_text(encoding='utf-8')
           storage_scope = Path('supabase/migrations/20261226213000_scope_pilgrim_storage_by_booking.sql').read_text(encoding='utf-8')
           doc_scope = Path('supabase/migrations/20261226214500_require_assigned_trip_for_portal_documents.sql').read_text(encoding='utf-8')
-          for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file','travel-document-list']:
+          support_notifications = Path('supabase/migrations/20261226220000_pilgrim_support_and_notifications.sql').read_text(encoding='utf-8')
+          safe_notifications = Path('supabase/migrations/20261226223000_safe_pilgrim_notification_trigger_branches.sql').read_text(encoding='utf-8')
+          for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file','travel-document-list','notification-list','support-form','support-list']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
-          for item in ['pilgrim_submissions','pilgrim_payment_submissions','pilgrim_travel_documents','activate-pilgrim-portal','payment-proof-form','travel-document-list','travelDocsRes','Print / Save PDF']:
+          for item in ['pilgrim_submissions','pilgrim_payment_submissions','pilgrim_travel_documents','activate-pilgrim-portal','payment-proof-form','travel-document-list','travelDocsRes','pilgrim_support_requests','pilgrim_notifications','mark_pilgrim_notification_read','support-form','notification-list','Print / Save PDF']:
               if item not in portal_js:
                   raise SystemExit('Customer portal workflow missing: ' + item)
-          for item in ['pilgrim-review-rows','pilgrim-payment-rows','travel-doc-user','travel-doc-booking','travel-doc-file','travel-doc-upload','travel-doc-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
+          for item in ['pilgrim-review-rows','pilgrim-payment-rows','travel-doc-user','travel-doc-booking','travel-doc-file','travel-doc-upload','travel-doc-rows','pilgrim-support-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
               if item not in admin:
                   raise SystemExit('Admin pilgrim workspace missing: ' + item)
-          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_travel_documents','pilgrim_submissions','booking_id:bookingId','link-expiry','data-pbooking','userId+\"/\"+bookingId+\"/\"+visibility']:
+          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_travel_documents','pilgrim_support_requests','pilgrim_submissions','booking_id:bookingId','link-expiry','data-pbooking','userId+\"/\"+bookingId+\"/\"+visibility']:
               if item not in admin_js:
                   raise SystemExit('Admin review/access workflow missing: ' + item)
           for item in ['profile.role!=="admin"','bookingId','!uuid.test(bookingId)','Choose a future portal expiry date','status:"invited"']:
@@ -338,6 +340,11 @@ jobs:
           for item in ["(storage.foldername(name))[3]='published'", "in ('pilgrim','payments')"]:
               if item not in storage_scope:
                   raise SystemExit('Private storage path scope missing: ' + item)
+          for item in ['pilgrim_support_requests','pilgrim_notifications','mark_pilgrim_notification_read','notify_pilgrim_document_published','notify_pilgrim_payment_review','notify_pilgrim_support_reply','notify_pilgrim_voucher_final']:
+              if item not in support_notifications:
+                  raise SystemExit('Support / notification workflow missing: ' + item)
+          if 'old.status is distinct from new.status' not in safe_notifications:
+              raise SystemExit('Notification trigger must compare status only on update')
           if 'ca.booking_id=pilgrim_travel_documents.booking_id' not in doc_scope:
               raise SystemExit('Travel document visibility must require the assigned booking')
           if 'account.booking_id!==bookingId' not in admin_js:
