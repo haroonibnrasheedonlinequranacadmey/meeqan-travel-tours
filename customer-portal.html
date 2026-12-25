@@ -48,6 +48,11 @@
 <button type="submit">Send Password Reset Email</button>
 <p style="text-align:center"><a class="portal-link" href="#" id="back-login">Back to sign in</a></p>
 </form>
+<form class="portal-form" id="new-password-form" hidden>
+<label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+<label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Update Password</button>
+</form>
 <p class="portal-message" id="auth-message" role="status" aria-live="polite"></p>
 </section>
 <section class="portal-card portal-dashboard" id="dashboard-panel" hidden>
