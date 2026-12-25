@@ -44,13 +44,13 @@ const PAGE_MAP = {
     fromUi:o=>({name:o.name,contact_person:o.contact||null,phone:o.phone||null,email:o.email||null,service_type:o.service||null,country:o.country||null,status:o.status||"active",notes:o.notes||null})},
   quotations: {table:"quotations", singular:"Quotation", order:"created_at",
     toUi:r=>({id:r.id,code:r.quotation_number||shortId(r.id,"QUO"),customer:r.customer_id||"",booking:r.booking_id||"",issue:dateOnly(r.issue_date),valid:dateOnly(r.valid_until),currency:r.currency||"PKR",total:Number(r.total||0),status:r.status||"draft",notes:r.notes||""}),
-    fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,issue_date:o.issue||null,valid_until:o.valid||null,currency:o.currency||"PKR",total:Number(o.total||0),status:o.status||"draft",notes:o.notes||null,created_by:currentSession.user.id})},
+    fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,issue_date:o.issue||null,valid_until:o.valid||null,currency:o.currency||"PKR",total:Number(o.total||0),status:o.status||"draft",notes:o.notes||null)},
   invoices: {table:"invoices", singular:"Invoice", order:"created_at",
     toUi:r=>({id:r.id,code:r.invoice_number||shortId(r.id,"INV"),customer:r.customer_id||"",quotation:r.quotation_id||"",issue:dateOnly(r.issue_date),due:dateOnly(r.due_date),currency:r.currency||"PKR",total:Number(r.total||0),paid:Number(r.paid_amount||0),status:r.status||"draft",notes:r.notes||""}),
-    fromUi:o=>({customer_id:o.customer||null,quotation_id:o.quotation||null,issue_date:o.issue||null,due_date:o.due||null,currency:o.currency||"PKR",total:Number(o.total||0),paid_amount:Number(o.paid||0),status:o.status||"draft",notes:o.notes||null,created_by:currentSession.user.id})},
+    fromUi:o=>({customer_id:o.customer||null,quotation_id:o.quotation||null,issue_date:o.issue||null,due_date:o.due||null,currency:o.currency||"PKR",total:Number(o.total||0),paid_amount:Number(o.paid||0),status:o.status||"draft",notes:o.notes||null)},
   expenses: {table:"expenses", singular:"Expense", order:"expense_date",
     toUi:r=>({id:r.id,code:r.expense_number||shortId(r.id,"EXP"),date:dateOnly(r.expense_date),category:r.category||"",description:r.description||"",supplier:r.supplier_id||"",amount:Number(r.amount||0),currency:r.currency||"PKR",method:r.payment_method||"",status:r.status||"pending"}),
-    fromUi:o=>({expense_date:o.date||null,category:o.category,description:o.description||null,supplier_id:o.supplier||null,amount:Number(o.amount||0),currency:o.currency||"PKR",payment_method:o.method||null,status:o.status||"pending",created_by:currentSession.user.id})},
+    fromUi:o=>({expense_date:o.date||null,category:o.category,description:o.description||null,supplier_id:o.supplier||null,amount:Number(o.amount||0),currency:o.currency||"PKR",payment_method:o.method||null,status:o.status||"pending")},
   payments: {table:"payments", singular:"Payment", order:"created_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"PAY"),reference:r.reference||r.reference_number||"",customer:r.customer||"",amount:Number(r.amount||0),due:dateOnly(r.due||r.payment_date),status:({pending:"Pending",verified:"Verified",rejected:"Rejected",refunded:"Refunded"})[String(r.status||"pending").toLowerCase()]||r.status||"Pending",notes:r.notes||""}),
     fromUi:o=>({reference:o.reference||null,reference_number:o.reference||null,customer:o.customer||null,amount:Number(o.amount||0),due:o.due||null,payment_date:o.due||null,status:({"Pending":"pending","Verified":"verified","Rejected":"rejected","Refunded":"refunded"})[o.status]||"pending",notes:o.notes||null})},
@@ -241,7 +241,11 @@ async function initCrud(){
       closeForm();currentData=await loadRows(page);renderTable(currentData);return;
     }
     let payload=cfg.fromUi(ui);
-    if(!id && page==="customers")payload.created_by=currentSession.user.id;
+    if(!id && ["customers","bookings","suppliers","quotations","invoices","expenses"].includes(page))payload.created_by=currentSession.user.id;
+    if(!id && page==="suppliers")payload.supplier_code="SUP-"+Date.now();
+    if(!id && page==="quotations")payload.quotation_number="QUO-"+Date.now();
+    if(!id && page==="invoices")payload.invoice_number="INV-"+Date.now();
+    if(!id && page==="expenses")payload.expense_number="EXP-"+Date.now();
     if(!id && page==="bookings")payload.created_by=currentSession.user.id;
     if(!id && page==="inquiries" && role()!=="read_only")payload.assigned_to=currentSession.user.id;
     if(!id && page==="website-content")payload.updated_by=currentSession.user.id;
