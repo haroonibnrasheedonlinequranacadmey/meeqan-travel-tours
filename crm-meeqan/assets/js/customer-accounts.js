@@ -143,7 +143,8 @@
     if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
     draw(data);
     await loadPilgrimReviews();
-    await loadTravelDocuments();\n    await loadSupportRequests();
+    await loadTravelDocuments();
+    await loadSupportRequests();
   }
   $("invite-customer").addEventListener("change",()=>{
     const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
