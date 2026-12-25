@@ -1,147 +1,87 @@
-/* Meeqan Urdu Voice Assistant — premium voice-first conversational UI. Conversation only; no CRM data access. */
+/* Meeqan JARVIS — voice-only Urdu assistant. Conversation only; no CRM data access. */
 (() => {
   if (window.__meeqanVoiceAssistantLoaded) return;
   window.__meeqanVoiceAssistantLoaded = true;
-
-  const style = document.createElement("style");
-  style.textContent = `
-  #mq-voice-launch{position:fixed;right:24px;bottom:24px;z-index:9998;border:1px solid #ffffff55;border-radius:999px;background:linear-gradient(135deg,#123b60,#087f91);color:#fff;padding:14px 20px;font-weight:800;letter-spacing:.1px;box-shadow:0 12px 34px #071d3455;cursor:pointer}
-  #mq-voice-panel{position:fixed;right:22px;bottom:88px;z-index:9999;width:min(430px,calc(100vw - 28px));height:min(690px,calc(100dvh - 112px));background:#f7fbff;border:1px solid #d7e6f0;border-radius:26px;box-shadow:0 26px 85px #071d3466;display:none;flex-direction:column;overflow:hidden;color:#16334b;font-family:inherit}
+  const style=document.createElement("style");
+  style.textContent=`
+  #mq-voice-launch{position:fixed;right:24px;bottom:24px;z-index:9998;border:1px solid #ffffff55;border-radius:999px;background:linear-gradient(135deg,#102b49,#087f91);color:#fff;padding:14px 22px;font-weight:850;box-shadow:0 12px 34px #071d3455;cursor:pointer}
+  #mq-voice-panel{position:fixed;right:20px;bottom:86px;z-index:9999;width:min(370px,calc(100vw - 24px));min-height:420px;background:radial-gradient(circle at 50% 30%,#173d5a,#071827 72%);border:1px solid #4b8295;border-radius:26px;box-shadow:0 26px 85px #071d3480;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:20px;color:#fff;font-family:inherit}
   #mq-voice-panel.open{display:flex}
-  #mq-voice-head{background:radial-gradient(circle at 80% 0%,#147f91 0,transparent 40%),linear-gradient(135deg,#0a233c,#104c68);color:#fff;padding:17px 19px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-  #mq-voice-head .mq-brand{display:flex;align-items:center;gap:11px}
-  #mq-voice-head .mq-brandmark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#ffffff1c;border:1px solid #ffffff35;font-size:21px}
-  #mq-voice-head strong{display:block;font-size:16px;letter-spacing:.1px}
-  #mq-voice-head small{display:block;color:#c6dce9;font-size:11px;margin-top:2px}
-  #mq-voice-close{width:34px;height:34px;border:1px solid #ffffff38;border-radius:11px;background:#ffffff12;color:white;font-size:22px;cursor:pointer}
-  #mq-voice-stage{background:linear-gradient(180deg,#eaf5fa,#f7fbff);padding:18px 14px 12px;text-align:center;border-bottom:1px solid #e1edf4}
-  #mq-voice-orb{width:100px;height:100px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;position:relative;background:radial-gradient(circle at 32% 25%,#62d5d5,#1389a1 54%,#123b69 100%);box-shadow:inset 0 2px 10px #ffffff75,0 9px 24px #137b9950;color:#fff;font-size:36px}
-  #mq-voice-orb:before,#mq-voice-orb:after{content:"";position:absolute;inset:-7px;border:1px solid #3ca8b966;border-radius:50%;opacity:.45}
-  #mq-voice-orb:after{inset:-14px;border-color:#3ca8b944}
-  #mq-voice-panel.mq-listening #mq-voice-orb{animation:mqOrbPulse 1.2s ease-in-out infinite}
-  #mq-voice-panel.mq-speaking #mq-voice-orb{animation:mqOrbSpeak .75s ease-in-out infinite alternate}
-  #mq-voice-panel.mq-thinking #mq-voice-orb{animation:mqOrbThink 1.8s linear infinite}
-  @keyframes mqOrbPulse{50%{transform:scale(1.07);box-shadow:0 0 0 12px #20a5b51c,0 0 0 24px #20a5b510,0 10px 30px #137b9955}}
-  @keyframes mqOrbSpeak{to{transform:scale(1.055);filter:brightness(1.18)}}
-  @keyframes mqOrbThink{to{filter:hue-rotate(45deg)}}
-  #mq-voice-state{font-size:13px;font-weight:800;color:#174b69}
-  #mq-voice-hint{font-size:11px;color:#6e8798;margin-top:3px}
-  #mq-voice-messages{padding:14px;overflow:auto;flex:1;background:linear-gradient(180deg,#f7fbff,#f2f7fb);display:flex;flex-direction:column;gap:10px;min-height:90px}
-  .mq-bubble{max-width:88%;padding:11px 13px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:13px;box-shadow:0 2px 7px #183d5510}
-  .mq-user{align-self:flex-end;background:linear-gradient(135deg,#d9f1f4,#e4f0ff);color:#123b58;border-bottom-right-radius:5px}
-  .mq-ai{align-self:flex-start;background:#fff;border:1px solid #e2edf3;color:#18384f;border-bottom-left-radius:5px}
-  #mq-voice-tools{display:flex;justify-content:center;gap:9px;padding:10px 12px;background:#fff;border-top:1px solid #e4edf3}
-  .mq-tool{border:1px solid #dce8ef;border-radius:999px;background:#f5f9fc;color:#35546a;padding:7px 11px;font-size:11px;font-weight:750;cursor:pointer}
-  .mq-tool.active{background:#e1f5f3;border-color:#8bcfc8;color:#08736f}
-  #mq-voice-form{padding:11px 12px 9px;background:#fff;display:flex;gap:7px;align-items:center}
-  #mq-voice-input{min-width:0;flex:1;border:1px solid #d6e3ec;border-radius:13px;padding:12px 13px;outline:none;color:#17364e;background:#fbfdff;font-size:13px}
-  #mq-voice-input:focus{border-color:#54aebe;box-shadow:0 0 0 3px #dff3f5}
-  .mq-vbtn{border:0;border-radius:13px;padding:11px 13px;background:linear-gradient(135deg,#126e91,#0b8790);color:#fff;font-weight:800;cursor:pointer;white-space:nowrap}
-  .mq-vbtn.secondary{width:44px;height:44px;padding:0;background:#e8f2f7;color:#174660;font-size:19px;border:1px solid #d9e7ef}
-  .mq-vbtn.mic-live{background:#ffeded;color:#b42318;border-color:#f4c3c3}
-  #mq-voice-foot{font-size:10px;color:#8496a4;text-align:center;padding:0 10px 10px;background:#fff}
-  @media(max-width:480px){#mq-voice-launch{right:14px;bottom:14px}#mq-voice-panel{right:8px;bottom:72px;width:calc(100vw - 16px);height:min(720px,calc(100dvh - 84px));border-radius:22px}#mq-voice-stage{padding:14px 12px 10px}#mq-voice-orb{width:82px;height:82px;font-size:30px}}
-  @media(prefers-reduced-motion:reduce){#mq-voice-orb{animation:none!important}}
+  #mq-jv-top{width:100%;display:flex;align-items:center;justify-content:space-between}
+  #mq-jv-title{font-size:19px;font-weight:900;letter-spacing:4px;color:#c7f8ff}
+  #mq-jv-sub{font-size:10px;letter-spacing:2px;color:#8eb8c9;margin-top:3px}
+  #mq-jv-close{border:1px solid #ffffff30;background:#ffffff12;color:white;border-radius:12px;width:36px;height:36px;font-size:22px;cursor:pointer}
+  #mq-jv-core{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;gap:18px}
+  #mq-jv-orb{width:148px;height:148px;border-radius:50%;display:grid;place-items:center;font-size:42px;color:#d9ffff;background:radial-gradient(circle at 35% 28%,#8df7f0,#168ca5 45%,#123a67 78%);box-shadow:0 0 25px #21c6d888,inset 0 0 22px #ffffff66;position:relative}
+  #mq-jv-orb:before,#mq-jv-orb:after{content:"";position:absolute;inset:-13px;border:1px solid #54d5df88;border-radius:50%;animation:mqjvwave 2.4s ease-out infinite}
+  #mq-jv-orb:after{animation-delay:1.2s}
+  #mq-voice-panel.mq-listening #mq-jv-orb{animation:mqjvpulse 1.2s ease-in-out infinite}
+  #mq-voice-panel.mq-speaking #mq-jv-orb{animation:mqjvspeak .5s ease-in-out infinite alternate}
+  #mq-voice-panel.mq-thinking #mq-jv-orb{animation:mqjvthink 2s linear infinite}
+  @keyframes mqjvwave{0%{transform:scale(.88);opacity:.8}100%{transform:scale(1.35);opacity:0}}
+  @keyframes mqjvpulse{50%{transform:scale(1.07);box-shadow:0 0 48px #21c6d8}}
+  @keyframes mqjvspeak{to{transform:scale(1.06);filter:brightness(1.25)}}
+  @keyframes mqjvthink{to{filter:hue-rotate(55deg)}}
+  #mq-jv-state{font-size:16px;font-weight:800;color:#e5fbff}
+  #mq-jv-hint{font-size:11px;color:#91b7c8;max-width:260px;line-height:1.7}
+  #mq-jv-controls{width:100%;display:flex;justify-content:center;gap:12px;padding:12px 0 2px}
+  .mq-jv-btn{border:1px solid #7db5c866;background:#ffffff12;color:#e9fbff;border-radius:14px;padding:12px 18px;font-size:13px;font-weight:800;cursor:pointer}
+  .mq-jv-btn.primary{background:linear-gradient(135deg,#0d8498,#1c9d9b);border-color:#62d6d0;min-width:132px}
+  .mq-jv-btn.active{background:#8b2631;border-color:#f5a5aa}
+  #mq-jv-foot{font-size:9px;color:#7196a9;text-align:center;padding-top:12px}
+  @media(max-width:480px){#mq-voice-launch{right:14px;bottom:14px}#mq-voice-panel{right:8px;bottom:72px;width:calc(100vw - 16px);min-height:400px}}
+  @media(prefers-reduced-motion:reduce){#mq-jv-orb,#mq-jv-orb:before,#mq-jv-orb:after{animation:none!important}}
   `;
   document.head.appendChild(style);
-
   const launch=document.createElement("button");
-  launch.id="mq-voice-launch";launch.type="button";launch.textContent="🎙  اردو AI سے بات کریں";
-  const panel=document.createElement("section");
-  panel.id="mq-voice-panel";panel.setAttribute("aria-label","میقان اردو وائس معاون");
+  launch.id="mq-voice-launch";launch.type="button";launch.textContent="✦  JARVIS سے بات کریں";
+  const panel=document.createElement("section");panel.id="mq-voice-panel";panel.setAttribute("aria-label","JARVIS voice assistant");
   panel.innerHTML=`
-    <header id="mq-voice-head">
-      <div class="mq-brand"><div class="mq-brandmark">✦</div><div><strong>میقان AI معاون</strong><small>آپ کا اردو گفتگو ساتھی</small></div></div>
-      <button id="mq-voice-close" type="button" aria-label="بند کریں">×</button>
-    </header>
-    <div id="mq-voice-stage"><div id="mq-voice-orb">✦</div><div id="mq-voice-state">السلام علیکم! میں سن رہا ہوں</div><div id="mq-voice-hint">مائیک دبائیں اور اردو میں بات شروع کریں</div></div>
-    <div id="mq-voice-messages"><div class="mq-bubble mq-ai">السلام علیکم! 😊 آپ مجھ سے اردو میں بات کر سکتے ہیں۔ مائیک دبائیں، میں آپ کی بات سن کر آواز میں جواب دوں گا۔</div></div>
-    <div id="mq-voice-tools"><button class="mq-tool active" id="mq-voice-autospeak" type="button">🔊 آواز آن</button><button class="mq-tool" id="mq-voice-stop" type="button">■ آواز روکیں</button><button class="mq-tool" id="mq-voice-clear" type="button">↻ نئی گفتگو</button></div>
-    <form id="mq-voice-form"><button class="mq-vbtn secondary" id="mq-voice-mic" type="button" title="بولنے کے لیے مائیک">🎤</button><input id="mq-voice-input" autocomplete="off" placeholder="یا یہاں اردو میں لکھیں…"><button class="mq-vbtn" type="submit">بھیجیں</button></form>
-    <div id="mq-voice-foot">صرف گفتگو — آپ کی بکنگ یا CRM ریکارڈز تک رسائی نہیں</div>`;
+    <div id="mq-jv-top"><div><div id="mq-jv-title">J A R V I S</div><div id="mq-jv-sub">MEEQAN VOICE ASSISTANT</div></div><button id="mq-jv-close" type="button" aria-label="Close">×</button></div>
+    <div id="mq-jv-core"><div id="mq-jv-orb">✦</div><div id="mq-jv-state">السلام علیکم، میں JARVIS ہوں</div><div id="mq-jv-hint">بات شروع کرنے کے لیے مائیک دبائیں۔ میں سنوں گا اور آواز میں جواب دوں گا۔</div></div>
+    <div id="mq-jv-controls"><button class="mq-jv-btn primary" id="mq-jv-mic" type="button">🎙 بات کریں</button><button class="mq-jv-btn" id="mq-jv-stop" type="button">■ روکیں</button></div>
+    <div id="mq-jv-foot">صرف آواز میں گفتگو · CRM ریکارڈز تک رسائی نہیں</div>`;
   document.body.append(launch,panel);
-
-  const $=id=>panel.querySelector("#"+id);
-  const messages=$("mq-voice-messages"),state=$("mq-voice-state"),hint=$("mq-voice-hint"),input=$("mq-voice-input"),mic=$("mq-voice-mic");
-  let history=[],busy=false,recognition=null,voiceEnabled=true;
-  launch.addEventListener("click",()=>panel.classList.add("open"));
-  $("mq-voice-close").addEventListener("click",()=>{panel.classList.remove("open");stopListening();});
-  function setMode(mode,label,sub){
-    panel.classList.remove("mq-listening","mq-speaking","mq-thinking");
-    if(mode)panel.classList.add("mq-"+mode);
-    state.textContent=label;hint.textContent=sub||"";
-  }
-  function bubble(text,who){
-    const el=document.createElement("div");el.className="mq-bubble "+(who==="user"?"mq-user":"mq-ai");el.textContent=text;
-    messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;
+  const $=id=>panel.querySelector("#"+id),state=$("mq-jv-state"),hint=$("mq-jv-hint"),mic=$("mq-jv-mic");
+  let history=[],busy=false,recognition=null,listening=false,closed=false,voiceEnabled=true;
+  function mode(m,t,h){panel.classList.remove("mq-listening","mq-speaking","mq-thinking");if(m)panel.classList.add("mq-"+m);state.textContent=t;hint.textContent=h||"";}
+  function stopListening(){listening=false;if(recognition){try{recognition.onend=null;recognition.stop();}catch{}recognition=null;}mic.classList.remove("active");mic.textContent="🎙 بات کریں";}
+  function startListening(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){mode("","مائیک دستیاب نہیں","Chrome میں مائیک کی اجازت چیک کریں۔");return;}
+    if(closed||busy||listening)return;
+    recognition=new SR();recognition.lang="ur-PK";recognition.interimResults=false;recognition.continuous=false;recognition.maxAlternatives=1;
+    recognition.onstart=()=>{listening=true;mic.classList.add("active");mic.textContent="■ سن رہا ہوں";mode("listening","JARVIS سن رہا ہے…","اب اردو میں بات کریں۔ بات مکمل ہونے پر جواب دوں گا۔");};
+    recognition.onresult=e=>{const said=e.results?.[0]?.[0]?.transcript?.trim();if(said)send(said);};
+    recognition.onerror=e=>{listening=false;recognition=null;mic.classList.remove("active");mic.textContent="🎙 دوبارہ بولیں";mode("","مائیک کی اجازت درکار ہے",e.error==="not-allowed"?"Browser میں Microphone Allow کریں۔":"دوبارہ مائیک دباکر کوشش کریں۔");};
+    recognition.onend=()=>{listening=false;recognition=null;mic.classList.remove("active");mic.textContent="🎙 بات کریں";if(!busy&&!closed)mode("","میں سننے کے لیے تیار ہوں","مائیک دبائیں اور بات جاری رکھیں۔");};
+    try{recognition.start();}catch{recognition=null;listening=false;mode("","مائیک شروع نہیں ہوا","صفحہ ریفریش کرکے دوبارہ کوشش کریں۔");}
   }
   function speak(text){
-    if(!voiceEnabled||!("speechSynthesis" in window)){setMode("","جواب مکمل","آپ دوبارہ بات کر سکتے ہیں");return;}
+    if(!voiceEnabled||!("speechSynthesis" in window)){mode("","جواب مکمل","مائیک دباکر بات جاری رکھیں۔");busy=false;return;}
     window.speechSynthesis.cancel();
-    const voices=window.speechSynthesis.getVoices();
-    const isUrdu=v=>/^ur(-|_|$)/i.test(v.lang)||/urdu/i.test(v.name);
-    const isFemale=v=>/female|woman|zira|heera|hira|uzma|sara|sania|saba|ayesha|aisha|susan|jenny|aria/i.test(v.name);
-    const urduVoices=voices.filter(isUrdu);
-    const femaleUrdu=urduVoices.find(isFemale);
-    const hindiFemale=voices.find(v=>/^hi(-|_|$)/i.test(v.lang)&&isFemale(v));
-    const femaleVoice=femaleUrdu||hindiFemale||voices.find(isFemale);
-    const selectedVoice=femaleVoice||urduVoices[0]||voices.find(v=>/urdu/i.test(v.name));
-    const utterance=new SpeechSynthesisUtterance(text);
-    utterance.lang=selectedVoice?.lang||"ur-PK";
-    utterance.rate=.9;
-    utterance.pitch=femaleVoice?1.08:1.22;
-    if(selectedVoice)utterance.voice=selectedVoice;
-    utterance.onstart=()=>setMode("speaking","جواب دے رہی ہوں…",femaleVoice?"خواتین کی آواز میں جواب":"آپ کے براؤزر کی دستیاب آواز استعمال ہو رہی ہے");
-    utterance.onend=()=>setMode("","جواب مکمل","اب آپ اپنی بات کر سکتے ہیں");
-    utterance.onerror=()=>setMode("","جواب مکمل","اگر آواز نہ آئے تو ڈیوائس کی آواز اور دستیاب اردو وائس چیک کریں");
-    window.speechSynthesis.speak(utterance);
+    const voices=window.speechSynthesis.getVoices(),urdu=voices.filter(v=>/^ur(-|_|$)/i.test(v.lang)||/urdu/i.test(v.name));
+    const female=v=>/female|woman|zira|heera|hira|uzma|sara|sania|saba|ayesha|aisha|susan|jenny|aria/i.test(v.name);
+    const chosen=urdu.find(female)||voices.find(v=>/^hi(-|_|$)/i.test(v.lang)&&female(v))||voices.find(female)||urdu[0]||null;
+    const u=new SpeechSynthesisUtterance(text);u.lang=chosen?.lang||"ur-PK";u.voice=chosen||null;u.rate=.9;u.pitch=1.08;
+    u.onstart=()=>mode("speaking","JARVIS جواب دے رہا ہے…","");u.onend=()=>{busy=false;mode("","اب آپ کی باری ہے","بات جاری رکھنے کے لیے مائیک دبائیں۔");};u.onerror=()=>{busy=false;mode("","جواب مکمل نہیں ہو سکا","ڈیوائس کی آواز اور browser voices چیک کریں۔");};
+    window.speechSynthesis.speak(u);
   }
-  function stopListening(){
-    if(recognition){try{recognition.onend=null;recognition.stop();}catch{}recognition=null;}
-    mic.classList.remove("mic-live");mic.textContent="🎤";
-  }
-  async function send(text){
-    text=String(text||"").trim();if(!text||busy)return;
-    stopListening();if("speechSynthesis" in window)window.speechSynthesis.cancel();
-    busy=true;input.value="";bubble(text,"user");history.push({role:"user",text});setMode("thinking","آپ کی بات سمجھ رہا ہوں…","ایک لمحہ انتظار کریں");
-    const pending=bubble("سوچ رہا ہوں…","ai");
+  async function send(said){
+    if(!said||busy)return;stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();
+    busy=true;mode("thinking","JARVIS سمجھ رہا ہے…","");history.push({role:"user",text:said});
     try{
-      const session=await window.meeqanSupabase?.auth?.getSession();
-      const token=session?.data?.session?.access_token;
-      if(!token)throw new Error("براہ کرم پہلے CRM میں لاگ اِن کریں۔");
+      const session=await window.meeqanSupabase?.auth?.getSession(),token=session?.data?.session?.access_token;
+      if(!token)throw new Error("پہلے CRM میں لاگ اِن کریں۔");
       const result=await window.meeqanSupabase.functions.invoke("meeqan-urdu-assistant",{body:{messages:history},headers:{Authorization:"Bearer "+token}});
-      if(result.error)throw new Error(result.data?.error||"AI معاون سے رابطہ نہیں ہو سکا۔");
+      if(result.error)throw new Error(result.data?.error||"AI سے رابطہ نہیں ہو سکا۔");
       const reply=result.data?.reply;if(!reply)throw new Error(result.data?.error||"جواب موصول نہیں ہوا۔");
-      pending.textContent=reply;history.push({role:"model",text:reply});speak(reply);
-    }catch(e){pending.textContent=e.message||"معذرت، ابھی جواب نہیں مل سکا۔";setMode("","رابطے میں مسئلہ ہے","دوبارہ کوشش کریں");}
-    finally{busy=false;messages.scrollTop=messages.scrollHeight;}
+      history.push({role:"model",text:reply});speak(reply);
+    }catch(e){busy=false;mode("","JARVIS سے رابطہ نہیں ہو سکا",e.message||"دوبارہ کوشش کریں۔");}
   }
-  $("mq-voice-form").addEventListener("submit",e=>{e.preventDefault();send(input.value);});
-  mic.addEventListener("click",()=>{
-    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){setMode("","مائیک دستیاب نہیں","Chrome میں اجازت دیں، یا پیغام لکھ کر بھیجیں");return;}
-    if(recognition){stopListening();setMode("","سننا روک دیا","دوبارہ بولنے کے لیے مائیک دبائیں");return;}
-    if("speechSynthesis" in window)window.speechSynthesis.cancel();
-    recognition=new SR();recognition.lang="ur-PK";recognition.interimResults=true;recognition.continuous=false;recognition.maxAlternatives=1;
-    recognition.onstart=()=>{mic.classList.add("mic-live");mic.textContent="■";setMode("listening","سن رہا ہوں…","اب اردو میں بولیں، مکمل ہونے پر خود جواب دوں گا");};
-    recognition.onresult=e=>{
-      let transcript="";for(let i=e.resultIndex;i<e.results.length;i++)transcript+=e.results[i][0].transcript;
-      input.value=transcript;
-      if(e.results[e.results.length-1].isFinal){const finalText=transcript.trim();stopListening();if(finalText)send(finalText);}
-    };
-    recognition.onerror=e=>{stopListening();setMode("","آواز سننے میں مسئلہ","مائیک کی اجازت اور انٹرنیٹ چیک کریں ("+(e.error||"error")+")");};
-    recognition.onend=()=>{recognition=null;mic.classList.remove("mic-live");mic.textContent="🎤";if(input.value.trim()&&!busy)setMode("","بات سن لی گئی","جواب کے لیے دوبارہ مائیک دبائیں یا بھیجیں");};
-    try{recognition.start();}catch(e){stopListening();setMode("","مائیک شروع نہیں ہوا","صفحہ ریفریش کرکے دوبارہ کوشش کریں");}
-  });
-  $("mq-voice-autospeak").addEventListener("click",()=>{
-    voiceEnabled=!voiceEnabled;$("mq-voice-autospeak").classList.toggle("active",voiceEnabled);
-    $("mq-voice-autospeak").textContent=voiceEnabled?"🔊 آواز آن":"🔇 آواز بند";
-    if(!voiceEnabled&&"speechSynthesis" in window)window.speechSynthesis.cancel();
-  });
-  $("mq-voice-stop").addEventListener("click",()=>{if("speechSynthesis" in window)window.speechSynthesis.cancel();setMode("","آواز روک دی گئی","مائیک دباکر بات جاری رکھیں");});
-  $("mq-voice-clear").addEventListener("click",()=>{
-    history=[];stopListening();if("speechSynthesis" in window)window.speechSynthesis.cancel();
-    messages.innerHTML="";bubble("نئی گفتگو شروع ہوگئی! بتائیں، میں آپ کی کیا مدد کر سکتا ہوں؟","ai");setMode("","میں سن رہا ہوں","مائیک دبائیں اور اردو میں بات کریں");
-  });
-  document.addEventListener("visibilitychange",()=>{if(document.hidden){stopListening();if("speechSynthesis" in window)window.speechSynthesis.cancel();}});
+  launch.addEventListener("click",()=>{closed=false;panel.classList.add("open");mode("","JARVIS تیار ہے","مائیک دبائیں، میں سن رہا ہوں۔");});
+  $("mq-jv-close").addEventListener("click",()=>{closed=true;stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();panel.classList.remove("open");});
+  mic.addEventListener("click",()=>{if(listening){stopListening();mode("","سننا روک دیا","دوبارہ بات کرنے کے لیے مائیک دبائیں۔");}else{if("speechSynthesis"in window)window.speechSynthesis.cancel();startListening();}});
+  $("mq-jv-stop").addEventListener("click",()=>{stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();busy=false;mode("","JARVIS رک گیا","جب چاہیں مائیک دبا کر دوبارہ بات کریں۔");});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden){stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();}});
 })();
