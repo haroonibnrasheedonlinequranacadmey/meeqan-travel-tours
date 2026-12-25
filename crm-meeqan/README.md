@@ -15,7 +15,7 @@ This is the private CRM workspace. It is separate from the public marketing webs
 - Every CRM page checks for a valid Supabase session and an active `public.profiles` row before initializing.
 - Logout clears the Supabase session.
 - Public self-registration is intentionally not available; this is an authorized-staff CRM.
-- To add staff, create/invite the user in Supabase Authentication. The `on_auth_user_created_crm` trigger creates a default `staff` profile.
+- Admins can invite Staff or Accounts from Staff Management. The `invite-crm-staff` Edge Function validates the caller's JWT and active Admin profile before sending an Auth invitation; the `on_auth_user_created_crm` trigger creates the profile and the function assigns the requested non-admin role.
 - Existing database roles are `admin`, `staff`, and `accounts`. The current owner profile is admin.
 - Role checks in the browser are convenience controls only; Supabase RLS policies enforce access to database rows.
 
@@ -28,7 +28,7 @@ The project already contains the CRM schema. Do not run the old `sql/00_core.sql
 - Keep only the publishable key in `assets/js/supabase-config.js`. Never expose a secret/service-role key in browser code.
 - RLS is enabled on all current public tables.
 - Profile creation runs through a database trigger; the trigger function is not directly executable by anon/authenticated API roles.
-- Enable leaked-password protection in Supabase Auth settings.
+- Enable leaked-password protection in Supabase Auth settings (currently disabled; shown as Action required in CRM Settings).
 - Verify email confirmation and password-reset redirect URLs in the Supabase Dashboard.
 - The audit-log table and automated business-event notifications are not configured yet.
 - Test each role and every CRM workflow before entering real customer, passport, visa, or payment data.
