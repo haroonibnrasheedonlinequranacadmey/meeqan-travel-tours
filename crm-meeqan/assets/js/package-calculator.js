@@ -44,7 +44,7 @@ const calculate=()=>{
  add("Other services (group total)",number("pc-other"),$("#pc-other-currency").value||currency);
  const unresolved=costLines.filter(x=>x.converted===null);
  const totalCost=costLines.reduce((n,x)=>n+(x.converted??0),0),profit=netSales-totalCost,margin=netSales>0?profit/netSales*100:0;
- $("#pc-price-summary").textContent=money(packageSale,pkg.currency||currency)+(basis==="group"?" · group listed price":" · listed price × passengers");
+ $("#pc-price-summary").value=money(packageSale,pkg.currency||currency)+(basis==="group"?" · group listed price":" · listed price × passengers");
  $("#pc-cost-lines").innerHTML=costLines.map(x=>'<tr><td>'+esc(x.label)+'</td><td>'+(x.converted===null?'<span class="pc-warn">'+esc(x.reason||"Missing manual FX rate for "+x.currency)+'</span>':money(x.converted,currency))+'</td></tr>').join("");
  $("#pc-total-cost").textContent=money(totalCost,currency);
  $("#pc-per-pax").textContent=money(totalCost/pax,currency);
@@ -78,7 +78,7 @@ const load=async()=>{
 const updateRooms=(hotelId,selectId)=>{const h=state.inventory.filter(x=>x.hotel_id===hotelId);const e=$("#"+selectId);if(!e)return;e.innerHTML='<option value="">Select room type…</option>'+[...new Set(h.map(x=>x.room_type))].map(x=>'<option>'+esc(x)+'</option>').join("");};
 document.addEventListener("DOMContentLoaded",()=>{
  if(!$("#package-calculator"))return;
- $("#pc-package").addEventListener("change",()=>{const p=state.packages.find(x=>x.id===$("#pc-package").value);if(!p)return;$("#pc-currency").value=p.currency||"PKR";$("#pc-selling-price").value=Number(p.price||0);$("#pc-price-basis").value="person";});
+ $("#pc-package").addEventListener("change",()=>{const p=state.packages.find(x=>x.id===$("#pc-package").value);if(!p)return;$("#pc-currency").value=p.currency||"PKR";$("#pc-selling-price").value=Number(p.price||0);$("#pc-price-basis").value="person";["pc-transport-currency","pc-visa-currency","pc-flight-currency","pc-other-currency"].forEach(id=>$("#"+id).value=p.currency||"PKR");});
  $("#pc-makkah-hotel").addEventListener("change",e=>updateRooms(e.target.value,"pc-makkah-room"));
  $("#pc-madinah-hotel").addEventListener("change",e=>updateRooms(e.target.value,"pc-madinah-room"));
  $("#pc-calculate").addEventListener("click",calculate);
