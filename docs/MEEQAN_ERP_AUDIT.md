@@ -8,12 +8,12 @@ The current project is a functioning single-agency static website + Supabase-bac
 
 ## Verified baseline
 - Supabase project is ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-southeast-1.
-- 24 public tables; all 24 have Row Level Security enabled after the Customer Portal foundation migration.
-- 91 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
+- 25 public tables; all 25 have Row Level Security enabled after the Customer Portal foundation migration.
+- 95 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
 - Existing Edge Function: invite-crm-staff (ACTIVE, JWT verification enabled).
 - Existing migrations include profile signup hardening, split admin/profile policies, inactive default for new profiles, audit/event notifications, FK indexes, and profile protection.
 - Current database records at the baseline check: 1 auth user/profile, 3 customers, 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website content row. Payments, quotations, invoices, expenses, suppliers, supplier transactions, visa cases, tours, transport requests, tasks, notifications, and audit log currently have no records.
-- The database already contains an accounting foundation: quotations, quotation_items, invoices, invoice_items, expenses, suppliers, and supplier_transactions. These are not yet exposed as complete admin CRM modules in the inspected frontend.
+- The database now also contains a `vouchers` table for service voucher issuance and verification; the feature-branch CRM voucher UI still needs reconciliation with the latest main branch changes.\n- The database already contains an accounting foundation: quotations, quotation_items, invoices, invoice_items, expenses, suppliers, and supplier_transactions. These are not yet exposed as complete admin CRM modules in the inspected frontend.
 - Existing CRM modules: dashboard, notifications, customers, inquiries/leads, bookings, packages, hotels, flights, transport, visa cases, tours, payments/invoices, staff, reports, website content, settings.
 - Existing app uses Supabase Auth and a browser publishable key; no service-role key was found in the inspected frontend config.
 - README confirms no live airline inventory, hotel availability, visa provider, or payment gateway integration. Public forms currently guide visitors to contact the business rather than creating third-party confirmed reservations.
@@ -33,7 +33,7 @@ The current project is a functioning single-agency static website + Supabase-bac
 10. Auth leaked-password protection should be enabled in Supabase Auth settings and tested with email reset/invitation delivery.
 
 ## Security baseline
-- RLS is enabled on all 24 public tables.
+- RLS is enabled on all 25 public tables.
 - Current staff policies use the private.crm_role() helper and restrict the main CRM tables to authenticated CRM roles.
 - Customer Portal policies now grant authenticated users read-only access only to rows linked to their customer_accounts mapping. No customer write policy was added.
 - Finance data (quotations, invoices, line items, expenses, suppliers, supplier ledger) is restricted by RLS to Admin and Accounts. Accounts receives read-only customer/booking context for finance linking; Staff is excluded.
