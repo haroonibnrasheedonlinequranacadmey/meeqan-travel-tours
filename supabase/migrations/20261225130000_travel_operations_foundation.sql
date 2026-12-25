@@ -80,11 +80,29 @@ do $$ declare t text; begin
   execute format('drop policy if exists %I on public.%I',t||'_read_active_crm',t);
   execute format('create policy %I on public.%I for select to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'',''accounts'')))',t||'_read_active_crm',t);
   execute format('drop policy if exists %I on public.%I',t||'_write_operations',t);
-  execute format('create policy %I on public.%I for all to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff''))) with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'')))',t||'_write_operations',t);
+  execute format('create policy %I on public.%I for insert to authenticated with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'')))',t||'_insert_operations',t);
+  execute format('create policy %I on public.%I for update to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff''))) with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'')))',t||'_update_operations',t);
+  execute format('create policy %I on public.%I for delete to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role=''admin''))',t||'_delete_admin',t);
  end loop;
 end $$;
 drop policy if exists booking_passengers_read_active_crm on public.booking_passengers;
 create policy booking_passengers_read_staff_only on public.booking_passengers for select to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in ('admin','staff')));
+create index if not exists booking_passengers_customer_idx on public.booking_passengers(customer_id);
+create index if not exists voucher_transport_segments_supplier_idx on public.voucher_transport_segments(supplier_id);
+create index if not exists voucher_passengers_passenger_idx on public.voucher_passengers(passenger_id);
+create index if not exists voucher_passengers_assigned_by_idx on public.voucher_passengers(assigned_by);
+create index if not exists mutamer_transfer_from_booking_idx on public.mutamer_transfer_history(from_booking_id);
+create index if not exists mutamer_transfer_to_booking_idx on public.mutamer_transfer_history(to_booking_id);
+create index if not exists mutamer_transfer_actor_idx on public.mutamer_transfer_history(transferred_by);
+create index if not exists hotel_room_allocations_booking_idx on public.hotel_room_allocations(booking_id);
+create index if not exists hotel_room_allocations_voucher_idx on public.hotel_room_allocations(voucher_id);
+create index if not exists hotel_room_allocations_passenger_idx on public.hotel_room_allocations(passenger_id);
+create index if not exists travel_checkpoints_passenger_idx on public.travel_checkpoints(passenger_id);
+create index if not exists travel_checkpoints_actor_idx on public.travel_checkpoints(recorded_by);
+create index if not exists travel_advances_supplier_idx on public.travel_advances(supplier_id);
+create index if not exists travel_advances_passenger_idx on public.travel_advances(passenger_id);
+create index if not exists travel_advances_actor_idx on public.travel_advances(created_by);
+create index if not exists voucher_accommodation_segments_hotel_idx on public.voucher_accommodation_segments(hotel_id);
 grant select,insert,update,delete on public.booking_passengers,public.voucher_accommodation_segments,public.voucher_transport_segments,public.voucher_passengers,public.mutamer_transfer_history,public.hotel_room_allocations,public.travel_checkpoints,public.travel_advances to authenticated;
 create or replace function public.transfer_booking_passenger(p_passenger_id uuid,p_to_booking_id uuid,p_reason text default null)
 returns void language plpgsql security invoker set search_path=public as $$
