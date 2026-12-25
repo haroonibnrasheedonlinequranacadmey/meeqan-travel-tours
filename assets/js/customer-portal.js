@@ -67,7 +67,7 @@
     if(linkError || !link){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage(linkError?.message || "This login is not linked to a customer profile yet. Please contact Meeqan to link an existing customer account.", "error");return;}
     const customerId=link.customer_id;\n    const scoped = query => link.booking_id ? query.eq("booking_id",link.booking_id) : query;
     if(link.status!=="active"||(link.expires_at&&new Date(link.expires_at).getTime()<=Date.now())){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage("Your trip portal access has ended. Please contact Meeqan if you need assistance.","error");return;}
-    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes]=await Promise.all([
+    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes]=await Promise.all([
       client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
       link.booking_id ? client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("id",link.booking_id).limit(1) : client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
       scoped(client.from("quotations").select("quotation_number,issue_date,valid_until,status,currency,total,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30)),
@@ -79,9 +79,11 @@
       scoped(client.from("pilgrim_submissions").select("id,full_name,date_of_birth,nationality,phone,address,passport_number,passport_issue_date,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(10),
       scoped(client.from("vouchers").select("voucher_number,verification_code,voucher_type,service_name,destination,start_date,end_date,guest_count,room_or_vehicle,currency,total_amount,status,hotel_address,room_type,lead_guest_name,created_at").eq("customer_id",customerId)).in("status",["Final","Confirmed","Used","Expired"]).order("created_at",{ascending:false}).limit(30)
     ]);
-    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes].find(x=>x.error);
+    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes].find(x=>x.error);
     if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
-    customerVouchers=voucherRes.data||[];
+    customerVouchers=voucherRes.data||[];\n    const proofRows=paymentProofRes.data||[];
+    $("payment-proof-list").innerHTML=proofRows.length?proofRows.map(x=>'<div class="portal-row"><span><strong>'+escapeHtml(Number(x.amount||0).toLocaleString())+' '+escapeHtml(x.currency)+'</strong><small>'+escapeHtml(x.payment_date)+' · '+escapeHtml(x.payment_method)+' · '+escapeHtml(x.reference_number||"No reference")+(x.admin_note?" · Meeqan: "+escapeHtml(x.admin_note):"")+'</small></span><span class="portal-pill">'+escapeHtml(x.status)+'</span></div>').join(""):'<div class="portal-empty">No payment proofs submitted yet.</div>';
+
     $("voucher-list").innerHTML=customerVouchers.length?customerVouchers.map((v,i)=>'<div class="portal-row"><span><strong>'+escapeHtml(v.voucher_number||"Official Voucher")+' · '+escapeHtml(v.voucher_type||"Travel service")+'</strong><small>'+escapeHtml(v.service_name||v.destination||"Meeqan service")+' · '+escapeHtml(v.start_date||"Date pending")+(v.end_date?" to "+escapeHtml(v.end_date):"")+' · '+escapeHtml(v.guest_count||1)+' traveller(s)</small></span><span><span class="portal-pill">'+escapeHtml(v.status)+'</span> <button class="portal-primary" type="button" data-voucher-print="'+i+'">Print / Save PDF</button></span></div>').join(""):'<div class="portal-empty">Your approved vouchers will appear here when Meeqan issues them.</div>';
     const customer=customerRes.data||{};
     const submissions=pilgrimRes.data||[];
@@ -114,7 +116,27 @@
     $("pilgrim-document").value="";status.textContent="Thank you. Your details have been sent to Meeqan for review.";await loadPortal();
   });
 
-  client.auth.onAuthStateChange((event) => {
+  $("payment-proof-form").addEventListener("submit",async e=>{
+    e.preventDefault();const message=$("proof-message");message.textContent="Sending your payment proof securely…";
+    const {data:{session}}=await client.auth.getSession();if(!session){message.textContent="Please sign in again.";return;}
+    const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id,booking_id").eq("user_id",session.user.id).maybeSingle();
+    if(linkError||!link){message.textContent="Your customer link could not be verified. Contact Meeqan.";return;}
+    const amount=Number($("proof-amount").value),date=$("proof-date").value,currency=$("proof-currency").value,method=$("proof-method").value,reference=$("proof-reference").value.trim(),note=$("proof-note").value.trim(),file=$("proof-file").files[0];
+    if(!Number.isFinite(amount)||amount<=0||!date){message.textContent="Enter a valid amount and payment date.";return;}
+    if(!file&&!reference){message.textContent="Add a receipt file or transaction reference.";return;}
+    let proofPath=null;
+    if(file){
+      if(!["application/pdf","image/jpeg","image/png","image/webp"].includes(file.type)){message.textContent="Upload a PDF, JPG, PNG or WebP receipt.";return;}
+      if(file.size>10*1024*1024){message.textContent="Receipt must be smaller than 10 MB.";return;}
+      const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=session.user.id+"/payments/"+Date.now()+"-"+safe;
+      const {error}=await client.storage.from("meeqan-private-documents").upload(path,file,{upsert:false,contentType:file.type});
+      if(error){message.textContent="Receipt upload failed: "+error.message;return;}proofPath=path;
+    }
+    const {error}=await client.from("pilgrim_payment_submissions").insert({customer_id:link.customer_id,user_id:session.user.id,booking_id:link.booking_id||null,amount,currency,payment_method:method,payment_date:date,reference_number:reference||null,proof_path:proofPath,customer_note:note||null,status:"submitted"});
+    if(error){message.textContent="Payment proof could not be sent: "+error.message;return;}
+    e.target.reset();message.textContent="Payment proof sent. Meeqan Accounts will review it; your balance is not changed until verified.";await loadPortal();
+  });
+\n  client.auth.onAuthStateChange((event) => {
     if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Choose a new password for your account.");}
   });
   loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
