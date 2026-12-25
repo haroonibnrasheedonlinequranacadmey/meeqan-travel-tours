@@ -260,18 +260,28 @@ async function initCrud(){
   if(!canWrite(page))$("#add-record")?.setAttribute("disabled","true");
 }
 async function initDashboard(){
- const resources=[["inquiries","Total Leads","✉"],["customers","Customers","♙"],["bookings","Bookings","▣"],["packages","Packages","◇"],["hotels","Hotels","⌂"],["flight_requests","Flights","✈"],["transport_requests","Transport","⇄"],["visa_cases","Visa Cases","▤"]];
- const results=await Promise.all(resources.map(([table])=>supabaseClient.from(table).select("id",{count:"exact",head:true})));
- const [newLeads,pendingPayments,staffCount]=await Promise.all([
-  supabaseClient.from("inquiries").select("id",{count:"exact",head:true}).eq("status","new"),
-  supabaseClient.from("payments").select("id",{count:"exact",head:true}).eq("status","pending"),
-  supabaseClient.from("profiles").select("id",{count:"exact",head:true})
- ]);
- const stats=[["Total Leads",results[0].count??0,"All incoming inquiries","✉"],["New Leads",newLeads.count??0,"Awaiting first contact","NEW"],["Customers",results[1].count??0,"Customer records","♙"],["Staff",staffCount.count??0,"CRM team profiles","♧"],["Bookings",results[2].count??0,"Travel reservations","▣"],["Packages",results[3].count??0,"Travel packages","◇"],["Pending Payments",pendingPayments.count??0,"Awaiting verification","＄"],["Visa Cases",results[7].count??0,"Visa applications","▤"]];
- const box=$("#dashboard-stats");if(box)box.innerHTML=stats.map((s,i)=>'<article class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>'+s[0]+'</span><span class="stat-icon">'+s[3]+'</span></div><strong>'+s[1]+'</strong><small>'+s[2]+'</small></article>').join("");
- const activity=$("#activity-bars");if(activity)activity.innerHTML=resources.map((r,i)=>{const n=results[i].count??0,max=Math.max(1,...results.map(x=>x.count??0)),h=Math.max(8,Math.round(n/max*100));return '<div class="activity-item"><div class="activity-bar-wrap"><span class="activity-bar bar-'+(i%6)+'" style="height:'+h+'%"></span></div><small>'+r[1].replace("Total ","")+'</small><b>'+n+'</b></div>';}).join("");
- const health=$("#quick-health");if(health)health.innerHTML='<div class="health-ring ring-cyan" style="--ring:'+Math.min(100,(results[1].count??0)*10)+'%"><div><strong>'+(results[1].count??0)+'</strong><small>Customers</small></div></div><div class="health-ring ring-orange" style="--ring:'+Math.min(100,(staffCount.count??0)*10)+'%"><div><strong>'+(staffCount.count??0)+'</strong><small>Staff</small></div></div>';
- if([newLeads,pendingPayments,staffCount,...results].some(x=>x.error))toast("Some dashboard totals could not be loaded. Check CRM table permissions.",true);
+ const resources=[["inquiries","Leads","✉"],["customers","Customers","♙"],["bookings","Bookings","▣"],["packages","Packages","◇"],["hotels","Hotels","⌂"],["flight_requests","Flights","✈"],["transport_requests","Transport","⇄"],["visa_cases","Visas","▤"]];
+ const box=$("#dashboard-stats"),activity=$("#activity-bars"),health=$("#quick-health");
+ // Render visible chart structure immediately; live Supabase totals fill it as soon as available.
+ const renderActivity=counts=>{
+  const max=Math.max(1,...counts);
+  if(activity)activity.innerHTML=resources.map((r,i)=>{const n=counts[i]||0,h=Math.max(12,Math.round(n/max*100));return '<div class="activity-item"><div class="activity-bar-wrap"><span class="activity-bar bar-'+(i%6)+'" style="height:'+h+'%"></span></div><small>'+r[1]+'</small><b>'+n+'</b></div>';}).join("");
+ };
+ const renderHealth=(customers,staff)=>{
+  if(health)health.innerHTML='<div class="health-ring ring-cyan" style="--ring:'+Math.min(100,customers*10)+'%"><div><strong>'+customers+'</strong><small>Customers</small><em>LIVE</em></div></div><div class="health-ring ring-orange" style="--ring:'+Math.min(100,staff*10)+'%"><div><strong>'+staff+'</strong><small>Staff</small><em>LIVE</em></div></div>';
+ };
+ renderActivity(resources.map(()=>0));renderHealth(0,0);
+ const statsLabels=[["Total Leads","All incoming inquiries","✉"],["New Leads","Awaiting first contact","NEW"],["Customers","Customer records","♙"],["Staff","CRM team profiles","♧"],["Bookings","Travel reservations","▣"],["Packages","Travel packages","◇"],["Pending Payments","Awaiting verification","＄"],["Visa Cases","Visa applications","▤"]];
+ if(box)box.innerHTML=statsLabels.map((s,i)=>'<article class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>'+s[0]+'</span><span class="stat-icon">'+s[2]+'</span></div><strong>…</strong><small>'+s[1]+'</small></article>').join("");
+ const count=async(table,query)=>{try{let q=supabaseClient.from(table).select("id",{count:"exact",head:true});if(query)q=query(q);const r=await q;return {count:r.count??0,error:r.error||null};}catch(e){return {count:0,error:e};}};
+ const tasks=resources.map(r=>count(r[0]));
+ const extraTasks=[count("inquiries",q=>q.eq("status","new")),count("payments",q=>q.eq("status","pending")),count("profiles")];
+ const [results,extras]=await Promise.all([Promise.all(tasks),Promise.all(extraTasks)]);
+ const counts=results.map(x=>x.count),newLeads=extras[0].count,pending=extras[1].count,staff=extras[2].count,customers=counts[1]||0;
+ renderActivity(counts);renderHealth(customers,staff);
+ const values=[counts[0],newLeads,customers,staff,counts[2],counts[3],pending,counts[7]];
+ if(box)box.innerHTML=statsLabels.map((s,i)=>'<article class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>'+s[0]+'</span><span class="stat-icon">'+s[2]+'</span></div><strong>'+values[i]+'</strong><small>'+s[1]+'</small></article>').join("");
+ if([...results,...extras].some(x=>x.error))toast("Some dashboard totals could not be loaded. Showing available data; check CRM table permissions.",true);
 }
 function startDashboardAutoRefresh(){
   if(!["overview","dashboard"].includes(document.body.dataset.page))return;
