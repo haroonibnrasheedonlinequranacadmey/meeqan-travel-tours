@@ -20,12 +20,12 @@ Deno.serve(async(req:Request)=>{
  const email=String(body.email||"").trim().toLowerCase(), customerId=String(body.customer_id||"").trim(), bookingId=String(body.booking_id||"").trim(), fullName=String(body.full_name||"").trim(), phone=String(body.phone||"").trim();
  const expiry=body.expires_at?new Date(String(body.expires_at)):null;
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!uuid.test(customerId)||(bookingId&&!uuid.test(bookingId))) return reply({error:"Enter a valid email and select an existing CRM customer."},400);
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!uuid.test(customerId)||!uuid.test(bookingId)) return reply({error:"Enter a valid email and select an existing CRM customer."},400);
  if(!expiry||!Number.isFinite(expiry.getTime())||expiry.getTime()<=Date.now()) return reply({error:"Choose a future portal expiry date. Pilgrim access must be temporary."},400);
  const {data:customer,error:customerError}=await admin.from("customers").select("id,full_name,email").eq("id",customerId).maybeSingle();
  if(customerError) return reply({error:"Unable to verify the selected customer."},500);
  if(!customer) return reply({error:"Selected CRM customer was not found."},404);
- if(bookingId){const {data:booking,error:bookingError}=await admin.from("bookings").select("id,customer_id").eq("id",bookingId).maybeSingle();if(bookingError)return reply({error:"Unable to verify the selected booking."},500);if(!booking||booking.customer_id!==customerId)return reply({error:"The selected booking does not belong to this customer."},400);}
+ const {data:booking,error:bookingError}=await admin.from("bookings").select("id,customer_id").eq("id",bookingId).maybeSingle();if(bookingError)return reply({error:"Unable to verify the selected booking."},500);if(!booking||booking.customer_id!==customerId)return reply({error:"Choose a booking that belongs to this customer."},400);
  const {data:existing,error:existingError}=await admin.from("customer_accounts").select("user_id,customer_id").eq("customer_id",customerId).maybeSingle();
  if(existingError) return reply({error:"Unable to check existing portal access."},500);
  if(existing) return reply({error:"This customer already has a portal account. Use the existing account controls instead."},409);
