@@ -596,6 +596,62 @@ body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
   filter: none !important;
 }
 
+
+/* FINAL OVERRIDE: remove every glow effect from Management Center app tiles */
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon[class*="icon-tone-"] {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  border: 1px solid rgba(255,255,255,.38) !important;
+}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::before,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
+
+
+/* Definitive Management Center icon cleanup.
+   Keep each icon's colour tile, but remove all external and inset lighting. */
+body[data-page="dashboard"] .launcher-icon,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon,
+body[data-page="dashboard"] .launcher-grid .launcher-icon,
+body[data-page="dashboard"] .launcher-grid .launcher-icon[class*="icon-tone-"] {
+  box-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  text-shadow: none !important;
+  outline: none !important;
+  animation: none !important;
+  border: 1px solid rgba(255,255,255,.45) !important;
+}
+body[data-page="dashboard"] .launcher-icon::before,
+body[data-page="dashboard"] .launcher-icon::after,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::before,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+body[data-page="dashboard"] .launcher-tile,
+body[data-page="dashboard"] .launcher-tile:hover,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+
 .report-filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:14px;padding:18px;border-bottom:1px solid var(--line);align-items:end}
 .report-filters .field{margin:0}.report-filters label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
 .report-filters input,.report-filters select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
