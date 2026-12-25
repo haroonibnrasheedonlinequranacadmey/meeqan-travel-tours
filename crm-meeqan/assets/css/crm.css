@@ -407,3 +407,23 @@ tbody tr:hover{background:#f1f7fc!important}
   .stat,.panel,.modal,.login-card{border-color:#8a9bab!important}
   .muted,.stat small,.panel small{color:#3f5265!important}
 }
+
+
+/* Final chart visibility fix: active dashboard's white Pearl analytics cards */
+body[data-page="dashboard"] .analytics-grid{display:grid!important;grid-template-columns:minmax(0,1.7fr) minmax(300px,.9fr)!important;gap:20px!important}
+body[data-page="dashboard"] .analytics-panel{display:block!important;min-height:310px!important;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%)!important;overflow:visible!important}
+body[data-page="dashboard"] .analytics-head{color:#203b56!important}
+body[data-page="dashboard"] .analytics-head small{color:#647b91!important}
+body[data-page="dashboard"] .activity-bars{display:grid!important;visibility:visible!important;opacity:1!important;height:230px!important;min-height:230px!important;grid-template-columns:repeat(10,minmax(0,1fr))!important;align-items:end!important}
+body[data-page="dashboard"] .activity-item{display:flex!important;visibility:visible!important;opacity:1!important;color:#344d65!important}
+body[data-page="dashboard"] .activity-bar-wrap{height:175px!important;min-height:175px!important;display:flex!important;align-items:flex-end!important}
+body[data-page="dashboard"] .activity-bar{display:block!important;width:min(100%,58px)!important;min-height:18px!important;border-radius:10px 10px 3px 3px!important;opacity:1!important}
+body[data-page="dashboard"] .activity-item small{color:#526b82!important;font-weight:700!important}
+body[data-page="dashboard"] .activity-item b{color:#203b56!important}
+body[data-page="dashboard"] .quick-health{display:flex!important;visibility:visible!important;opacity:1!important;min-height:230px!important;align-items:center!important;justify-content:space-evenly!important}
+body[data-page="dashboard"] .health-ring{display:grid!important;visibility:visible!important;opacity:1!important;width:145px!important;height:145px!important;flex:0 0 145px!important}
+body[data-page="dashboard"] .health-ring:before{content:""!important;display:block!important}
+body[data-page="dashboard"] .health-ring>div{display:flex!important;visibility:visible!important;z-index:2!important}
+body[data-page="dashboard"] .health-ring em{font-size:9px!important;font-style:normal!important;letter-spacing:1px!important;color:#7c91a5!important;font-weight:800!important}
+@media(max-width:1000px){body[data-page="dashboard"] .analytics-grid{grid-template-columns:1fr!important}body[data-page="dashboard"] .activity-bars{grid-template-columns:repeat(5,minmax(0,1fr))!important;height:auto!important;row-gap:18px!important}}
+@media(max-width:600px){body[data-page="dashboard"] .health-ring{width:120px!important;height:120px!important;flex-basis:120px!important}body[data-page="dashboard"] .activity-bars{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
