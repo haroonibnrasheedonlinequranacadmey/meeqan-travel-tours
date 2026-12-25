@@ -63,7 +63,8 @@ Deno.serve(async (req: Request) => {
   const userById = new Map(portalUsers.map(u => [u.id, u]));
   const linked = (links || []).map(link => ({
     user_id: link.user_id, customer_id: link.customer_id, created_at: link.created_at, status: link.status, expires_at: link.expires_at, booking_id: link.booking_id,
-    booking: (bookings || []).find(b => b.id === link.booking_id) || null,\n    email: userById.get(link.user_id)?.email || "",
+    booking: (bookings || []).find(b => b.id === link.booking_id) || null,
+    email: userById.get(link.user_id)?.email || "",
     customer_name: customerById.get(link.customer_id)?.full_name || "",
     customer_email: customerById.get(link.customer_id)?.email || "",
   }));
