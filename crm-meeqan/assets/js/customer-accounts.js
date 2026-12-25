@@ -2,7 +2,7 @@
   const client = window.meeqanSupabase;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let pendingUsers = [], unlinkedCustomers = [], customerBookings = [];
+  let pendingUsers = [], unlinkedCustomers = [], customerBookings = [], linkedAccounts = [];
   function toast(message, error=false) {
     const el=$("toast"); el.textContent=message; el.classList.add("show");
     if(error) el.style.background="#b42318";
@@ -13,6 +13,8 @@
     pendingUsers=data.pending_portal_users||[];
     unlinkedCustomers=data.unlinked_customers||[];
     customerBookings=data.customer_bookings||[];
+    linkedAccounts=data.linked_accounts||[];
+    $("travel-doc-user").innerHTML='<option value="">Select linked pilgrim</option>'+linkedAccounts.map(x=>'<option value="'+esc(x.user_id)+'">'+esc(x.customer_name||"Customer")+' · '+esc(x.email||"")+'</option>').join("");
     $("pending-count").textContent=pendingUsers.length+" unlinked portal account(s)";
     $("linked-count").textContent=(data.linked_accounts||[]).length+" linked account(s)";
     $("pending-rows").innerHTML=pendingUsers.length?pendingUsers.map(u=>'<tr><td>'+esc(u.full_name||"Customer")+'</td><td>'+esc(u.email)+'</td><td>'+ (u.email_confirmed?'<span class="status active">Verified</span>':'<span class="status pending">Not verified</span>')+'</td><td>'+esc(u.created_at?new Date(u.created_at).toLocaleDateString():"—")+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">No pending portal accounts.</td></tr>';
