@@ -8,21 +8,23 @@ The current project is a functioning single-agency static website + Supabase-bac
 
 ## Verified baseline
 - Supabase project is ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-southeast-1.
-- 16 public tables; all 16 have Row Level Security enabled.
-- 49 public RLS policies are present; the existing role model is admin, staff, accounts.
+- 24 public tables; all 24 have Row Level Security enabled after the Customer Portal foundation migration.
+- 84 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
 - Existing Edge Function: invite-crm-staff (ACTIVE, JWT verification enabled).
 - Existing migrations include profile signup hardening, split admin/profile policies, inactive default for new profiles, audit/event notifications, FK indexes, and profile protection.
-- Current database records: 1 auth user/profile, 3 customers, 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website content row. Payments, visa cases, tours, transport requests, tasks, notifications, and audit log currently have no records.
+- Current database records at the baseline check: 1 auth user/profile, 3 customers, 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website content row. Payments, quotations, invoices, expenses, suppliers, supplier transactions, visa cases, tours, transport requests, tasks, notifications, and audit log currently have no records.
+- The database already contains an accounting foundation: quotations, quotation_items, invoices, invoice_items, expenses, suppliers, and supplier_transactions. These are not yet exposed as complete admin CRM modules in the inspected frontend.
 - Existing CRM modules: dashboard, notifications, customers, inquiries/leads, bookings, packages, hotels, flights, transport, visa cases, tours, payments/invoices, staff, reports, website content, settings.
 - Existing app uses Supabase Auth and a browser publishable key; no service-role key was found in the inspected frontend config.
 - README confirms no live airline inventory, hotel availability, visa provider, or payment gateway integration. Public forms currently guide visitors to contact the business rather than creating third-party confirmed reservations.
 - Supabase advisor: leaked-password protection is disabled (security warning). 23 unused indexes are informational findings; do not remove them without workload evidence.
 
 ## Findings / work required
-1. Customer Portal is not present. Add a separate customer-facing sign-in/registration experience and customer-to-auth identity mapping. Customers must only see their own bookings, invoices, travel documents, and profile.
+1. Customer Portal foundation is now added in the feature branch and its additive database migration has been applied to the existing project. The current portal reads own customer, booking, payment and visa information. It still needs browser end-to-end testing, existing-customer linking workflow, invoices/flight/transport screens, and private document storage.
 2. Finance is incomplete: payment rows are empty and a proper expense, supplier payable, refund, multi-currency, reconciliation, and booking-level profit model is not present in the verified module list.
 3. Travel operations need fuller ticket/PNR/e-ticket, passenger manifest, visa document checklist, hotel/transport supplier confirmation, itinerary, and voucher workflows.
 4. Staff permissions are coarse-grained (admin/staff/accounts). Add fine-grained permissions only after documenting the current role matrix and testing RLS.
+5. Existing customer data contains three rows sharing the same non-null email address. Email-only account linking would be unsafe; the portal intentionally blocks automatic linking to those records. Build an admin-verified linking flow for existing customers.
 5. The public website does not yet create trackable CRM enquiries through a protected public endpoint.
 6. File/document storage and its bucket policies need a dedicated audit before passport/visa files are uploaded. Never make identity documents publicly readable.
 7. The CRM JS contains schema-fallback behavior that silently drops unknown payload fields; replace with explicit schema compatibility and visible errors before adding many fields.
@@ -31,9 +33,9 @@ The current project is a functioning single-agency static website + Supabase-bac
 10. Auth leaked-password protection should be enabled in Supabase Auth settings and tested with email reset/invitation delivery.
 
 ## Security baseline
-- RLS is enabled on all existing public tables.
-- Current policies use the private.crm_role() helper and restrict the main CRM tables to authenticated CRM roles.
-- Customer-facing policies do not exist yet; do not expose existing staff tables to anon users.
+- RLS is enabled on all 24 public tables.
+- Current staff policies use the private.crm_role() helper and restrict the main CRM tables to authenticated CRM roles.
+- Customer Portal policies now grant authenticated users read-only access only to rows linked to their customer_accounts mapping. No customer write policy was added.
 - Tighten broad default table grants to least privilege after confirming every current frontend and Edge Function dependency.
 - Do not place Supabase secret/service-role keys in browser code.
 - Add customer ownership checks using auth.uid() and a verified customer-account mapping. Never trust user-editable metadata for authorization.
@@ -43,8 +45,8 @@ The current project is a functioning single-agency static website + Supabase-bac
 ### Phase 0 — Audit & baseline (this document)
 Complete before production schema changes.
 
-### Phase 1 — Customer Portal foundation
-Create a customer identity mapping, customer portal login/register/reset pages, own-profile and own-booking access, and private document access. Use additive schema changes and explicit RLS. Test customer A cannot read customer B.
+### Phase 1 — Customer Portal foundation (foundation committed/applied)
+Customer identity mapping, customer portal login/register/reset pages, own-profile and own-booking/payment/visa read access are implemented on the feature branch and the additive RLS migration is applied. Remaining: end-to-end tests, secure linking for existing customers, invoices/flight/transport views, and private document access. Test customer A cannot read customer B before merge.
 
 ### Phase 2 — Booking operations
 Improve booking lifecycle, passengers, itinerary, tickets/PNR, vouchers, Hajj/Umrah group handling, and service-provider confirmation.
