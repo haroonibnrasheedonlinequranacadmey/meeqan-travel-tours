@@ -3,7 +3,7 @@
 const supabaseClient = window.meeqanSupabase;
 const CRM = {
   modules: [
-    ["overview","Dashboard Overview"],["travel-suite","Travel ERP Suite"],["admin-center","Admin Control Center"],["notifications","Notifications"],["operations-reports","Operations Reports"],["customers","Customers"],
+    ["overview","Dashboard Overview"],["travel-suite","Travel ERP Suite"],["admin-center","Admin Control Center"],["employee-portal","Employee Self-Service"],["notifications","Notifications"],["operations-reports","Operations Reports"],["customers","Customers"],
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["travel-operations","Travel Operations"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
