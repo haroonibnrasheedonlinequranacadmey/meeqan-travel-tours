@@ -27,12 +27,19 @@
     setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
   }
   async function loadPilgrimReviews(){
-    const [subs,customers]=await Promise.all([
+    const [subs,customers,paymentProofs]=await Promise.all([
       client.from("pilgrim_submissions").select("id,customer_id,user_id,full_name,passport_number,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").order("created_at",{ascending:false}).limit(100),
       client.from("customers").select("id,full_name,email")
     ]);
-    if(subs.error||customers.error){$("pilgrim-review-rows").innerHTML='<tr><td colspan="7" class="empty">Unable to load pilgrim submissions.</td></tr>';return;}
+    if(subs.error||customers.error||paymentProofs.error){$("pilgrim-review-rows").innerHTML='<tr><td colspan="7" class="empty">Unable to load pilgrim submissions.</td></tr>';return;}
     const byId=new Map((customers.data||[]).map(c=>[c.id,c]));
+    const paymentRows=await Promise.all((paymentProofs.data||[]).map(async p=>{
+      let receipt="—";
+      if(p.proof_path){const {data,error}=await client.storage.from("meeqan-private-documents").createSignedUrl(p.proof_path,300);if(!error)receipt='<a target="_blank" rel="noopener" href="'+esc(data.signedUrl)+'">View receipt</a>';}
+      const c=byId.get(p.customer_id)||{};
+      return '<tr><td>'+esc(c.full_name||c.email||"Customer")+'</td><td>'+esc(Number(p.amount).toLocaleString())+' '+esc(p.currency)+'</td><td>'+esc(p.payment_date)+' · '+esc(p.payment_method)+'</td><td>'+esc(p.reference_number||"—")+'</td><td>'+receipt+'</td><td>'+esc(p.status)+'</td><td><select data-pay-status="'+esc(p.id)+'"><option value="" selected disabled>Choose review</option><option value="approved">Approve proof</option><option value="correction_requested">Request correction</option><option value="rejected">Reject proof</option></select><input data-pay-note="'+esc(p.id)+'" maxlength="500" placeholder="Note for customer" value="'+esc(p.admin_note||"")+'"><button class="btn" type="button" data-pay-save="'+esc(p.id)+'">Save review</button></td></tr>';
+    }));
+    $("pilgrim-payment-rows").innerHTML=paymentRows.length?paymentRows.join(""):'<tr><td colspan="7" class="empty">No payment proofs submitted yet.</td></tr>';
     const rows=await Promise.all((subs.data||[]).map(async s=>{
       const docs=await Promise.all((s.document_paths||[]).map(async d=>{
         const {data,error}=await client.storage.from("meeqan-private-documents").createSignedUrl(d.path,300);
@@ -44,6 +51,15 @@
     }));
     $("pilgrim-review-rows").innerHTML=rows.length?rows.join(""):'<tr><td colspan="7" class="empty">No pilgrim details have been submitted yet.</td></tr>';
   }
+  $("pilgrim-payment-rows").addEventListener("click",async e=>{
+    const button=e.target.closest("[data-pay-save]");if(!button)return;
+    const id=button.dataset.paySave,status=$("pilgrim-payment-rows").querySelector('[data-pay-status="'+id+'"]').value,note=$("pilgrim-payment-rows").querySelector('[data-pay-note="'+id+'"]').value.trim();
+    if(!status){toast("Choose a payment proof review action.",true);return;}
+    const {data:{session}}=await client.auth.getSession();button.disabled=true;
+    const {error}=await client.from("pilgrim_payment_submissions").update({status,admin_note:note,reviewed_by:session.user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id);
+    if(error){toast("Payment proof review could not be saved: "+error.message,true);button.disabled=false;return;}
+    toast("Payment proof review saved. Record verified funds separately in Payments.");await loadPilgrimReviews();
+  });
   $("pilgrim-review-rows").addEventListener("click",async e=>{
     const button=e.target.closest("[data-review-save]");if(!button)return;
     const id=button.dataset.reviewSave,status=$("pilgrim-review-rows").querySelector('[data-review-status="'+id+'"]').value,note=$("pilgrim-review-rows").querySelector('[data-review-note="'+id+'"]').value.trim();
