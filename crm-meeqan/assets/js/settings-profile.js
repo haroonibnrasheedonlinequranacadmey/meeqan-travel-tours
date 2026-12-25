@@ -5,12 +5,13 @@ const load=async()=>{
  if(!db){message("Supabase client unavailable.",true);return}
  const {data:{session},error:sessionError}=await db.auth.getSession();
  if(sessionError||!session){message("Please sign in again.",true);return}
- const {data,error}=await db.from("profiles").select("id,full_name,email,role,active").eq("id",session.user.id).maybeSingle();
+ const {data,error}=await db.from("profiles").select("id,full_name,email,role,active,address,mobile,phone").eq("id",session.user.id).maybeSingle();
  if(error||!data||data.active===false){message(error?.message||"Active profile not found.",true);return}
  $("#account-user-id").value=data.id;
  $("#account-full-name").value=data.full_name||"";
  $("#account-email").value=data.email||session.user.email||"";
  $("#account-role").value=data.role||"";
+ $("#account-address").value=data.address||"";$("#account-mobile").value=data.mobile||"";$("#account-phone").value=data.phone||"";
  message("Profile information loaded from your signed-in CRM account.");
  const logoInput=$("#business-logo-file"),logoPreview=$("#business-logo-preview"),logoEmpty=$("#business-logo-empty"),logoMessage=$("#business-logo-message");
  const showLogo=path=>{if(!path||!logoPreview)return;const url=db.storage.from("meeqan-brand-assets").getPublicUrl(path).data?.publicUrl;if(url){logoPreview.src=url;logoPreview.style.display="block";if(logoEmpty)logoEmpty.style.display="none";}};
@@ -51,5 +52,19 @@ document.addEventListener("DOMContentLoaded",()=>{
  if(!$("#account-profile"))return;
  load().catch(e=>message(e.message||"Unable to load profile.",true));
  $("#change-password-form").addEventListener("submit",changePassword);
+ $("#save-profile-contact").addEventListener("click",async()=>{
+   const button=$("#save-profile-contact"),status=$("#contact-profile-message");
+   button.disabled=true;button.textContent="Saving…";
+   try{
+     const {error}=await db.rpc("update_my_profile_contact",{
+       p_address:$("#account-address").value.trim(),
+       p_mobile:$("#account-mobile").value.trim(),
+       p_phone:$("#account-phone").value.trim()
+     });
+     if(error)throw error;
+     if(status)status.textContent="Your contact details have been saved.";
+   }catch(error){if(status)status.textContent=error.message||"Unable to save contact details.";}
+   finally{button.disabled=false;button.textContent="Save Contact Details";}
+ });
 });
 })();
