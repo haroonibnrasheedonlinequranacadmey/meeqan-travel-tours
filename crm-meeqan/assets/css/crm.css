@@ -9,3 +9,32 @@
 @media(max-width:1050px){.launcher-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:760px){.app-launcher{padding:16px;margin-bottom:16px}.launcher-head{align-items:flex-start;flex-direction:column}.launcher-head h2{font-size:19px}.launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.launcher-tile{padding:10px 5px}.launcher-icon{width:48px;height:48px;border-radius:14px;font-size:21px}.launcher-tile strong{font-size:11px}.topbar-shell-actions{margin-left:0}.topbar-shell-actions .shell-action{font-size:11px;padding:7px 8px}.crm-content-backdrop:before{left:0;top:65px}}
 @media(max-width:390px){.launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar-shell-actions .shell-action{padding:6px}}
+
+
+/* Full-screen launcher layout: no legacy left page list */
+.app{grid-template-columns:minmax(0,1fr)!important}
+.sidebar,.mobile-overlay{display:none!important}
+.menu-toggle{display:none!important}
+.main{width:100%;min-width:0}
+.topbar{width:100%;padding-left:clamp(16px,2.4vw,38px);padding-right:clamp(16px,2.4vw,38px)}
+.content{max-width:none;width:100%;min-height:calc(100vh - 74px);padding:clamp(16px,2.2vw,34px);margin:0}
+.crm-content-backdrop:before{left:0;top:74px}
+body[data-page="dashboard"] .page-head,
+body[data-page="dashboard"] #dashboard-stats,
+body[data-page="dashboard"] .grid.two-col{display:none!important}
+body[data-page="dashboard"] #meeqan-app-launcher{width:100%;min-height:calc(100vh - 130px);margin:0;border-radius:18px;padding:clamp(22px,3vw,44px);display:flex;flex-direction:column;justify-content:flex-start}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-head{margin-bottom:clamp(24px,4vh,46px)}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-grid{width:100%;flex:1;align-content:start;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:clamp(14px,2vw,26px)}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile{min-height:145px;justify-content:center;padding:18px 10px}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon{width:76px;height:76px;border-radius:21px;font-size:32px}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile strong{font-size:14px}
+@media(max-width:760px){
+ .topbar{height:auto;min-height:68px;padding:10px 12px;flex-wrap:wrap}
+ .content{min-height:calc(100vh - 68px);padding:12px}
+ .crm-content-backdrop:before{top:68px}
+ body[data-page="dashboard"] #meeqan-app-launcher{min-height:calc(100vh - 92px);padding:16px}
+ body[data-page="dashboard"] #meeqan-app-launcher .launcher-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile{min-height:112px;padding:10px 5px}
+ body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon{width:54px;height:54px;font-size:24px;border-radius:16px}
+}
+@media(max-width:390px){body[data-page="dashboard"] #meeqan-app-launcher .launcher-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
