@@ -168,7 +168,7 @@ function openForm(row={}){
   const modal=$("#record-modal"); if(!modal)return;
   $("#record-id").value=row.id||"";$("#modal-title").textContent=pageConfig?.table==="profiles"?(row.id?"Edit Staff Member":"Invite Staff Member"):(row.id?"Edit "+cfg.singular:"Add "+cfg.singular);
   const fields=$("#form-fields");
-  const formFields=document.body.dataset.page==="staff" && row.id ? cfg.fields.filter(f=>f.key!=="email") : cfg.fields;
+  const formFields=document.body.dataset.page==="staff" ? (row.id ? cfg.fields.filter(f=>f.key!=="email") : cfg.fields.filter(f=>f.key!=="status")) : cfg.fields;
   fields.innerHTML=formFields.map(f=>{
     const val=row[f.key]??"";
     if(f.type==="select")return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}>${f.options.map(o=>`<option value="${esc(o)}" ${String(val||f.options[0])===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
@@ -199,7 +199,7 @@ async function initCrud(){
   $("#record-form")?.addEventListener("submit",async e=>{
     e.preventDefault(); if(!canWrite(page)){toast("Your role does not have permission for this action.",true);return}
     const id=$("#record-id").value; const ui={};
-    const formFields=page==="staff" && id ? PAGE_CONFIG.fields.filter(f=>f.key!=="email") : PAGE_CONFIG.fields;
+    const formFields=page==="staff" ? (id ? PAGE_CONFIG.fields.filter(f=>f.key!=="email") : PAGE_CONFIG.fields.filter(f=>f.key!=="status")) : PAGE_CONFIG.fields;
     formFields.forEach(f=>{const el=$(`[name="${f.key}"]`,e.currentTarget);ui[f.key]=el?el.value.trim():""});
     if(page==="staff" && !id){
       const requestedRole=String(ui.role||"Staff").toLowerCase();
