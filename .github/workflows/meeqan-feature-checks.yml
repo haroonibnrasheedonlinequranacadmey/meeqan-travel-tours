@@ -42,7 +42,15 @@ jobs:
           missing = [name for name in ids if not (crm / f'{name}.html').is_file()]
           if missing:
               raise SystemExit('Missing CRM module pages: ' + ', '.join(missing))
-          print(f'All {len(ids)} CRM module registry pages exist.')
+          stale = []
+          for page in crm.glob('*.html'):
+              html = page.read_text(encoding='utf-8')
+              versions = re.findall(r'assets/js/crm\\.js\\?v=([0-9.]+)', html)
+              if any(version != '20261225.31' for version in versions):
+                  stale.append(page.name)
+          if stale:
+              raise SystemExit('CRM script cache version is stale on: ' + ', '.join(stale))
+          print(f'All {len(ids)} CRM module pages exist; CRM script cache version is current.')
           PY
       - name: Verify local HTML asset references
         run: |
