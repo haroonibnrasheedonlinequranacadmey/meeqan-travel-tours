@@ -12,7 +12,7 @@ Authentication:
 - CRM login and password recovery use Supabase Auth.
 - CRM routes require a valid session and an active public.profiles record.
 - Existing database roles are admin, staff, and accounts.
-- New Auth users receive a default staff profile through the on_auth_user_created_crm trigger.
+- New Auth users receive an Inactive default staff profile through the on_auth_user_created_crm trigger. Only the verified Admin invitation function activates an invited account.
 - The trigger function cannot be invoked directly by anon or authenticated API roles.
 
 Production items still requiring dashboard configuration or testing:
