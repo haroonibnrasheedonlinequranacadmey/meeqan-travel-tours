@@ -117,3 +117,22 @@ This section supersedes earlier branch/PR status statements above.
 - CRM login: https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/crm-meeqan/crm-login.html
 - Finance Workspace: https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/crm-meeqan/finance-center.html
 - Latest successful CI: https://github.com/haroonibnrasheedonlinequranacadmey/meeqan-travel-tours/actions/runs/51820907116
+
+
+## Security follow-up — 2026-12-25
+
+- Applied production Supabase migration `20261225172435_secure_voucher_assignment_and_storage` and recorded it in `supabase/migrations/20261225172435_secure_voucher_assignment_and_storage.sql`.
+- Applied production Supabase migration `20261225172520_make_voucher_capacity_concurrency_safe` and recorded it in `supabase/migrations/20261225172520_make_voucher_capacity_concurrency_safe.sql`.
+- Voucher passenger assignment now uses the authenticated `assign_voucher_passengers(uuid, uuid[])` RPC (SECURITY INVOKER). A database trigger checks active Admin/Staff role, passenger-to-booking linkage, actor identity and guest capacity. Capacity is maintained with an atomic conditional counter update on the voucher row; deletes release capacity and assignment identity changes are blocked. This protects direct inserts as well as the batch UI from concurrent overbooking.
+- Created `meeqan-brand-assets` as a public logo-only bucket (PNG/JPEG/WebP, 5 MB maximum) with authenticated Admin-only write/list policies. Public downloads are intended for the business logo.
+- Created `meeqan-private-documents` as a private bucket (PDF/PNG/JPEG/WebP, 10 MB maximum) with active Admin/Staff-only file operations. Passport/visa document UI is not yet wired to this bucket; documents are not exposed publicly.
+- Added Admin-only Business Logo upload and preview to CRM Settings, storing the selected object path in existing `crm_settings`.
+- Database verification confirmed both buckets, all eight Storage object policies, the RPC and its invoker security mode, the three voucher assignment triggers, and the guest-capacity constraint. Counter reconciliation returned zero mismatches (the current production vouchers and assignments tables are empty).
+- An unauthenticated RPC call and unauthenticated direct assignment insert were rejected in database-side negative tests.
+- Latest CI run #51821704282 passed JavaScript syntax and all project integration checks, including transactional assignment and Storage upload guard checks.
+
+### Remaining account-level security action
+
+Supabase Security Advisor still reports `auth_leaked_password_protection` as disabled. This is an Auth project setting, not a database setting, and no connected project-configuration write action is available in this session. It must be enabled in the Supabase Dashboard under Authentication / Email settings. Supabase documentation states leaked-password protection is available on Pro plan and above. The CRM Settings page now links directly to the correct project's Auth settings.
+
+Authenticated browser testing with real Admin and Staff sessions remains outstanding; the database-side negative tests do not replace a full logged-in upload and assignment test.
