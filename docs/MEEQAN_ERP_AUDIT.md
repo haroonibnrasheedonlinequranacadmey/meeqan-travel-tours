@@ -9,7 +9,7 @@ The current project is a functioning single-agency static website + Supabase-bac
 ## Verified baseline
 - Supabase project is ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-southeast-1.
 - 24 public tables; all 24 have Row Level Security enabled after the Customer Portal foundation migration.
-- 88 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
+- 91 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
 - Existing Edge Function: invite-crm-staff (ACTIVE, JWT verification enabled).
 - Existing migrations include profile signup hardening, split admin/profile policies, inactive default for new profiles, audit/event notifications, FK indexes, and profile protection.
 - Current database records at the baseline check: 1 auth user/profile, 3 customers, 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website content row. Payments, quotations, invoices, expenses, suppliers, supplier transactions, visa cases, tours, transport requests, tasks, notifications, and audit log currently have no records.
@@ -36,6 +36,8 @@ The current project is a functioning single-agency static website + Supabase-bac
 - RLS is enabled on all 24 public tables.
 - Current staff policies use the private.crm_role() helper and restrict the main CRM tables to authenticated CRM roles.
 - Customer Portal policies now grant authenticated users read-only access only to rows linked to their customer_accounts mapping. No customer write policy was added.
+- Finance data (quotations, invoices, line items, expenses, suppliers, supplier ledger) is restricted by RLS to Admin and Accounts. Accounts receives read-only customer/booking context for finance linking; Staff is excluded.
+- One anonymous INSERT policy is intentionally retained for the public website inquiry form. There are no anonymous SELECT policies.
 - Tighten broad default table grants to least privilege after confirming every current frontend and Edge Function dependency.
 - Do not place Supabase secret/service-role keys in browser code.
 - Add customer ownership checks using auth.uid() and a verified customer-account mapping. Never trust user-editable metadata for authorization.
