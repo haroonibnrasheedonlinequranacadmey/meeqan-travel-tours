@@ -595,3 +595,26 @@ body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
   box-shadow: none !important;
   filter: none !important;
 }
+
+
+/* FINAL OVERRIDE: remove every glow effect from Management Center app tiles */
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon[class*="icon-tone-"] {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+  border: 1px solid rgba(255,255,255,.38) !important;
+}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::before,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::after {
+  content: none !important;
+  display: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
+  box-shadow: none !important;
+  filter: none !important;
+  text-shadow: none !important;
+}
