@@ -3,7 +3,7 @@
 const supabaseClient = window.meeqanSupabase;
 const CRM = {
   modules: [
-    ["dashboard","Dashboard"],["notifications","Notifications"],["customers","Customers"],
+    ["overview","Dashboard Overview"],["notifications","Notifications"],["customers","Customers"],
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
@@ -66,7 +66,7 @@ function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
   if(role()==="staff")return page!=="staff";
-  if(role()==="accounts")return ["dashboard","payments"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments"].includes(page);
   return false;
 }
 function canWrite(page){
@@ -139,67 +139,223 @@ async function initLogin(){
   if(new URLSearchParams(location.hash.replace(/^#/,"")).get("type")==="recovery")show("password");
 }
 function setupMeeqanAppShell(){
-  const page=document.body.dataset.page||"dashboard";
-  const topLeft=$(".topbar-left");
-  if(topLeft&&!$("#app-shell-actions")){
-    const actions=document.createElement("div");actions.id="app-shell-actions";actions.className="topbar-shell-actions";
-    actions.innerHTML='<button type="button" class="shell-action" id="back-to-apps" title="Return to all apps">← All Apps</button><button type="button" class="shell-action" id="choose-crm-background" title="Change admin background">▧ Background</button><input id="crm-background-file" type="file" accept="image/*" hidden>';
-    topLeft.appendChild(actions);
-    $("#back-to-apps")?.addEventListener("click",()=>{if(page==="dashboard"){window.scrollTo({top:0,behavior:"smooth"});return;}location.href="dashboard.html";});
-    $("#choose-crm-background")?.addEventListener("click",()=>$("#crm-background-file")?.click());
-    $("#crm-background-file")?.addEventListener("change",async e=>{
-      const file=e.target.files?.[0];if(!file)return;
-      if(!file.type.startsWith("image/")){toast("Please choose an image file.",true);return;}
-      try{
-        const data=await new Promise((resolve,reject)=>{
-          const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{
-            const img=new Image();img.onerror=reject;img.onload=()=>{
-              const scale=Math.min(1,1800/img.width);const canvas=document.createElement("canvas");
-              canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-              canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-              resolve(canvas.toDataURL("image/jpeg",.72));
-            };img.src=reader.result;
-          };reader.readAsDataURL(file);
-        });
-        if(data.length>1800000)throw new Error("Image is too large. Choose a smaller image.");
-        localStorage.setItem("meeqan_crm_background",data);applyMeeqanBackground();toast("Background updated on this browser.");
-      }catch(err){toast(err.message||"Could not save this image.",true);}
-      e.target.value="";
-    });
-  }
-  applyMeeqanBackground();
-  if(page==="dashboard"){
-    const content=$(".content");
-    if(!content)return;
-    let launcher=$("#meeqan-app-launcher");
-    if(!launcher){
-      content.innerHTML='<section class="app-launcher" id="meeqan-app-launcher"><div class="launcher-head"><div><h2>Meeqan Admin App Launcher</h2><p>Open any workspace from here. Every module stays inside Meeqan CRM.</p></div><div class="launcher-tools"><button type="button" id="launcher-change-bg">▧ Change background</button><button type="button" id="launcher-reset-bg">↺ Reset background</button></div></div><div class="launcher-grid" id="launcher-grid"></div></section>';
-      launcher=$("#meeqan-app-launcher");
-    }
-    $("#launcher-change-bg")?.addEventListener("click",()=>$("#crm-background-file")?.click());
-    $("#launcher-reset-bg")?.addEventListener("click",()=>{localStorage.removeItem("meeqan_crm_background");applyMeeqanBackground();toast("Default background restored.");});
-    const icons={dashboard:"⌂",notifications:"♧",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",staff:"♧",reports:"▥","website-content":"▧",settings:"⚙"};
-    const descriptions={dashboard:"Overview & app home",notifications:"Alerts & updates",customers:"Customer records",inquiries:"Leads & follow-ups",bookings:"Travel reservations",packages:"Travel packages",hotels:"Hotels & rooms",flights:"Flights & ticketing",transport:"Transfers & vehicles",visas:"Visa applications",tours:"Tours & Ziyarat",payments:"Payments & invoices",staff:"Team access",reports:"Business insights","website-content":"Website pages",settings:"Preferences & security"};
-    const grid=$("#launcher-grid");
-    if(grid)grid.innerHTML=CRM.modules.filter(([id])=>canAccessPage(id)).map(([id,label])=>'<a class="launcher-tile" href="'+id+'.html" aria-label="Open '+label+'"><span class="launcher-icon">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong><small>'+(descriptions[id]||"Open module")+'</small></a>').join("");
-  }
-}
-function applyMeeqanBackground(){
-  const data=localStorage.getItem("meeqan_crm_background");
+ const page=document.body.dataset.page||"dashboard",topLeft=$(".topbar-left");
+ if(topLeft){
+  if(!topLeft.querySelector(".brand")){const brand=document.createElement("a");brand.className="brand topbar-brand";brand.href="dashboard.html";brand.innerHTML='<span class="brand-mark">M</span><span><strong>MEEQAN</strong><small>TRAVEL & TOURS</small></span>';topLeft.prepend(brand);}
+  if(!$("#app-shell-actions")){const actions=document.createElement("div");actions.id="app-shell-actions";actions.className="topbar-shell-actions";actions.innerHTML='<button type="button" class="shell-action" id="back-to-apps">← Apps</button>';topLeft.appendChild(actions);$("#back-to-apps")?.addEventListener("click",()=>{if(page!=="dashboard")location.href="dashboard.html";});}
+ }
+ document.querySelectorAll(".sidebar,.mobile-overlay,.menu-toggle").forEach(el=>el.remove());
+ if(page==="dashboard"){
   const content=$(".content");if(!content)return;
-  content.classList.add("crm-content-backdrop");
-  content.style.backgroundImage=data?'linear-gradient(rgba(245,247,250,.78),rgba(245,247,250,.78)),url("'+data+'")':"";
+  content.innerHTML='<section class="launcher-screen" id="meeqan-app-launcher"><div class="launcher-grid" id="launcher-grid"></div></section>';
+  const icons={overview:"▥",notifications:"♢",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",staff:"♧",reports:"▤","website-content":"▧",settings:"⚙"};
+  const grid=$("#launcher-grid");if(grid)grid.innerHTML=CRM.modules.filter(([id])=>canAccessPage(id)).map(([id,label],i)=>'<a class="launcher-tile" href="'+(id==="overview"?"overview.html":id+".html")+'" aria-label="Open '+label+'"><span class="launcher-icon icon-tone-'+(i%6)+'">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong></a>').join("");
+ }
 }
-function setupLayout(){
-  setupMeeqanAppShell();
-  const sidebar=$(".sidebar"),overlay=$(".mobile-overlay");
-  $("#menu-toggle")?.addEventListener("click",()=>{sidebar?.classList.toggle("open");overlay?.classList.toggle("open")});
-  overlay?.addEventListener("click",()=>{sidebar?.classList.remove("open");overlay?.classList.remove("open")});
-  $("#logout")?.addEventListener("click",async()=>{await supabaseClient.auth.signOut();location.href="crm-login.html"});
+function applyMeeqanBackground(){const content=$(".content");if(content){content.style.backgroundImage="none";content.classList.remove("crm-content-backdrop");}}
+async function loadRows(page){
+  const cfg=PAGE_MAP[page]; if(!cfg)return [];
+  const {data,error}=await supabaseClient.from(cfg.table).select("*");
+  if(error)throw error;
+  const rows=(data||[]).slice().sort((a,b)=>{
+    const av=a?.[cfg.order]||a?.updated_at||a?.created_at||"";
+    const bv=b?.[cfg.order]||b?.updated_at||b?.created_at||"";
+    return String(bv).localeCompare(String(av));
+  });
+  return rows.map(cfg.toUi);
+}
+function renderTable(data){
+  const cfg=PAGE_CONFIG;if(!cfg)return;
+  const q=($("#search")?.value||"").toLowerCase();
+  const rows=data.filter(r=>Object.values(r).join(" ").toLowerCase().includes(q));
+  const tbody=$("#data-rows");if(!tbody)return;
+  tbody.innerHTML=rows.map(row=>`<tr>${cfg.keys.map(k=>{
+    let val=row[k]??"—";
+    if(k==="status")return `<td><span class="status ${esc(String(val).toLowerCase().replaceAll(" ","-"))}">${esc(val)}</span></td>`;
+    if(k==="amount"||k==="price")return `<td>${esc(Number(val||0).toLocaleString("en-PK"))}</td>`;
+    return `<td>${esc(val)}</td>`;
+  }).join("")}<td>${canWrite(document.body.dataset.page)?`<button class="btn" data-edit="${esc(row.id)}">Edit</button>`:""} ${canDelete(document.body.dataset.page)?`<button class="btn danger" data-delete="${esc(row.id)}">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${cfg.keys.length+1}" class="empty">No records found.</td></tr>`;
+  if($("#record-count"))$("#record-count").textContent=`${rows.length} record${rows.length===1?"":"s"}`;
+}
+function openForm(row={}){
+  const cfg=PAGE_CONFIG;if(!cfg)return;
+  const modal=$("#record-modal"); if(!modal)return;
+  $("#record-id").value=row.id||"";$("#modal-title").textContent=pageConfig?.table==="profiles"?(row.id?"Edit Staff Member":"Invite Staff Member"):(row.id?"Edit "+cfg.singular:"Add "+cfg.singular);
+  const fields=$("#form-fields");
+  const formFields=document.body.dataset.page==="staff" ? (row.id ? cfg.fields.filter(f=>f.key!=="email") : cfg.fields.filter(f=>f.key!=="status")) : cfg.fields;
+  fields.innerHTML=formFields.map(f=>{
+    const val=row[f.key]??"";
+    if(f.type==="select")return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}>${f.options.map(o=>`<option value="${esc(o)}" ${String(val||f.options[0])===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
+    if(f.type==="textarea")return `<div class="field full"><label for="f-${f.key}">${esc(f.label)}</label><textarea id="f-${f.key}" name="${f.key}" rows="3">${esc(val)}</textarea></div>`;
+    return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>`;
+  }).join("");
+  modal.classList.add("open");modal.setAttribute("aria-hidden","false");
+}
+function closeForm(){$("#record-modal")?.classList.remove("open");$("#record-modal")?.setAttribute("aria-hidden","true")}
+async function writeWithSchemaFallback(builderFactory,payload){
+  let working={...payload};
+  for(let attempt=0;attempt<12;attempt++){
+    let result;
+    try{result=await builderFactory(working)}catch(error){return {error,data:null}}
+    const {data,error}=result||{};
+    if(!error)return {error:null,data};
+    const msg=String(error.message||"");
+    const m=msg.match(/column\s+[\"']?([A-Za-z0-9_]+)[\"']?\s+does not exist/i)
+      || msg.match(/Could not find the ['"]([A-Za-z0-9_]+)['"] column of ['"][A-Za-z0-9_]+['"] in the schema cache/i);
+    if(!m || !(m[1] in working))return {error,data:null};
+    delete working[m[1]];
+  }
+  return {error:new Error("Unable to save record because the Supabase table schema could not be reconciled."),data:null};
+}
+async function initCrud(){
+  const page=document.body.dataset.page; const cfg=PAGE_MAP[page]; if(!cfg)return;
+  pageConfig=cfg;
+  try{currentData=await loadRows(page);renderTable(currentData)}catch(e){toast(e.message||"Unable to load records from Supabase.",true);renderTable([])}
+  $("#search")?.addEventListener("input",()=>renderTable(currentData));
+  $("#add-record")?.addEventListener("click",()=>{if(canWrite(page))openForm()});
+  $("#record-form")?.addEventListener("submit",async e=>{
+    e.preventDefault(); if(!canWrite(page)){toast("Your role does not have permission for this action.",true);return}
+    const id=$("#record-id").value; const ui={};
+    const formFields=page==="staff" ? (id ? PAGE_CONFIG.fields.filter(f=>f.key!=="email") : PAGE_CONFIG.fields.filter(f=>f.key!=="status")) : PAGE_CONFIG.fields;
+    formFields.forEach(f=>{const el=$(`[name="${f.key}"]`,e.currentTarget);ui[f.key]=el?el.value.trim():""});
+    if(page==="staff" && !id){
+      const requestedRole=String(ui.role||"Staff").toLowerCase();
+      if(!["staff","accounts"].includes(requestedRole)){toast("Only Staff or Accounts can be invited here.",true);return}
+      const {data,error}=await supabaseClient.functions.invoke("invite-crm-staff",{body:{email:ui.email,full_name:ui.name,role:requestedRole}});
+      if(error || data?.error){toast(data?.error||error?.message||"Unable to send staff invitation.",true);return}
+      toast("Staff invitation sent. Ask them to check their email.");
+      closeForm();currentData=await loadRows(page);renderTable(currentData);return;
+    }
+    let payload=cfg.fromUi(ui);
+    if(!id && page==="customers")payload.created_by=currentSession.user.id;
+    if(!id && page==="bookings")payload.created_by=currentSession.user.id;
+    if(!id && page==="inquiries" && role()!=="read_only")payload.assigned_to=currentSession.user.id;
+    if(!id && page==="website-content")payload.updated_by=currentSession.user.id;
+    if(id && page==="website-content")payload.updated_by=currentSession.user.id;
+    const result=await writeWithSchemaFallback(working=>id
+      ? supabaseClient.from(cfg.table).update(working).eq("id",id).select("id")
+      : supabaseClient.from(cfg.table).insert(working).select("id"), payload);
+    const {error,data}=result;
+    if(error){toast(error.message||"Save failed.",true);return}
+    if(!data?.length){toast("Supabase did not confirm a saved record. Refresh and try again.",true);return}
+    toast(id?"Record updated successfully.":"Record added successfully.");
+    closeForm();currentData=await loadRows(page);renderTable(currentData);
+  });
+  $("#data-rows")?.addEventListener("click",async e=>{
+    const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
+    if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row){if(page==="staff" && row.role==="Admin"){toast("The Admin owner profile is protected.",true);return}openForm(row)}}
+    if(del && canDelete(page) && confirm("Delete this record?")){
+      const {data,error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete).select("id");
+      if(error){toast(error.message||"Delete failed.",true);return}
+      if(!data?.length){toast("Supabase did not confirm the record was deleted.",true);return}
+      toast("Record deleted.");currentData=await loadRows(page);renderTable(currentData);
+    }
+  });
+  $("#export-csv")?.addEventListener("click",()=>{
+    const csv=[PAGE_CONFIG.headers.join(","),...currentData.map(r=>PAGE_CONFIG.keys.map(k=>`"${String(r[k]??"").replaceAll('"','""')}"`).join(","))].join("\r\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`${page}.csv`;a.click();URL.revokeObjectURL(a.href);
+  });
+  $("#cancel-form")?.addEventListener("click",closeForm);$("#close-modal")?.addEventListener("click",closeForm);
+  $("#record-modal")?.addEventListener("click",e=>{if(e.target.id==="record-modal")closeForm()});
+  if(!canWrite(page))$("#add-record")?.setAttribute("disabled","true");
+}
+async function initDashboard(){
+ const resources=[["inquiries","Total Leads","✉"],["customers","Customers","♙"],["bookings","Bookings","▣"],["packages","Packages","◇"],["hotels","Hotels","⌂"],["flight_requests","Flights","✈"],["transport_requests","Transport","⇄"],["visa_cases","Visa Cases","▤"]];
+ const results=await Promise.all(resources.map(([table])=>supabaseClient.from(table).select("id",{count:"exact",head:true})));
+ const [newLeads,pendingPayments,staffCount]=await Promise.all([
+  supabaseClient.from("inquiries").select("id",{count:"exact",head:true}).eq("status","new"),
+  supabaseClient.from("payments").select("id",{count:"exact",head:true}).eq("status","pending"),
+  supabaseClient.from("profiles").select("id",{count:"exact",head:true})
+ ]);
+ const stats=[["Total Leads",results[0].count??0,"All incoming inquiries","✉"],["New Leads",newLeads.count??0,"Awaiting first contact","NEW"],["Customers",results[1].count??0,"Customer records","♙"],["Staff",staffCount.count??0,"CRM team profiles","♧"],["Bookings",results[2].count??0,"Travel reservations","▣"],["Packages",results[3].count??0,"Travel packages","◇"],["Pending Payments",pendingPayments.count??0,"Awaiting verification","＄"],["Visa Cases",results[7].count??0,"Visa applications","▤"]];
+ const box=$("#dashboard-stats");if(box)box.innerHTML=stats.map((s,i)=>'<article class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>'+s[0]+'</span><span class="stat-icon">'+s[3]+'</span></div><strong>'+s[1]+'</strong><small>'+s[2]+'</small></article>').join("");
+ const activity=$("#activity-bars");if(activity)activity.innerHTML=resources.map((r,i)=>{const n=results[i].count??0,max=Math.max(1,...results.map(x=>x.count??0)),h=Math.max(8,Math.round(n/max*100));return '<div class="activity-item"><div class="activity-bar-wrap"><span class="activity-bar bar-'+(i%6)+'" style="height:'+h+'%"></span></div><small>'+r[1].replace("Total ","")+'</small><b>'+n+'</b></div>';}).join("");
+ const health=$("#quick-health");if(health)health.innerHTML='<div class="health-ring ring-cyan" style="--ring:'+Math.min(100,(results[1].count??0)*10)+'%"><div><strong>'+(results[1].count??0)+'</strong><small>Customers</small></div></div><div class="health-ring ring-orange" style="--ring:'+Math.min(100,(staffCount.count??0)*10)+'%"><div><strong>'+(staffCount.count??0)+'</strong><small>Staff</small></div></div>';
+ if([newLeads,pendingPayments,staffCount,...results].some(x=>x.error))toast("Some dashboard totals could not be loaded. Check CRM table permissions.",true);
+}
+function startDashboardAutoRefresh(){
+  if(document.body.dataset.page!=="overview")return;
+  const refresh=()=>{if(document.visibilityState==="visible")initDashboard().catch(e=>toast(e.message||"Dashboard refresh failed.",true));};
+  window.addEventListener("focus",refresh);
+  document.addEventListener("visibilitychange",refresh);
+  setInterval(refresh,10000);
+}
+async function initNotifications(){
+  const {data,error}=await supabaseClient.from("notifications").select("*").limit(50);
+  const panel=$(".panel");if(!panel)return;
+  if(error){toast(error.message||"Unable to load notifications.",true);return}
+  panel.innerHTML=`<div class="panel-head"><h3>Notification center</h3><span class="muted">${data?.length||0} notification${(data?.length||0)===1?"":"s"}</span></div>`;
+  if(!data?.length){panel.insertAdjacentHTML("beforeend",`<div class="empty">No notifications right now. New bookings, payments, visa updates, and follow-up reminders will appear here.</div>`);return}
+  const list=document.createElement("div");list.className="list";
+  list.innerHTML=data.map(n=>`<div class="list-item"><span><strong>${esc(n.title)}</strong><small>${esc(n.body||"")} · ${esc(new Date(n.created_at).toLocaleString())}</small></span><span class="status ${n.is_read?"completed":"new"}">${n.is_read?"Read":"New"}</span></div>`).join("");
+  panel.appendChild(list);
+  const {error:markError}=await supabaseClient.from("notifications").update({is_read:true}).eq("is_read",false);
+  if(markError)toast(markError.message||"Notifications loaded, but read status could not be updated.",true);
+}
+async function initReports(){
+  const [payments,bookings,inquiries,visas]=await Promise.all([
+    supabaseClient.from("payments").select("*"),
+    supabaseClient.from("bookings").select("*"),
+    supabaseClient.from("inquiries").select("*"),
+    supabaseClient.from("visa_cases").select("*")
+  ]);
+  const failed=[payments,bookings,inquiries,visas].find(result=>result.error);
+  if(failed)throw failed.error;
+  const revenue=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="verified").reduce((s,p)=>s+Number(p.amount||0),0);
+  const outstanding=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="pending").reduce((s,p)=>s+Number(p.amount||0),0);
+  const conversion=(inquiries.data||[]).length?Math.round((inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length/(inquiries.data||[]).length*100):0;
+  const visaPipeline=(visas.data||[]).filter(x=>!["approved","rejected"].includes(String(x.application_status||x.status||"not_started").toLowerCase())).length;
+  const stats=[["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Live paid payments"],["Bookings",bookings.data?.length||0,"Live booking records"],["Lead conversion",`${conversion}%`,"Converted inquiries"],["Visa pipeline",visaPipeline,"Open visa applications"]];
+  const grid=$(".stats");if(grid)grid.innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top">${s[0]}</div><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
+  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true});
+  if(staffResult.error)throw staffResult.error;
+  const panel=$(".panel");if(panel)panel.innerHTML=`<div class="panel-head"><h3>Live business reports</h3><span class="muted">Updated from Supabase</span></div>
+  <div class="list">
+    <div class="list-item"><span><strong>Bookings by date / service</strong><small>${bookings.data?.length||0} total bookings across ${new Set((bookings.data||[]).map(x=>x.service_type)).size} services</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Revenue and outstanding balances</strong><small>Paid PKR ${revenue.toLocaleString("en-PK")} · Outstanding PKR ${outstanding.toLocaleString("en-PK")}</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length} confirmed · ${(inquiries.data||[]).filter(x=>x.follow_up_at||x.followup).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Visa application status</strong><small>${visaPipeline} applications currently open</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Staff activity and workload</strong><small>${staffResult.count||0} staff profiles configured</small></span><span class="status completed">Live</span></div>
+  </div>`;
+}
+async function initSettings(){
+  const {data,error}=await supabaseClient.from("crm_settings").select("*");
+  if(error){toast(error.message||"Unable to load CRM settings.",true);return}
+  const settings=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));
+  const name=$("#business-name"),email=$("#business-email"),currency=$("#default-currency"),tz=$("#timezone");
+  if(name)name.value=settings.business_name?.value??settings.business_name??"Meeqan Travel & Tours";
+  if(email)email.value=settings.business_email?.value??settings.business_email??"";
+  if(currency)currency.value=settings.default_currency?.value??settings.default_currency??"PKR";
+  if(tz)tz.value=settings.timezone?.value??settings.timezone??"Asia/Karachi";
+  $("#save-settings")?.addEventListener("click",async()=>{
+    if(!["admin","staff"].includes(role())){toast("Only Admin or Staff can save settings.",true);return}
+    const rows=[
+      {key:"business_name",value:{value:name.value.trim()}},
+      {key:"business_email",value:{value:email.value.trim()}},
+      {key:"default_currency",value:{value:currency.value}},
+      {key:"timezone",value:{value:tz.value}}
+    ];
+    const result=await writeWithSchemaFallback(working=>supabaseClient.from("crm_settings").upsert(working).select("key"),rows.map(r=>({...r,updated_by:currentSession.user.id})));
+    const {error,data}=result;
+    if(error){toast(error.message||"Unable to save settings.",true);return}
+    if(data?.length!==rows.length){toast("Supabase did not confirm all settings were saved. Please retry.",true);return}
+    toast("Settings saved to Supabase.");
+  });
+  if(!["admin","staff"].includes(role()))$("#save-settings")?.setAttribute("disabled","true");
+}
+async function initPage(){
   const page=document.body.dataset.page;
-  $(".nav a").forEach(a=>{if(a.dataset.page===page)a.classList.add("active");a.hidden=!canAccessPage(a.dataset.page)});
-  $(".list a[href$='.html']").forEach(a=>{const target=a.getAttribute("href").replace(/\.html$/,"");if(PAGE_MAP[target]||["dashboard","notifications","reports","settings"].includes(target))a.hidden=!canAccessPage(target)});
-  if($("#today"))$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
+  setupLayout();
+  if(page==="overview"){const result=await initDashboard();startDashboardAutoRefresh();return result;}
+  if(page==="notifications")return initNotifications();
+  if(page==="reports")return initReports();
+  if(page==="settings")return initSettings();
+  return initCrud();
+}
+(async()=>{if(await enforceLogin()){if(document.body.dataset.page==="login")await initLogin();else{try{await initPage()}catch(e){toast(e.message||"Unable to load CRM.",true)}}}})();function setupLayout(){
+ setupMeeqanAppShell();
+ $("#logout")?.addEventListener("click",async()=>{await supabaseClient.auth.signOut();location.href="crm-login.html"});
+ if($("#today"))$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
 }
 async function loadRows(page){
   const cfg=PAGE_MAP[page]; if(!cfg)return [];
