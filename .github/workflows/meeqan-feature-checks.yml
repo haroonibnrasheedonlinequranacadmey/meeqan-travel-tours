@@ -298,6 +298,7 @@ jobs:
           review_lock = Path('supabase/migrations/20261226203000_lock_pilgrim_review_metadata.sql').read_text(encoding='utf-8')
           trip_lock = Path('supabase/migrations/20261226204500_restrict_deletion_of_linked_pilgrim_booking.sql').read_text(encoding='utf-8')
           doc_library = Path('supabase/migrations/20261226210000_pilgrim_travel_document_library.sql').read_text(encoding='utf-8')
+          storage_scope = Path('supabase/migrations/20261226213000_scope_pilgrim_storage_by_booking.sql').read_text(encoding='utf-8')
           for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file','travel-document-list']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
@@ -333,6 +334,9 @@ jobs:
           for item in ['pilgrim_travel_documents','pilgrim_travel_documents_customer_read','pilgrim_travel_documents_staff_manage','is_published=true']:
               if item not in doc_library:
                   raise SystemExit('Private travel document library policy missing: ' + item)
+          for item in ["(storage.foldername(name))[3]='published'", "in ('pilgrim','payments')"]:
+              if item not in storage_scope:
+                  raise SystemExit('Private storage path scope missing: ' + item)
           if 'customer_accounts_booking_id_fkey' not in booking_fk:
               raise SystemExit('Portal booking foreign-key integrity missing')
           if 'on delete restrict' not in trip_lock.lower():
