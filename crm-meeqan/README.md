@@ -6,8 +6,8 @@ This is the private CRM workspace. It is separate from the public marketing webs
 - `crm-login.html` — staff login and password recovery
 - `dashboard.html`, `notifications.html`
 - `customers.html`, `inquiries.html`, `bookings.html`
-- `packages.html`, `hotels.html`, `flights.html`, `transport.html`, `visas.html`, `tours.html`
-- `payments.html`, `staff.html`, `reports.html`, `website-content.html`, `settings.html`
+- `packages.html` (includes the live-data Package Pricing Calculator), `hotels.html`, `flights.html`, `transport.html`, `visas.html`, `tours.html`
+- `payments.html`, `staff.html`, `reports.html`, `operations-reports.html` (including six KSA report modes), `travel-operations.html`, `ticketing.html`, `admin-center.html`, `employee-portal.html`, `accounts.html`, `vouchers.html`, `website-content.html`, `settings.html`
 - Shared styles and scripts are under `assets/`.
 
 ## Authentication and protected routes
@@ -26,7 +26,7 @@ The project already contains the CRM schema. Do not run the old `sql/00_core.sql
 
 ## Security and production checklist
 - Keep only the publishable key in `assets/js/supabase-config.js`. Never expose a secret/service-role key in browser code.
-- RLS is enabled on all current public tables.
+- Production audit on 2026-12-25: RLS enabled on all 55 public tables (188 policies). The only anonymous SELECT policy is the published-only public Website CMS policy; public inquiry INSERT remains intentional.
 - Profile creation runs through a database trigger; the trigger function is not directly executable by anon/authenticated API roles.
 - Enable leaked-password protection in Supabase Auth settings (currently disabled; shown as Action required in CRM Settings).
 - Verify email confirmation and password-reset redirect URLs in the Supabase Dashboard.
