@@ -138,6 +138,58 @@ async function initLogin(){
   supabaseClient.auth.onAuthStateChange(event=>{if(event==="PASSWORD_RECOVERY")show("password")});
   if(new URLSearchParams(location.hash.replace(/^#/,"")).get("type")==="recovery")show("password");
 }
+function setupMeeqanAppShell(){
+  const page=document.body.dataset.page||"dashboard";
+  const topLeft=$(".topbar-left");
+  if(topLeft&&!$("#app-shell-actions")){
+    const actions=document.createElement("div");actions.id="app-shell-actions";actions.className="topbar-shell-actions";
+    actions.innerHTML='<button type="button" class="shell-action" id="back-to-apps" title="Back to app launcher">← Apps</button><button type="button" class="shell-action" id="choose-crm-background" title="Change admin background">▧ Background</button><input id="crm-background-file" type="file" accept="image/*" hidden>';
+    topLeft.appendChild(actions);
+    $("#back-to-apps")?.addEventListener("click",()=>{if(page==="dashboard"){window.scrollTo({top:0,behavior:"smooth"});return;}location.href="dashboard.html";});
+    $("#choose-crm-background")?.addEventListener("click",()=>$("#crm-background-file")?.click());
+    $("#crm-background-file")?.addEventListener("change",async e=>{
+      const file=e.target.files?.[0];if(!file)return;
+      if(!file.type.startsWith("image/")){toast("Please choose an image file.",true);return;}
+      try{
+        const data=await new Promise((resolve,reject)=>{
+          const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{
+            const img=new Image();img.onerror=reject;img.onload=()=>{
+              const scale=Math.min(1,1800/img.width);const canvas=document.createElement("canvas");
+              canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+              canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+              resolve(canvas.toDataURL("image/jpeg",.72));
+            };img.src=reader.result;
+          };reader.readAsDataURL(file);
+        });
+        if(data.length>1800000)throw new Error("Image is too large. Choose a smaller image.");
+        localStorage.setItem("meeqan_crm_background",data);applyMeeqanBackground();toast("Background updated on this browser.");
+      }catch(err){toast(err.message||"Could not save this image.",true);}
+      e.target.value="";
+    });
+  }
+  applyMeeqanBackground();
+  if(page==="dashboard"&&!$("#meeqan-app-launcher")){
+    const content=$(".content");const stats=$("#dashboard-stats");
+    if(content&&stats){
+      const launcher=document.createElement("section");launcher.className="app-launcher";launcher.id="meeqan-app-launcher";
+      launcher.innerHTML='<div class="launcher-head"><div><h2>Meeqan Admin App Launcher</h2><p>Choose a workspace module to open its management pages.</p></div><div class="launcher-tools"><button type="button" id="launcher-change-bg">▧ Change background</button><button type="button" id="launcher-reset-bg">↺ Reset background</button></div></div><div class="launcher-grid" id="launcher-grid"></div>';
+      content.insertBefore(launcher,stats);
+      $("#launcher-change-bg")?.addEventListener("click",()=>$("#crm-background-file")?.click());
+      $("#launcher-reset-bg")?.addEventListener("click",()=>{localStorage.removeItem("meeqan_crm_background");applyMeeqanBackground();toast("Default background restored.");});
+      const icons={dashboard:"⌂",notifications:"♧",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",staff:"♧",reports:"▥","website-content":"▧",settings:"⚙"};
+      const descriptions={dashboard:"Overview",notifications:"Alerts & updates",customers:"Customer records",inquiries:"Leads & follow-ups",bookings:"Travel reservations",packages:"Hajj & Umrah",hotels:"Hotels & rooms",flights:"Flight requests",transport:"Transfers",visas:"Visa cases",tours:"Tours & Ziyarat",payments:"Payments & invoices",staff:"Team access",reports:"Business insights","website-content":"Website pages",settings:"Preferences"};
+      const grid=$("#launcher-grid");
+      grid.innerHTML=CRM.modules.filter(([id])=>canAccessPage(id)).map(([id,label])=>'<a class="launcher-tile" href="'+id+'.html"><span class="launcher-icon">'+icons[id]+'</span><strong>'+label+'</strong><small>'+descriptions[id]+'</small></a>').join("");
+      const dashTile=grid.querySelector('[href="dashboard.html"]');if(dashTile)dashTile.addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
+    }
+  }
+}
+function applyMeeqanBackground(){
+  const data=localStorage.getItem("meeqan_crm_background");
+  const content=$(".content");if(!content)return;
+  content.classList.add("crm-content-backdrop");
+  content.style.backgroundImage=data?'linear-gradient(rgba(245,247,250,.78),rgba(245,247,250,.78)),url("'+data+'")':"";
+}
 function setupLayout(){
   const sidebar=$(".sidebar"),overlay=$(".mobile-overlay");
   $("#menu-toggle")?.addEventListener("click",()=>{sidebar?.classList.toggle("open");overlay?.classList.toggle("open")});
