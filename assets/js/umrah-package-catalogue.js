@@ -18,7 +18,7 @@
   count.textContent="Package catalogue could not be loaded. Please refresh or contact Meeqan.";
   grid.innerHTML='<p class="package-note">The package list is temporarily unavailable. You can still request the latest Umrah options using the enquiry form below.</p>';
  }
- fetch("assets/data/umrah-package-details.json?v=20261225.178",{cache:"no-cache"})
+ fetch("assets/data/umrah-package-details.json?v=20261225.179",{cache:"no-cache"})
   .then(function(res){if(!res.ok)throw new Error("Package data unavailable");return res.json();})
   .then(function(payload){
    const data=Array.isArray(payload.records)?payload.records:[];
