@@ -8,7 +8,7 @@
   $("year").textContent = new Date().getFullYear();
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const showMessage = (text, type="") => { message.textContent = text; message.className = "portal-message" + (type ? " "+type : ""); };
-  let inviteFlow = /(?:^|[&#])type=invite(?:&|$)/.test(window.location.hash);\n  $("tab-register").hidden = true;\n  const showMode = mode => {
+  let customerVouchers = [];\n  let inviteFlow = /(?:^|[&#])type=invite(?:&|$)/.test(window.location.hash);\n  $("tab-register").hidden = true;\n  const showMode = mode => {
     loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset"; newPasswordForm.hidden = mode !== "password";
     $("tab-login").classList.toggle("active", mode === "login"); $("tab-register").classList.toggle("active", mode === "register");
     $("tab-login").parentElement.hidden = mode === "reset" || mode === "password"; showMessage("");
@@ -43,6 +43,14 @@
     showMessage("Password updated successfully. Opening your customer portal…","success");
     await loadPortal();
   });
+  $("voucher-list").addEventListener("click",e=>{
+    const button=e.target.closest("[data-voucher-print]");if(!button)return;
+    const v=customerVouchers[Number(button.dataset.voucherPrint)];if(!v)return;
+    const rows=[["Voucher number",v.voucher_number],["Verification code",v.verification_code],["Type",v.voucher_type],["Service",v.service_name],["Destination",v.destination],["Lead traveller",v.lead_guest_name],["Travel dates",(v.start_date||"—")+" to "+(v.end_date||"—")],["Travellers",v.guest_count],["Room / Vehicle",v.room_type||v.room_or_vehicle],["Hotel address",v.hotel_address],["Amount",v.total_amount+" "+v.currency],["Status",v.status]];
+    const win=window.open("","_blank","noopener,noreferrer");if(!win)return;
+    win.document.write("<!doctype html><html><head><title>Meeqan Voucher</title><style>body{font:15px Arial;padding:32px;color:#173b35}h1{color:#073b36}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #ddd}td:first-child{font-weight:bold;width:32%}</style></head><body><h1>Meeqan Travel & Tours</h1><h2>Official Travel Voucher</h2><table>"+rows.map(r=>"<tr><td>"+escapeHtml(r[0])+"</td><td>"+escapeHtml(r[1]??"—")+"</td></tr>").join("")+"</table><p>For verification, use the voucher number and verification code above.</p><script>window.onload=()=>window.print()<\/script></body></html>");
+    win.document.close();
+  });
   $("signout-button").addEventListener("click", async () => { await client.auth.signOut(); dashboard.hidden=true;authPanel.hidden=false;showMode("login"); });
   async function loadPortal(){
     showMessage(""); const {data:{session},error:sessionError}=await client.auth.getSession();
@@ -54,7 +62,7 @@
     if(linkError || !link){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage(linkError?.message || "This login is not linked to a customer profile yet. Please contact Meeqan to link an existing customer account.", "error");return;}
     const customerId=link.customer_id;
     if(link.status!=="active"||(link.expires_at&&new Date(link.expires_at).getTime()<=Date.now())){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage("Your trip portal access has ended. Please contact Meeqan if you need assistance.","error");return;}
-    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes]=await Promise.all([
+    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes]=await Promise.all([
       client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
       client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
       client.from("quotations").select("quotation_number,issue_date,valid_until,status,currency,total,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
@@ -64,8 +72,10 @@
       client.from("flight_requests").select("airline,origin,destination,departure_date,return_date,passengers,status,reference_number,pnr,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20),
       client.from("transport_requests").select("pickup_location,dropoff_location,pickup_at,vehicle_type,passengers,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20)
     ]);
-    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes].find(x=>x.error);
+    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes].find(x=>x.error);
     if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
+    customerVouchers=voucherRes.data||[];
+    $("voucher-list").innerHTML=customerVouchers.length?customerVouchers.map((v,i)=>'<div class="portal-row"><span><strong>'+escapeHtml(v.voucher_number||"Official Voucher")+' · '+escapeHtml(v.voucher_type||"Travel service")+'</strong><small>'+escapeHtml(v.service_name||v.destination||"Meeqan service")+' · '+escapeHtml(v.start_date||"Date pending")+(v.end_date?" to "+escapeHtml(v.end_date):"")+' · '+escapeHtml(v.guest_count||1)+' traveller(s)</small></span><span><span class="portal-pill">'+escapeHtml(v.status)+'</span> <button class="portal-primary" type="button" data-voucher-print="'+i+'">Print / Save PDF</button></span></div>').join(""):'<div class="portal-empty">Your approved vouchers will appear here when Meeqan issues them.</div>';
     const customer=customerRes.data||{};
     const submissions=pilgrimRes.data||[];
     const latest=submissions[0];
