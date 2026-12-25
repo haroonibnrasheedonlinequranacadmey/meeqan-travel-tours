@@ -9,6 +9,7 @@ create table if not exists public.voucher_status_history (
   changed_by uuid references auth.users(id) on delete set null,
   changed_at timestamptz not null default now()
 );
+alter table public.voucher_status_history add column if not exists note text;
 create index if not exists voucher_status_history_voucher_changed_idx
   on public.voucher_status_history(voucher_id, changed_at desc);
 alter table public.voucher_status_history enable row level security;
