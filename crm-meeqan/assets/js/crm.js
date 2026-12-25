@@ -499,9 +499,10 @@ async function initDashboard(){
     ["customers","Customers","♙"],["bookings","Bookings","▣"],["inquiries","Inquiries","✉"],
     ["payments","Payments","＄"],["packages","Packages","◇"],["hotels","Hotels","⌂"],
     ["flight_requests","Flights","✈"],["transport_requests","Transport","⇄"],
-    ["visa_cases","Visas","▤"],["tours","Tours","◎"]
+    ["visa_cases","Visas","▤"],["tours","Tours","◎"],["suppliers","Suppliers","♙"],["invoices","Invoices","▧"]
   ];
-  if(role()==="accounts")resources.splice(0,resources.length,["payments","Payments","＄"]);
+  if(role()==="accounts")resources.splice(0,resources.length,["payments","Payments","＄"],["invoices","Invoices","▧"],["expenses","Expenses","＄"],["supplier_transactions","Supplier Ledger","♙"],["suppliers","Suppliers","♙"]);
+  if(role()==="staff")resources.splice(resources.length,0,["suppliers","Suppliers","♙"],["invoices","Invoices","▧"]);
   const box=$("#dashboard-stats"),activity=$("#activity-bars"),health=$("#quick-health");
   const drawBars=values=>{
     if(!activity)return;
@@ -552,26 +553,46 @@ async function initNotifications(){
   if(markError)toast(markError.message||"Notifications loaded, but read status could not be updated.",true);
 }
 async function initReports(){
-  const [payments,bookings,inquiries,visas]=await Promise.all([
+  const [payments,bookings,inquiries,visas,invoices,suppliers,expenses,supplierTransactions]=await Promise.all([
     supabaseClient.from("payments").select("*"),
     supabaseClient.from("bookings").select("*"),
     supabaseClient.from("inquiries").select("*"),
-    supabaseClient.from("visa_cases").select("*")
+    supabaseClient.from("visa_cases").select("*"),
+    supabaseClient.from("invoices").select("*"),
+    supabaseClient.from("suppliers").select("id,name,status"),
+    ["admin","accounts"].includes(role())?supabaseClient.from("expenses").select("amount,currency,status"):Promise.resolve({data:[],error:null}),
+    ["admin","accounts"].includes(role())?supabaseClient.from("supplier_transactions").select("amount,currency,transaction_type"):Promise.resolve({data:[],error:null})
   ]);
-  const failed=[payments,bookings,inquiries,visas].find(result=>result.error);
+  const failed=[payments,bookings,inquiries,visas,invoices,suppliers,expenses,supplierTransactions].find(result=>result.error);
   if(failed)throw failed.error;
   const revenue=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="verified").reduce((s,p)=>s+Number(p.amount||0),0);
   const outstanding=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="pending").reduce((s,p)=>s+Number(p.amount||0),0);
   const conversion=(inquiries.data||[]).length?Math.round((inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length/(inquiries.data||[]).length*100):0;
   const visaPipeline=(visas.data||[]).filter(x=>!["approved","rejected"].includes(String(x.application_status||x.status||"not_started").toLowerCase())).length;
-  const stats=[["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Live paid payments"],["Bookings",bookings.data?.length||0,"Live booking records"],["Lead conversion",`${conversion}%`,"Converted inquiries"],["Visa pipeline",visaPipeline,"Open visa applications"]];
+  const breakdown=(rows,amountFn)=>{const totals={};(rows||[]).forEach(row=>{const currency=row.currency||"PKR";totals[currency]=(totals[currency]||0)+amountFn(row)});return Object.entries(totals).filter(([,v])=>Math.abs(v)>0.00001).map(([c,v])=>c+" "+v.toLocaleString("en-PK",{maximumFractionDigits:2})).join(" · ")||"No recorded amount";};
+  const invoiceOutstanding=breakdown((invoices.data||[]).filter(x=>x.status!=="cancelled"),x=>Math.max(0,Number(x.total||0)-Number(x.paid_amount||0)));
+  const paidExpenses=breakdown((expenses.data||[]).filter(x=>x.status==="paid"),x=>Number(x.amount||0));
+  const supplierPayables=breakdown(supplierTransactions.data||[],x=>(x.transaction_type==="bill"?1:-1)*Number(x.amount||0));
+  const stats=[
+    ["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Verified payments"],
+    ["Bookings",bookings.data?.length||0,"Live booking records"],
+    ["Lead conversion",`${conversion}%`,"Converted inquiries"],
+    ["Visa pipeline",visaPipeline,"Open visa applications"],
+    ["Invoice outstanding",invoiceOutstanding,"By invoice currency"],
+    ["Paid expenses",paidExpenses,"By expense currency"],
+    ["Supplier payable",supplierPayables,"Bills less payments/refunds"],
+    ["Active suppliers",(suppliers.data||[]).filter(x=>x.status==="Active").length,"Registered suppliers"]
+  ];
   const grid=$(".stats");if(grid)grid.innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top">${s[0]}</div><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
   const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true}).eq("active",true).in("role",["staff","accounts"]);
   if(staffResult.error)throw staffResult.error;
   const panel=$(".panel");if(panel)panel.innerHTML=`<div class="panel-head"><h3>Live business reports</h3><span class="muted">Updated from Supabase</span></div>
   <div class="list">
     <div class="list-item"><span><strong>Bookings by date / service</strong><small>${bookings.data?.length||0} total bookings across ${new Set((bookings.data||[]).map(x=>x.service_type)).size} services</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Revenue and outstanding balances</strong><small>Paid PKR ${revenue.toLocaleString("en-PK")} · Outstanding PKR ${outstanding.toLocaleString("en-PK")}</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Revenue and outstanding payments</strong><small>Verified PKR ${revenue.toLocaleString("en-PK")} · Pending PKR ${outstanding.toLocaleString("en-PK")}</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Invoice balances</strong><small>${invoiceOutstanding}</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Operating expenses</strong><small>${paidExpenses}</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Supplier payables</strong><small>${supplierPayables}</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length} confirmed · ${(inquiries.data||[]).filter(x=>x.follow_up_at||x.followup).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Visa application status</strong><small>${visaPipeline} applications currently open</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Staff activity and workload</strong><small>${staffResult.count||0} staff profiles configured</small></span><span class="status completed">Live</span></div>
