@@ -275,7 +275,7 @@ async function initDashboard(){
  if(box)box.innerHTML=statsLabels.map((s,i)=>'<article class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>'+s[0]+'</span><span class="stat-icon">'+s[2]+'</span></div><strong>…</strong><small>'+s[1]+'</small></article>').join("");
  const count=async(table,query)=>{try{let q=supabaseClient.from(table).select("id",{count:"exact",head:true});if(query)q=query(q);const r=await q;return {count:r.count??0,error:r.error||null};}catch(e){return {count:0,error:e};}};
  const tasks=resources.map(r=>count(r[0]));
- const extraTasks=[count("inquiries",q=>q.eq("status","new")),count("payments",q=>q.eq("status","pending")),count("profiles")];
+ const extraTasks=[count("inquiries",q=>q.eq("status","new")),count("payments",q=>q.eq("status","pending")),count("profiles",q=>q.eq("active",true).in("role",["staff","accounts"]))];
  const [results,extras]=await Promise.all([Promise.all(tasks),Promise.all(extraTasks)]);
  const counts=results.map(x=>x.count),newLeads=extras[0].count,pending=extras[1].count,staff=extras[2].count,customers=counts[1]||0;
  renderActivity(counts);renderHealth(customers,staff);
