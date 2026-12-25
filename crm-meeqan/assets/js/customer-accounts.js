@@ -21,7 +21,8 @@
     $("portal-user").innerHTML='<option value="">Select verified portal user</option>'+verified.map(u=>'<option value="'+esc(u.user_id)+'">'+esc(u.full_name||u.email)+' · '+esc(u.email)+'</option>').join("");
     $("invite-customer").innerHTML='<option value="">Select existing CRM customer</option>'+unlinkedCustomers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.full_name||"Customer")+' · '+esc(c.email||"No email")+' · '+esc(c.phone||"No phone")+'</option>').join("");
     $("crm-customer").innerHTML='<option value="">Select existing CRM customer</option>'+unlinkedCustomers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.full_name||"Customer")+' · '+esc(c.email||"No email")+' · '+esc(c.phone||"No phone")+'</option>').join("");
-    $("link-button").disabled=!verified.length||!unlinkedCustomers.length;\n    $("invite-button").disabled=!unlinkedCustomers.length;
+    $("link-button").disabled=!verified.length||!unlinkedCustomers.length;
+    $("invite-button").disabled=!unlinkedCustomers.length;
     setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
   }
   async function load() {
