@@ -12,7 +12,16 @@
 <div class="field"><label>Business email</label><input id="business-email" type="email" placeholder="official email"></div>
 <div class="field"><label>Default currency</label><select id="default-currency"><option value="PKR">PKR — Pakistani Rupee</option><option value="USD">USD — US Dollar</option><option value="SAR">SAR — Saudi Riyal</option></select></div>
 <div class="field"><label>Timezone</label><input id="timezone" value="Asia/Karachi"></div></div><div class="actions" style="margin-top:16px"><button class="btn primary" id="save-settings">Save settings</button></div></section>
-<section class="panel"><div class="panel-head"><h3>Security & system status</h3><span class="status active">Active</span></div><div class="list">
+<section class="panel" id="account-profile"><div class="panel-head"><h3>My Profile</h3><span class="muted">Signed-in account details</span></div><div class="form-grid">
+<div class="field"><label>User ID</label><input id="account-user-id" readonly></div>
+<div class="field"><label>Full Name</label><input id="account-full-name" readonly></div>
+<div class="field"><label>Email</label><input id="account-email" type="email" readonly></div>
+<div class="field"><label>Role</label><input id="account-role" readonly></div>
+</div><p class="muted">These fields are read-only and come from your own authenticated CRM profile. Address and phone fields are not stored in the current profiles schema, so this page does not invent or save them.</p></section>
+<section class="panel"><div class="panel-head"><h3>Change Password</h3><span class="muted">Supabase Auth</span></div><form id="change-password-form"><div class="form-grid">
+<div class="field"><label for="new-password">New Password</label><input id="new-password" type="password" autocomplete="new-password" minlength="6" required></div>
+<div class="field"><label for="confirm-new-password">Confirm New Password</label><input id="confirm-new-password" type="password" autocomplete="new-password" minlength="6" required></div>
+</div><p class="muted">Use at least 6 characters with uppercase, lowercase, a number and a special character. Password history reuse checks are not available in this browser-only Auth flow.</p><div class="actions" style="margin-top:14px"><button class="btn primary" type="submit">Update Password</button></div><p id="profile-message" class="muted" role="status"></p></form></section><section class="panel"><div class="panel-head"><h3>Security & system status</h3><span class="status active">Active</span></div><div class="list">
 <div class="list-item"><span><strong>Supabase Authentication</strong><small>Login, session protection and password recovery</small></span><span class="status active">Connected</span></div>
 <div class="list-item"><span><strong>Role-based access</strong><small>Admin, staff and accounts permissions</small></span><span class="status active">Enabled</span></div>
 <div class="list-item"><span><strong>Row Level Security</strong><small>Database policies protect CRM records</small></span><span class="status active">Enabled</span></div>
@@ -20,4 +29,4 @@
 <div class="list-item"><span><strong>Notifications</strong><small>Automatic notifications for new inquiries, bookings, payments, and visa status changes</small></span><span class="status active">Enabled</span></div>
 <div class="list-item"><span><strong>Audit trail</strong><small>Admin-only audit trail records table, record ID, operation, actor and changed column names (not field values)</small></span><span class="status active">Enabled</span></div>
 </div></section></div></main></div><div class="toast" id="toast" role="status"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-config.js?v=20261225.1"></script><script src="assets/js/crm.js?v=20261225.8"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-config.js?v=20261225.1"></script><script src="assets/js/crm.js?v=20261225.31"></script><script src="assets/js/settings-profile.js?v=20261225.1"></script></body></html>

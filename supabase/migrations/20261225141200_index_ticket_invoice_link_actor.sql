@@ -1,0 +1,1 @@
+create index if not exists ticket_invoice_links_created_by_idx on public.ticket_invoice_links(created_by);

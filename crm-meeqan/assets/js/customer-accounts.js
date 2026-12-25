@@ -1,0 +1,51 @@
+(() => {
+  const client = window.meeqanSupabase;
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let pendingUsers = [], unlinkedCustomers = [];
+  function toast(message, error=false) {
+    const el=$("toast"); el.textContent=message; el.classList.add("show");
+    if(error) el.style.background="#b42318";
+    setTimeout(()=>{el.classList.remove("show");el.style.background="";},3500);
+  }
+  function setMessage(message,error=false){const el=$("link-message");el.textContent=message;el.style.color=error?"#b42318":"";}
+  function draw(data) {
+    pendingUsers=data.pending_portal_users||[];
+    unlinkedCustomers=data.unlinked_customers||[];
+    $("pending-count").textContent=pendingUsers.length+" unlinked portal account(s)";
+    $("linked-count").textContent=(data.linked_accounts||[]).length+" linked account(s)";
+    $("pending-rows").innerHTML=pendingUsers.length?pendingUsers.map(u=>'<tr><td>'+esc(u.full_name||"Customer")+'</td><td>'+esc(u.email)+'</td><td>'+ (u.email_confirmed?'<span class="status active">Verified</span>':'<span class="status pending">Not verified</span>')+'</td><td>'+esc(u.created_at?new Date(u.created_at).toLocaleDateString():"—")+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">No pending portal accounts.</td></tr>';
+    const linked=data.linked_accounts||[];
+    $("linked-rows").innerHTML=linked.length?linked.map(x=>'<tr><td>'+esc(x.email||"—")+'</td><td>'+esc(x.customer_name||"—")+'</td><td>'+esc(x.customer_email||"—")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString():"—")+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">No customer accounts have been linked yet.</td></tr>';
+    const verified=pendingUsers.filter(u=>u.email_confirmed);
+    $("portal-user").innerHTML='<option value="">Select verified portal user</option>'+verified.map(u=>'<option value="'+esc(u.user_id)+'">'+esc(u.full_name||u.email)+' · '+esc(u.email)+'</option>').join("");
+    $("crm-customer").innerHTML='<option value="">Select existing CRM customer</option>'+unlinkedCustomers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.full_name||"Customer")+' · '+esc(c.email||"No email")+' · '+esc(c.phone||"No phone")+'</option>').join("");
+    $("link-button").disabled=!verified.length||!unlinkedCustomers.length;
+    setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
+  }
+  async function load() {
+    const {data:{session},error:sessionError}=await client.auth.getSession();
+    if(sessionError||!session){location.replace("crm-login.html");return;}
+    const {data:profile,error:profileError}=await client.from("profiles").select("full_name,role,active").eq("id",session.user.id).maybeSingle();
+    if(profileError||!profile||profile.role!=="admin"||profile.active!==true){await client.auth.signOut();location.replace("crm-login.html?access=denied");return;}
+    $("admin-name").textContent=profile.full_name||session.user.email||"CRM Admin";
+    const {data,error}=await client.functions.invoke("admin-list-customer-links",{body:{}});
+    if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
+    draw(data);
+  }
+  $("link-button").addEventListener("click",async()=>{
+    const userId=$("portal-user").value, customerId=$("crm-customer").value;
+    if(!userId||!customerId){setMessage("Select both a verified portal account and a CRM customer.",true);return;}
+    const user=pendingUsers.find(x=>x.user_id===userId), customer=unlinkedCustomers.find(x=>x.id===customerId);
+    if(!confirm("Confirm linking "+(user?.email||"this portal account")+" to "+(customer?.full_name||"this CRM customer")+"? This grants access to the customer's linked bookings, invoices, payments and visa/flight/transport records."))return;
+    $("link-button").disabled=true; setMessage("Linking account securely…");
+    const {data,error}=await client.functions.invoke("admin-link-customer",{body:{user_id:userId,customer_id:customerId}});
+    if(error||!data?.success){setMessage(data?.error||error?.message||"Account linking failed.",true);$("link-button").disabled=false;return;}
+    toast(data.already_linked?"This account was already linked.":"Customer portal account linked successfully.");
+    $("portal-user").value="";$("crm-customer").value="";
+    await load();
+  });
+  $("logout").addEventListener("click",async()=>{await client.auth.signOut();location.replace("crm-login.html");});
+  if(!client){setMessage("Secure Supabase connection is unavailable.",true);return;}
+  load().catch(e=>setMessage(e.message||"Unable to load customer account manager.",true));
+})();

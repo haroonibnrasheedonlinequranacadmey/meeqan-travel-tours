@@ -1,0 +1,88 @@
+# Meeqan Travel & Tours — Audit and Delivery Plan
+Date: 2026-12-25
+Repository: `haroonibnrasheedonlinequranacadmey/meeqan-travel-tours`
+Working branch: `feature/meeqan-erp-reconciled`
+Supabase: existing Meeqan project `jrzxymykwcelpxxkbwlz` only.
+
+## Executive summary
+The current project is a single-agency website and Supabase-backed CRM. The work in this branch adds a customer portal foundation and finance operations without replacing the existing website, staff CRM, or database. The feature branch is not deployed to the public GitHub Pages site and must be reconciled with the latest `main` before merge.
+
+## Verified database baseline
+- Supabase project is ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-southeast-1.
+- Production schema audit (2026-12-25): 55 public tables; RLS is enabled on all 55.
+- Production has 188 public RLS policies. One anonymous SELECT policy is intentionally limited to published Website CMS content; the public inquiry form also retains its anonymous INSERT policy.
+- No Staff-role policies were found on the audited finance tables; Accounts access is separately scoped.
+- Finance tables (quotations, quotation items, invoices, invoice items, expenses, suppliers, supplier transactions and payments) are restricted to Admin and Accounts roles. Staff has no finance-table access.
+- Accounts receives read-only access to customer and booking records needed to link financial transactions.
+- Production Edge Functions currently include `verify-voucher` (public verification endpoint with function-level safe lookup), `admin-list-customer-links`, `invite-crm-staff`, `meeqan-urdu-assistant`, and `admin-link-customer`; the latter four use JWT verification.
+- Existing customer data has 3 customer rows; the current portal mapping table has 0 linked customer accounts. There are duplicate customer email addresses, so automatic email-only account linking is deliberately blocked.
+- Current operational records include 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website-content row, and 2 suppliers. The new quotation, invoice, payment, expense, and supplier-ledger workflows currently have no records.
+- The existing Voucher Management module and its service-specific details/verification functions are preserved from the latest `main` branch.
+- The frontend uses a Supabase publishable key. No service-role key was found in the inspected browser configuration.
+- Current Supabase Security Advisor reports Leaked Password Protection disabled as the outstanding security warning.
+
+## Implemented on the feature branch
+
+### Account profile and security settings
+- Settings now displays the signed-in user's own profile ID, name, email and role as read-only data from `profiles`.
+- Password change is wired to Supabase Auth `updateUser`, validates minimum length plus upper/lowercase, number and special character, confirms matching input, and signs the session out after success.
+- Profile address/mobile/phone fields are not present in the current `profiles` schema, password-history reuse enforcement is not exposed by this client flow, and My Logo Storage upload remains pending. No substitute fields or fake upload were added.
+
+### Customer Portal foundation
+- Separate `customer-portal.html` with registration, sign-in, password reset, and customer dashboard.
+- Trusted `customer_accounts` mapping between Auth user and customer record.
+- Customer-owned read-only RLS for their customer profile, bookings, quotations, invoices, invoice items, payments, visa cases, flight requests, and transport requests.
+- Existing customer accounts are not automatically linked by email. Verified portal users can be manually linked by an active CRM Admin through the Customer Portal Accounts screen and two JWT-protected Edge Functions.
+- Private passport/visa document storage has not been enabled; bucket and storage-policy audit is still required.
+
+### Travel operations, ticketing, reports and pricing
+- Travel Operations Center includes passenger manifests, accommodation and transport segments, passenger assignment/transfer RPC actions, room inventory/allocations, checkpoints, and travel advances.
+- Ticketing workspace includes ticket groups, sales, group members, status history, invoice creation and supplier payable posting.
+- Operations Reports includes travel movements, hotel occupancy, booking-level operational margin estimates, ticket performance and advances.
+- Added six KSA report modes (Arrival, Departure, Makkah/Madinah Check-in and Check-out) using saved checkpoints and accommodation segments, with date, hotel, city, customer, visa-company and voucher-status filters, CSV export, and print/Save PDF. City/Airport transfer classification remains disabled because the current transport schema does not store a verified transfer category; reports do not send KSA notifications.
+- Added a Packages-page pricing calculator that reads package catalog, hotel inventory, seasonal rates and active contracts. Transport, visa, flight, other costs, FX rates, discount and tax are explicit inputs; estimates are read-only and do not create bookings or quotations.
+
+### Finance operations
+- Admin/Accounts CRM pages for payments, quotations, quotation items, invoices, invoice items, expenses, suppliers, and supplier ledger.
+- Existing Voucher Management is retained and linked to the current dashboard launcher; service-specific fields, print/PDF, WhatsApp share, and public verification remain intact.
+- Customer, supplier, booking, quotation, and invoice dropdown selectors.
+- Multi-currency fields and database-aligned status choices.
+- Finance RLS and frontend role checks restrict these modules to Admin and Accounts; only Admin can delete finance records.
+- Database triggers calculate quotation/invoice line totals and update parent subtotal/total.
+- Payments can be allocated to invoices. Verified payments update invoice paid balance/status; refunds reverse the allocation. Currency, customer, and booking mismatches are rejected.
+- Line-item totals and payment/refund allocation were tested inside rolled-back SQL transactions, so no test rows were retained.
+
+### Quality checks
+- JavaScript syntax checks passed for all project JavaScript files in CI after the package calculator and KSA report additions.
+- Feature CI run #395 passed registry, cache-version, public-CMS asset and local HTML reference checks; run #396 passed after the approved voucher migration was recorded.
+- Latest reconciliation CI run #51819582074 passed JavaScript syntax, CRM module registry, package calculator live-source/read-only checks, six KSA report/filter/read-only checks, KSA print action, profile/password safeguards, public CMS cache version and local HTML asset references.
+- RLS verification confirms 25/25 public tables have RLS, zero anonymous SELECT policies, and no Staff policies on the finance tables.
+- Browser end-to-end testing is still required.
+
+## Remaining work
+
+### Customer and travel operations
+1. Complete authenticated browser E2E for registration, email verification, sign-in, password recovery, sign-out, Admin linking, and customer A vs customer B data isolation. This is still unverified.
+2. Finish browser verification of passenger manifests, itinerary, ticket/e-ticket and PNR workflows, supplier confirmations, passenger transfer and voucher passenger capacity; the current code and database foundation still need real authenticated session testing.
+3. Audit Storage buckets and policies before storing passport, visa, or other identity documents; implement My Logo upload only after an authorized bucket and its access policies are confirmed.
+
+### Finance
+1. Verify print/PDF/QR flows end-to-end with real authenticated sessions; the Operations Reports and Package Calculator now have print/Save PDF actions, but quotation, invoice, receipt and service voucher document outputs still need authenticated verification.
+2. Add supplier balance reconciliation and payment allocation workflows.
+3. Add exchange-rate history and base-currency reporting; never sum different currencies without conversion.
+4. Add commissions, booking-level cost/profit, and financial reporting.
+
+### Staff, automation, and production
+1. Document and test a fine-grained role/permission matrix. Current static/browser-side role restrictions are not a substitute for live Admin, Staff and Accounts session tests.
+2. Add task assignment, reminders, WhatsApp/email notifications, and per-notification read actions.
+3. Enable Leaked Password Protection in Supabase Auth and verify email redirect/SMTP settings.
+4. Complete RLS negative tests, backup/restore drill, mobile/PWA, accessibility, performance, and production deployment checks.
+
+## Branch and release safety
+- PR #5 (`reconcile/erp-main-preserved` → `main`) is Draft, mergeable, and not merged. It is 69 commits ahead / 0 behind with 121 changed files at the 2026-12-25 verification.
+- This integration branch was created directly from the latest `main`; the previous divergent branch is kept separate and must not be merged into `main`.
+- Do not deploy the feature branch directly to production while this divergence remains.
+- Production voucher lifecycle schema is applied, but the frontend workflow has not yet passed authenticated browser E2E.
+- The reconciliation branch has 34 registered CRM modules in `CRM.modules`; it also contains the separate CRM login screen. This is a module count, not a claim that every module is complete or independently tested.
+- All schema changes are additive. No existing customer, booking, or CRM records were deleted or rewritten.
+- Third-party reservations, ticket issuance, visa approvals, and payment settlement must never be represented as confirmed unless the relevant provider actually confirms them.
