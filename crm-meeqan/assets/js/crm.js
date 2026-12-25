@@ -147,9 +147,9 @@ function setupMeeqanAppShell(){
  document.querySelectorAll(".sidebar,.mobile-overlay,.menu-toggle").forEach(el=>el.remove());
  if(page==="dashboard"){
   const content=$(".content");if(!content)return;
-  content.innerHTML='<section class="launcher-screen" id="meeqan-app-launcher"><div class="launcher-grid" id="launcher-grid"></div></section>';
+  content.innerHTML='<section class="dashboard-overview"><div class="dashboard-welcome"><div><div class="eyebrow">MEEQAN TRAVEL & TOURS · LIVE OVERVIEW</div><h1>Business Dashboard</h1><p>Your operations at a glance. Live data from your Meeqan CRM.</p></div><span class="live-pill"><i></i> LIVE DATABASE</span></div><section class="grid stats" id="dashboard-stats"><article class="stat stat-glow"><strong>…</strong><small>Loading live data</small></article></section><section class="analytics-grid"><article class="analytics-panel"><div class="analytics-head"><span>Business Activity</span><small>Live database overview</small></div><div class="activity-bars" id="activity-bars"></div></article><article class="analytics-panel"><div class="analytics-head"><span>Quick Health</span><small>Current</small></div><div class="quick-health" id="quick-health"></div></article></section></section><section class="launcher-screen" id="meeqan-app-launcher"><div class="launcher-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Management Center</h2><p>Choose an app to open its complete workspace.</p></div><span class="launcher-count" id="launcher-count"></span></div><div class="launcher-grid" id="launcher-grid"></div></section>';
   const icons={overview:"▥",notifications:"♢",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",staff:"♧",reports:"▤","website-content":"▧",settings:"⚙"};
-  const grid=$("#launcher-grid");if(grid)grid.innerHTML=CRM.modules.filter(([id])=>canAccessPage(id)).map(([id,label],i)=>'<a class="launcher-tile" href="'+(id==="overview"?"overview.html":id+".html")+'" aria-label="Open '+label+'"><span class="launcher-icon icon-tone-'+(i%6)+'">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong></a>').join("");
+  const availableModules=CRM.modules.filter(([id])=>canAccessPage(id));const grid=$("#launcher-grid");if(grid)grid.innerHTML=availableModules.map(([id,label],i)=>'<a class="launcher-tile" href="'+(id==="overview"?"overview.html":id+".html")+'" aria-label="Open '+label+'"><span class="launcher-icon icon-tone-'+(i%6)+'">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong></a>').join("");if($("#launcher-count"))$("#launcher-count").textContent=availableModules.length+" APPS";
  }
 }
 function applyMeeqanBackground(){const content=$(".content");if(content){content.style.backgroundImage="none";content.classList.remove("crm-content-backdrop");}}
@@ -274,7 +274,7 @@ async function initDashboard(){
  if([newLeads,pendingPayments,staffCount,...results].some(x=>x.error))toast("Some dashboard totals could not be loaded. Check CRM table permissions.",true);
 }
 function startDashboardAutoRefresh(){
-  if(document.body.dataset.page!=="overview")return;
+  if(!["overview","dashboard"].includes(document.body.dataset.page))return;
   const refresh=()=>{if(document.visibilityState==="visible")initDashboard().catch(e=>toast(e.message||"Dashboard refresh failed.",true));};
   window.addEventListener("focus",refresh);
   document.addEventListener("visibilitychange",refresh);
@@ -346,7 +346,7 @@ async function initSettings(){
 async function initPage(){
   const page=document.body.dataset.page;
   setupLayout();
-  if(page==="overview"){const result=await initDashboard();startDashboardAutoRefresh();return result;}
+  if(page==="overview"||page==="dashboard"){const result=await initDashboard();startDashboardAutoRefresh();return result;}
   if(page==="notifications")return initNotifications();
   if(page==="reports")return initReports();
   if(page==="settings")return initSettings();
