@@ -134,6 +134,21 @@ jobs:
               raise SystemExit('Finance Workspace must use the existing authenticated Supabase client')
           print('Finance Workspace sources, role-gated access, paid-only expense totals and currency separation verified.')
           PY
+      - name: Verify multi-passenger voucher assignment safeguards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('crm-meeqan/travel-operations.html').read_text(encoding='utf-8')
+          js = Path('crm-meeqan/assets/js/travel-operations.js').read_text(encoding='utf-8')
+          if 'id="assign-passenger" multiple' not in html:
+              raise SystemExit('Multi-passenger selector is missing')
+          for guard in ['new Set(selected)', 'voucher.guest_count', 'voucher.booking_id', 'assigned_by:session.user.id', 'result.data.length!==payload.length']:
+              if guard not in js:
+                  raise SystemExit('Passenger assignment safeguard is missing: ' + guard)
+          if 'db.from("voucher_passengers").insert(payload)' not in js:
+              raise SystemExit('Batch passenger assignment insert is missing')
+          print('Multi-passenger assignment UI, duplicate, booking-link and guest-capacity checks verified.')
+          PY
       - name: Verify public CMS loader cache version
         run: |
           python3 - <<'PY'
