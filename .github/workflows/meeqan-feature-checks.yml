@@ -1,0 +1,23 @@
+name: Meeqan feature branch checks
+on:
+  push:
+    branches:
+      - feature/meeqan-advanced-erp
+  pull_request:
+    branches:
+      - main
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check CRM and portal JavaScript syntax
+        run: |
+          node --check crm-meeqan/assets/js/crm.js
+          node --check assets/js/customer-portal.js
+          for file in crm-meeqan/assets/js/*.config.js; do node --check "$file"; done
