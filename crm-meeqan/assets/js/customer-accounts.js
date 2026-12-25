@@ -19,8 +19,9 @@
     $("linked-rows").innerHTML=linked.length?linked.map(x=>'<tr><td>'+esc(x.email||"—")+'</td><td>'+esc(x.customer_name||"—")+'</td><td>'+esc(x.customer_email||"—")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString():"—")+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">No customer accounts have been linked yet.</td></tr>';
     const verified=pendingUsers.filter(u=>u.email_confirmed);
     $("portal-user").innerHTML='<option value="">Select verified portal user</option>'+verified.map(u=>'<option value="'+esc(u.user_id)+'">'+esc(u.full_name||u.email)+' · '+esc(u.email)+'</option>').join("");
+    $("invite-customer").innerHTML='<option value="">Select existing CRM customer</option>'+unlinkedCustomers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.full_name||"Customer")+' · '+esc(c.email||"No email")+' · '+esc(c.phone||"No phone")+'</option>').join("");
     $("crm-customer").innerHTML='<option value="">Select existing CRM customer</option>'+unlinkedCustomers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.full_name||"Customer")+' · '+esc(c.email||"No email")+' · '+esc(c.phone||"No phone")+'</option>').join("");
-    $("link-button").disabled=!verified.length||!unlinkedCustomers.length;
+    $("link-button").disabled=!verified.length||!unlinkedCustomers.length;\n    $("invite-button").disabled=!unlinkedCustomers.length;
     setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
   }
   async function load() {
@@ -33,6 +34,23 @@
     if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
     draw(data);
   }
+  $("invite-customer").addEventListener("change",()=>{
+    const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
+    if(c){$("invite-email").value=c.email||"";$("invite-name").value=c.full_name||"";$("invite-phone").value=c.phone||"";}
+  });
+  $("invite-button").addEventListener("click",async()=>{
+    const customerId=$("invite-customer").value,email=$("invite-email").value.trim(),name=$("invite-name").value.trim(),phone=$("invite-phone").value.trim(),expiry=$("invite-expiry").value;
+    if(!customerId||!email){$("invite-message").textContent="Select a customer and enter their email address.";return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("invite-message").textContent="Enter a valid email address.";return;}
+    const customer=unlinkedCustomers.find(x=>x.id===customerId);
+    if(!confirm("Send a secure customer-only portal invitation to "+email+" for "+(customer?.full_name||"this customer")+"? This does not grant CRM Admin or Staff access."))return;
+    $("invite-button").disabled=true;$("invite-message").textContent="Sending secure invitation…";
+    const {data,error}=await client.functions.invoke("admin-invite-pilgrim",{body:{customer_id:customerId,email,full_name:name,phone,expires_at:expiry?new Date(expiry+"T23:59:59").toISOString():null}});
+    if(error||!data?.success){$("invite-message").textContent=data?.error||error?.message||"Invitation could not be sent.";$("invite-button").disabled=false;return;}
+    $("invite-message").textContent="Invitation email sent to "+email+". The customer must open the link and set their own password.";
+    toast("Secure pilgrim invitation sent.");$("invite-customer").value="";$("invite-email").value="";$("invite-name").value="";$("invite-phone").value="";$("invite-expiry").value="";
+    await load();
+  });
   $("link-button").addEventListener("click",async()=>{
     const userId=$("portal-user").value, customerId=$("crm-customer").value;
     if(!userId||!customerId){setMessage("Select both a verified portal account and a CRM customer.",true);return;}
