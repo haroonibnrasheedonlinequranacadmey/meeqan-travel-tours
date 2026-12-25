@@ -25,19 +25,7 @@
     if(error){showMessage(error.message || "Unable to sign in.", "error");return;}
     await loadPortal();
   });
-  registerForm.addEventListener("submit", async e => {
-    e.preventDefault(); showMessage(""); busy(registerForm,true,"Create Customer Account");
-    const email=$("register-email").value.trim();
-    const {data,error}=await client.auth.signUp({
-      email,password:$("register-password").value,
-      options:{data:{account_type:"customer",full_name:$("register-name").value.trim(),phone:$("register-phone").value.trim(),country:$("register-country").value.trim()},emailRedirectTo:window.location.origin+window.location.pathname}
-    });
-    busy(registerForm,false,"Create Customer Account");
-    if(error){showMessage(error.message || "Unable to create your account.", "error");return;}
-    if(data.session){showMessage("Account created successfully.", "success");await loadPortal();}
-    else {showMode("login");$("login-email").value=email;showMessage("Account created. Please verify your email using the message we sent, then sign in.", "success");}
-  });
-  resetForm.addEventListener("submit", async e => {
+  registerForm.hidden = true;\n  resetForm.addEventListener("submit", async e => {
     e.preventDefault(); busy(resetForm,true,"Send Password Reset Email");
     const {error}=await client.auth.resetPasswordForEmail($("reset-email").value.trim(),{redirectTo:window.location.origin+window.location.pathname});
     busy(resetForm,false,"Send Password Reset Email");
