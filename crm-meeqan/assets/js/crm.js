@@ -7,7 +7,7 @@ const CRM = {
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
-    ["quotations","Quotations"],["invoices","Invoices"],["expenses","Expenses"],["suppliers","Suppliers"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
+    ["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["suppliers","Suppliers"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
   ]
 };
@@ -49,6 +49,13 @@ const PAGE_MAP = {
   invoices: {table:"invoices", singular:"Invoice", order:"created_at",
     toUi:r=>({id:r.id,code:r.invoice_number,customer:r.customer_id||"",customerName:r.customer_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",issue:dateOnly(r.issue_date),due:dateOnly(r.due_date),status:r.status||"draft",currency:r.currency||"PKR",subtotal:Number(r.subtotal||0),discount:Number(r.discount||0),tax:Number(r.tax||0),total:Number(r.total||0),paid:Number(r.paid_amount||0),notes:r.notes||""}),
     fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,issue_date:o.issue||undefined,due_date:o.due||null,status:o.status||"draft",currency:o.currency||"PKR",subtotal:Number(o.subtotal||0),discount:Number(o.discount||0),tax:Number(o.tax||0),total:Number(o.total||0),paid_amount:Number(o.paid||0),notes:o.notes||null,created_by:currentSession?.user?.id})},
+
+  "quotation-items": {table:"quotation_items", singular:"Quotation Item", order:"created_at",
+    toUi:r=>({id:r.id,code:shortId(r.id,"QTI"),parent:r.quotation_id||"",parentName:r.parent_display||"",description:r.description||"",quantity:Number(r.quantity||1),unit_price:Number(r.unit_price||0),line_total:Number(r.line_total||0)}),
+    fromUi:o=>({quotation_id:o.parent,description:o.description,quantity:Number(o.quantity||1),unit_price:Number(o.unit_price||0),line_total:Number(o.quantity||1)*Number(o.unit_price||0)})},
+  "invoice-items": {table:"invoice_items", singular:"Invoice Item", order:"created_at",
+    toUi:r=>({id:r.id,code:shortId(r.id,"INI"),parent:r.invoice_id||"",parentName:r.parent_display||"",description:r.description||"",quantity:Number(r.quantity||1),unit_price:Number(r.unit_price||0),line_total:Number(r.line_total||0)}),
+    fromUi:o=>({invoice_id:o.parent,description:o.description,quantity:Number(o.quantity||1),unit_price:Number(o.unit_price||0),line_total:Number(o.quantity||1)*Number(o.unit_price||0)})},
   expenses: {table:"expenses", singular:"Expense", order:"expense_date",
     toUi:r=>({id:r.id,code:r.expense_number,category:r.category||"General",description:r.description||"",supplier:r.supplier_id||"",supplierName:r.supplier_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",amount:Number(r.amount||0),currency:r.currency||"PKR",date:dateOnly(r.expense_date),method:r.payment_method||"",reference:r.reference_number||"",status:r.status||"paid",notes:r.notes||""}),
     fromUi:o=>({category:o.category||"General",description:o.description,supplier_id:o.supplier||null,booking_id:o.booking||null,amount:Number(o.amount||0),currency:o.currency||"PKR",expense_date:o.date||undefined,payment_method:o.method||null,reference_number:o.reference||null,status:o.status||"paid",notes:o.notes||null,created_by:currentSession?.user?.id})},
@@ -81,15 +88,15 @@ function toast(msg,error=false){
 function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
-  if(role()==="staff")return page!=="staff" && !["quotations","invoices","expenses","suppliers","supplier-transactions"].includes(page);
-  if(role()==="accounts")return ["dashboard","overview","payments","quotations","invoices","expenses","suppliers","supplier-transactions","reports"].includes(page);
+  if(role()==="staff")return page!=="staff" && !["quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports"].includes(page);
   return false;
 }
 function canWrite(page){
   const currentRole=role();
   if(page==="staff") return currentRole==="admin";
   if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content"].includes(page)) return ["admin","staff"].includes(currentRole);
-  if(["payments","quotations","invoices","expenses","suppliers","supplier-transactions"].includes(page)) return ["admin","accounts"].includes(currentRole);
+  if(["payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions"].includes(page)) return ["admin","accounts"].includes(currentRole);
   return false;
 }
 function canDelete(page){return role()==="admin" && page!=="staff"}
@@ -165,7 +172,7 @@ function setupMeeqanAppShell(){
  if(page==="dashboard"){
   const content=$(".content");if(!content)return;
   content.innerHTML='<section class="dashboard-overview"><div class="dashboard-welcome"><div><div class="eyebrow">MEEQAN TRAVEL & TOURS · LIVE OVERVIEW</div><h1>Business Dashboard</h1><p>Your operations at a glance. Live data from your Meeqan CRM.</p></div><span class="live-pill"><i></i> LIVE DATABASE</span></div><section class="grid stats" id="dashboard-stats"><article class="stat stat-glow"><strong>…</strong><small>Loading live data</small></article></section><section class="analytics-grid"><article class="analytics-panel"><div class="analytics-head"><span>Business Activity</span><small>Live database overview</small></div><div class="activity-bars" id="activity-bars"></div></article><article class="analytics-panel"><div class="analytics-head"><span>Quick Health</span><small>Current</small></div><div class="quick-health" id="quick-health"></div></article></section></section><section class="launcher-screen" id="meeqan-app-launcher"><div class="launcher-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Management Center</h2><p>Choose an app to open its complete workspace.</p></div><span class="launcher-count" id="launcher-count"></span></div><div class="launcher-grid" id="launcher-grid"></div></section>';
-  const icons={overview:"▥",notifications:"♢",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",quotations:"▧",invoices:"▤",expenses:"↘",suppliers:"♙","supplier-transactions":"⇄",staff:"♧",reports:"▤","website-content":"▧",settings:"⚙"};
+  const icons={overview:"▥",notifications:"♢",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",quotations:"▧","quotation-items":"☷",invoices:"▤","invoice-items":"☷",expenses:"↘",suppliers:"♙","supplier-transactions":"⇄",staff:"♧",reports:"▤","website-content":"▧",settings:"⚙"};
   const availableModules=CRM.modules.filter(([id])=>canAccessPage(id));const grid=$("#launcher-grid");if(grid)grid.innerHTML=availableModules.map(([id,label],i)=>'<a class="launcher-tile" href="'+(id==="overview"?"overview.html":id+".html")+'" aria-label="Open '+label+'"><span class="launcher-icon icon-tone-'+(i%6)+'">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong></a>').join("");if($("#launcher-count"))$("#launcher-count").textContent=availableModules.length+" APPS";
  }
 }
@@ -175,17 +182,24 @@ async function loadRows(page){
   const {data,error}=await supabaseClient.from(cfg.table).select("*");
   if(error)throw error;
   let sourceRows=data||[];
-  if(["payments","quotations","invoices","expenses","supplier-transactions"].includes(page)){
+  if(["payments","quotations","quotation-items","invoices","invoice-items","expenses","supplier-transactions"].includes(page)){
     const [customers,suppliers,bookings]=await Promise.all([
       supabaseClient.from("customers").select("id,full_name,name"),
       supabaseClient.from("suppliers").select("id,name"),
       supabaseClient.from("bookings").select("id,booking_number,customer")
     ]);
     if(customers.error||suppliers.error||bookings.error)throw customers.error||suppliers.error||bookings.error;
+    const [quotations,invoices]=await Promise.all([
+      ["quotation-items"].includes(page)?supabaseClient.from("quotations").select("id,quotation_number"):Promise.resolve({data:[],error:null}),
+      ["invoice-items"].includes(page)?supabaseClient.from("invoices").select("id,invoice_number"):Promise.resolve({data:[],error:null})
+    ]);
+    if(quotations.error||invoices.error)throw quotations.error||invoices.error;
     const cm=new Map((customers.data||[]).map(x=>[x.id,x.full_name||x.name||"Customer"]));
     const sm=new Map((suppliers.data||[]).map(x=>[x.id,x.name||"Supplier"]));
     const bm=new Map((bookings.data||[]).map(x=>[x.id,x.booking_number||x.customer||"Booking"]));
-    sourceRows=sourceRows.map(x=>({...x,customer_display:cm.get(x.customer_id)||x.customer||"",supplier_display:sm.get(x.supplier_id)||"",booking_display:bm.get(x.booking_id)||""}));
+    const qm=new Map((quotations.data||[]).map(x=>[x.id,x.quotation_number||"Quotation"]));
+    const im=new Map((invoices.data||[]).map(x=>[x.id,x.invoice_number||"Invoice"]));
+    sourceRows=sourceRows.map(x=>({...x,customer_display:cm.get(x.customer_id)||x.customer||"",supplier_display:sm.get(x.supplier_id)||"",booking_display:bm.get(x.booking_id)||"",parent_display:page==="quotation-items"?(qm.get(x.quotation_id)||""):(im.get(x.invoice_id)||"")}));
   }
   const rows=sourceRows.slice().sort((a,b)=>{
     const av=a?.[cfg.order]||a?.updated_at||a?.created_at||"";
