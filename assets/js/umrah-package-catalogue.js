@@ -55,7 +55,7 @@
        '<p><strong>Madinah:</strong> '+esc(v.madinahHotel||"Not specified")+' · '+(v.madinahNights?esc(v.madinahNights):"Not specified")+' nights</p></div>'+
        flightHtml(v.outbound,"Outbound flight")+flightHtml(v.return,"Return flight")+
        '<p><strong>Package includes:</strong> '+esc((v.inclusions||[]).join(", ")||"Confirm with Meeqan")+'</p>'+
-       '<p class="reference-note">Published source itinerary only. Dates do not include a confirmed year; reconfirm dates, fare, hotel, seats and baggage before booking.</p>'+
+       '<p class="reference-note">Reference itinerary only. Meeqan must reconfirm the current year, fares, hotel availability, seats and baggage before quotation.</p>'+
        '<p class="umrah-option-links"><a class="text-link" href="contact-us.html?service=Umrah%20Package&package='+encodeURIComponent("UG-"+v.code)+'">Enquire with Meeqan ↗</a></p></section>';
      }).join("");
      return '<article class="package-card"><div class="package-content"><span class="pill">'+'UG-'+esc(p.code)+' · '+esc(p.city.toUpperCase())+'</span>'+
