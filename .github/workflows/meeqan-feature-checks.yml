@@ -96,6 +96,23 @@ jobs:
               raise SystemExit('KSA report print / Save PDF action is missing')
           print('Six KSA report types, source tables, filters and read-only behavior verified.')
           PY
+      - name: Verify CRM profile and password settings
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('crm-meeqan/settings.html').read_text(encoding='utf-8')
+          js = Path('crm-meeqan/assets/js/settings-profile.js').read_text(encoding='utf-8')
+          for item in ['account-profile', 'account-user-id', 'account-full-name', 'account-email', 'account-role',
+                       'change-password-form', 'new-password', 'confirm-new-password']:
+              if 'id="' + item + '"' not in html:
+                  raise SystemExit('Missing account settings field: ' + item)
+          for item in ['supabase.auth.updateUser({password})', '/[A-Z]/', '/[a-z]/', '/[0-9]/']:
+              if item not in js:
+                  raise SystemExit('Missing password update validation: ' + item)
+          if '.from("profiles").update(' in js:
+              raise SystemExit('Profile settings must not permit self-role or profile privilege updates')
+          print('Profile details and Supabase Auth password-change safeguards verified.')
+          PY
       - name: Verify public CMS loader cache version
         run: |
           python3 - <<'PY'
