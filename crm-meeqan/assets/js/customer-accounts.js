@@ -87,9 +87,20 @@
     const options=customerBookings.filter(b=>b.customer_id===$("invite-customer").value);
     $("invite-booking").innerHTML='<option value="">No specific booking</option>'+options.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.booking_number||"Booking")+(b.travel_date?" · "+esc(b.travel_date):"")+'</option>').join("");
   });
+  const setSuggestedExpiry=(bookingId,inputId)=>{
+    const booking=customerBookings.find(b=>b.id===bookingId);if(!booking?.return_date)return;
+    const date=new Date(booking.return_date+"T00:00:00");date.setDate(date.getDate()+7);
+    $(inputId).value=date.toISOString().slice(0,10);
+  };
+  $("invite-booking").addEventListener("change",()=>setSuggestedExpiry($("invite-booking").value,"invite-expiry"));
+  $("crm-customer").addEventListener("change",()=>{
+    const options=customerBookings.filter(b=>b.customer_id===$("crm-customer").value);
+    $("link-booking").innerHTML='<option value="">Select booking</option>'+options.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.booking_number||"Booking")+(b.travel_date?" · "+esc(b.travel_date):"")+'</option>').join("");
+  });
+  $("link-booking").addEventListener("change",()=>setSuggestedExpiry($("link-booking").value,"link-expiry"));
   $("invite-button").addEventListener("click",async()=>{
     const customerId=$("invite-customer").value,email=$("invite-email").value.trim(),name=$("invite-name").value.trim(),phone=$("invite-phone").value.trim(),expiry=$("invite-expiry").value,bookingId=$("invite-booking").value;
-    if(!customerId||!email){$("invite-message").textContent="Select a customer and enter their email address.";return;}
+    if(!customerId||!email||!bookingId||!expiry){$("invite-message").textContent="Select a customer, their Umrah booking and an access expiry date.";return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("invite-message").textContent="Enter a valid email address.";return;}
     const customer=unlinkedCustomers.find(x=>x.id===customerId);
     if(!confirm("Send a secure customer-only portal invitation to "+email+" for "+(customer?.full_name||"this customer")+"? This does not grant CRM Admin or Staff access."))return;
@@ -101,15 +112,15 @@
     await load();
   });
   $("link-button").addEventListener("click",async()=>{
-    const userId=$("portal-user").value, customerId=$("crm-customer").value;
-    if(!userId||!customerId){setMessage("Select both a verified portal account and a CRM customer.",true);return;}
+    const userId=$("portal-user").value, customerId=$("crm-customer").value, bookingId=$("link-booking").value, expiry=$("link-expiry").value;
+    if(!userId||!customerId||!bookingId||!expiry){setMessage("Select the verified portal account, its customer booking and an access expiry date.",true);return;}
     const user=pendingUsers.find(x=>x.user_id===userId), customer=unlinkedCustomers.find(x=>x.id===customerId);
     if(!confirm("Confirm linking "+(user?.email||"this portal account")+" to "+(customer?.full_name||"this CRM customer")+"? This grants access to the customer's linked bookings, invoices, payments and visa/flight/transport records."))return;
     $("link-button").disabled=true; setMessage("Linking account securely…");
-    const {data,error}=await client.functions.invoke("admin-link-customer",{body:{user_id:userId,customer_id:customerId}});
+    const {data,error}=await client.functions.invoke("admin-link-customer",{body:{user_id:userId,customer_id:customerId,booking_id:bookingId,expires_at:new Date(expiry+"T23:59:59").toISOString()}});
     if(error||!data?.success){setMessage(data?.error||error?.message||"Account linking failed.",true);$("link-button").disabled=false;return;}
     toast(data.already_linked?"This account was already linked.":"Customer portal account linked successfully.");
-    $("portal-user").value="";$("crm-customer").value="";
+    $("portal-user").value="";$("crm-customer").value="";$("link-booking").value="";$("link-expiry").value="";
     await load();
   });
   $("linked-rows").addEventListener("click",async e=>{
