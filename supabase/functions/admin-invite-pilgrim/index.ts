@@ -21,7 +21,7 @@ Deno.serve(async(req:Request)=>{
  const expiry=body.expires_at?new Date(String(body.expires_at)):null;
  const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!uuid.test(customerId)||(bookingId&&!uuid.test(bookingId))) return reply({error:"Enter a valid email and select an existing CRM customer."},400);
- if(expiry&&(!Number.isFinite(expiry.getTime())||expiry.getTime()<=Date.now())) return reply({error:"Access expiry must be a future date."},400);
+ if(!expiry||!Number.isFinite(expiry.getTime())||expiry.getTime()<=Date.now()) return reply({error:"Choose a future portal expiry date. Pilgrim access must be temporary."},400);
  const {data:customer,error:customerError}=await admin.from("customers").select("id,full_name,email").eq("id",customerId).maybeSingle();
  if(customerError) return reply({error:"Unable to verify the selected customer."},500);
  if(!customer) return reply({error:"Selected CRM customer was not found."},404);
