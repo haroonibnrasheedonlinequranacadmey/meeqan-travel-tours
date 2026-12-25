@@ -1,5 +1,5 @@
 -- Meeqan voucher lifecycle audit and controlled status transitions.
--- Prepared for review; do not apply to production until the release is approved.
+-- Applied to the existing production Supabase project after explicit user approval.
 create table if not exists public.voucher_status_history (
   id uuid primary key default gen_random_uuid(),
   voucher_id uuid not null references public.vouchers(id) on delete restrict,
