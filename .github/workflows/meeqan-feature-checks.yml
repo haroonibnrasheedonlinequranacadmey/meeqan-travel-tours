@@ -47,9 +47,15 @@ jobs:
           for page in crm.glob('*.html'):
               html = page.read_text(encoding='utf-8')
               versions = re.findall(r'assets/js/crm\.js\?v=([0-9.]+)', html)
-              expected = '20261225.32' if page.name == 'vouchers.html' else ('20261225.33' if page.name == 'expenses.html' else '20261225.31')
+              expected = '20261225.34' if page.name == 'vouchers.html' else ('20261225.33' if page.name == 'expenses.html' else '20261225.31')
               if any(version != expected for version in versions):
                   stale.append(page.name)
+          router = re.search(r'async function initPage\(\)\s*\{(.*?)\n\}', source, re.S)
+          if not router or 'if(page==="vouchers")return initVoucherPage();' not in router.group(1):
+              raise SystemExit('Voucher Management is not connected to the CRM page router')
+          bootstrap = '(async()=>{if(await enforceLogin())'
+          if source.count(bootstrap) != 1:
+              raise SystemExit('CRM must have exactly one login/bootstrap initializer')
           if stale:
               raise SystemExit('CRM script cache version is stale on: ' + ', '.join(stale))
           print(f'All {len(ids)} CRM module pages exist; CRM script cache version is current.')
