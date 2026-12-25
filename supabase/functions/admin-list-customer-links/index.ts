@@ -47,6 +47,10 @@ Deno.serve(async (req: Request) => {
   const { data: bookings, error: bookingsError } = await admin.from("bookings")
     .select("id,customer_id,booking_number,travel_date,return_date,status").order("created_at", { ascending: false });
   if (bookingsError) return json({ error: "Unable to load customer bookings." }, 500);
+  const { data: bookings, error: bookingsError } = await admin.from("bookings")
+    .select("id,customer_id,booking_number,travel_date,return_date,status").order("created_at", { ascending: false });
+  if (bookingsError) return json({ error: "Unable to load customer bookings." }, 500);
+
   const { data: customers, error: customersError } = await admin.from("customers")
     .select("id,full_name,email,phone,country").order("created_at", { ascending: false });
   if (customersError) return json({ error: "Unable to load CRM customers." }, 500);
@@ -62,7 +66,7 @@ Deno.serve(async (req: Request) => {
   const userById = new Map(portalUsers.map(u => [u.id, u]));
   const linked = (links || []).map(link => ({
     user_id: link.user_id, customer_id: link.customer_id, created_at: link.created_at, status: link.status, expires_at: link.expires_at, booking_id: link.booking_id,
-    email: userById.get(link.user_id)?.email || "",
+    booking: (bookings || []).find(b => b.id === link.booking_id) || null,\n    email: userById.get(link.user_id)?.email || "",
     customer_name: customerById.get(link.customer_id)?.full_name || "",
     customer_email: customerById.get(link.customer_id)?.email || "",
   }));
