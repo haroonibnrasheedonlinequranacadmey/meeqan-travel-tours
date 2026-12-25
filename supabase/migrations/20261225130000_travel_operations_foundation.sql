@@ -80,6 +80,9 @@ do $$ declare t text; begin
   execute format('drop policy if exists %I on public.%I',t||'_read_active_crm',t);
   execute format('create policy %I on public.%I for select to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'',''accounts'')))',t||'_read_active_crm',t);
   execute format('drop policy if exists %I on public.%I',t||'_write_operations',t);
+  execute format('drop policy if exists %I on public.%I',t||'_insert_operations',t);
+  execute format('drop policy if exists %I on public.%I',t||'_update_operations',t);
+  execute format('drop policy if exists %I on public.%I',t||'_delete_admin',t);
   execute format('create policy %I on public.%I for insert to authenticated with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'')))',t||'_insert_operations',t);
   execute format('create policy %I on public.%I for update to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff''))) with check (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role in (''admin'',''staff'')))',t||'_update_operations',t);
   execute format('create policy %I on public.%I for delete to authenticated using (exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.active=true and p.role=''admin''))',t||'_delete_admin',t);
