@@ -302,6 +302,7 @@ jobs:
           doc_scope = Path('supabase/migrations/20261226214500_require_assigned_trip_for_portal_documents.sql').read_text(encoding='utf-8')
           support_notifications = Path('supabase/migrations/20261226220000_pilgrim_support_and_notifications.sql').read_text(encoding='utf-8')
           safe_notifications = Path('supabase/migrations/20261226223000_safe_pilgrim_notification_trigger_branches.sql').read_text(encoding='utf-8')
+          support_body = Path('supabase/migrations/20261226224500_bound_support_notification_body.sql').read_text(encoding='utf-8')
           for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file','travel-document-list','notification-list','support-form','support-list']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
@@ -343,6 +344,10 @@ jobs:
           for item in ['pilgrim_support_requests','pilgrim_notifications','mark_pilgrim_notification_read','notify_pilgrim_document_published','notify_pilgrim_payment_review','notify_pilgrim_support_reply','notify_pilgrim_voucher_final']:
               if item not in support_notifications:
                   raise SystemExit('Support / notification workflow missing: ' + item)
+          if 'left(coalesce(nullif(new.admin_reply' not in support_body or '1000' not in support_body:
+              raise SystemExit('Support notification body must fit notification storage limits')
+          if 'maxlength="1000"' not in admin_js:
+              raise SystemExit('Admin support reply must be bounded')
           if 'old.status is distinct from new.status' not in safe_notifications:
               raise SystemExit('Notification trigger must compare status only on update')
           if 'ca.booking_id=pilgrim_travel_documents.booking_id' not in doc_scope:
