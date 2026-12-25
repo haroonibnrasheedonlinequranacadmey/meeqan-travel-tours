@@ -15,7 +15,7 @@ This is the private CRM workspace. It is separate from the public marketing webs
 - Every CRM page checks for a valid Supabase session and an active `public.profiles` row before initializing.
 - Logout clears the Supabase session.
 - Public self-registration is intentionally not available; this is an authorized-staff CRM.
-- Admins can invite Staff or Accounts from Staff Management. The `invite-crm-staff` Edge Function validates the caller's JWT and active Admin profile before sending an Auth invitation; the `on_auth_user_created_crm` trigger creates the profile and the function assigns the requested non-admin role.
+- Admins can invite Staff or Accounts from Staff Management. The `invite-crm-staff` Edge Function validates the caller's JWT and active Admin profile before sending an Auth invitation; the `on_auth_user_created_crm` trigger creates an Inactive profile and the function activates it with the requested non-admin role.
 - Existing database roles are `admin`, `staff`, and `accounts`. The current owner profile is admin.
 - Role checks in the browser are convenience controls only; Supabase RLS policies enforce access to database rows.
 
