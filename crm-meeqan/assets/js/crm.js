@@ -221,7 +221,7 @@ async function openForm(row={}){
       invoice:{table:"invoices",value:"id",label:r=>r.invoice_number||"Invoice"}
     };
     const d=defs[type];if(!d)return [];
-    const {data,error}=await supabaseClient.from(d.table).select(d.value+",*").limit(300);
+    const {data,error}=await supabaseClient.from(d.table).select("*").limit(300);
     if(error)throw error;
     return (data||[]).map(r=>({value:r[d.value],label:d.label(r)}));
   };
