@@ -9,7 +9,7 @@ The current project is a functioning single-agency static website + Supabase-bac
 ## Verified baseline
 - Supabase project is ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-southeast-1.
 - 24 public tables; all 24 have Row Level Security enabled after the Customer Portal foundation migration.
-- 84 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
+- 88 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
 - Existing Edge Function: invite-crm-staff (ACTIVE, JWT verification enabled).
 - Existing migrations include profile signup hardening, split admin/profile policies, inactive default for new profiles, audit/event notifications, FK indexes, and profile protection.
 - Current database records at the baseline check: 1 auth user/profile, 3 customers, 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website content row. Payments, quotations, invoices, expenses, suppliers, supplier transactions, visa cases, tours, transport requests, tasks, notifications, and audit log currently have no records.
@@ -20,7 +20,7 @@ The current project is a functioning single-agency static website + Supabase-bac
 - Supabase advisor: leaked-password protection is disabled (security warning). 23 unused indexes are informational findings; do not remove them without workload evidence.
 
 ## Findings / work required
-1. Customer Portal foundation is now added in the feature branch and its additive database migration has been applied to the existing project. The current portal reads own customer, booking, payment and visa information. It still needs browser end-to-end testing, existing-customer linking workflow, invoices/flight/transport screens, and private document storage.
+1. Customer Portal foundation is now added in the feature branch and its additive database migration has been applied to the existing project. The current portal reads own customer, booking, quotation, invoice, payment, visa, flight and transport information. It still needs browser end-to-end testing, existing-customer linking workflow, invoices/flight/transport screens, and private document storage.
 2. Finance is incomplete: payment rows are empty and a proper expense, supplier payable, refund, multi-currency, reconciliation, and booking-level profit model is not present in the verified module list.
 3. Travel operations need fuller ticket/PNR/e-ticket, passenger manifest, visa document checklist, hotel/transport supplier confirmation, itinerary, and voucher workflows.
 4. Staff permissions are coarse-grained (admin/staff/accounts). Add fine-grained permissions only after documenting the current role matrix and testing RLS.
@@ -46,7 +46,7 @@ The current project is a functioning single-agency static website + Supabase-bac
 Complete before production schema changes.
 
 ### Phase 1 — Customer Portal foundation (foundation committed/applied)
-Customer identity mapping, customer portal login/register/reset pages, own-profile and own-booking/payment/visa read access are implemented on the feature branch and the additive RLS migration is applied. Remaining: end-to-end tests, secure linking for existing customers, invoices/flight/transport views, and private document access. Test customer A cannot read customer B before merge.
+Customer identity mapping, customer portal login/register/reset pages, own-profile and own-booking/quotation/invoice/payment/visa/flight/transport read access are implemented on the feature branch and the additive RLS migration is applied. Remaining: end-to-end tests, secure linking for existing customers, invoices/flight/transport views, and private document access. Test customer A cannot read customer B before merge.
 
 ### Phase 2 — Booking operations
 Improve booking lifecycle, passengers, itinerary, tickets/PNR, vouchers, Hajj/Umrah group handling, and service-provider confirmation.
