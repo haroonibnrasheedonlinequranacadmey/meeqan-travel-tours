@@ -197,7 +197,7 @@ function renderTable(data){
     if(k==="status")return `<td><span class="status ${esc(String(val).toLowerCase().replaceAll(" ","-"))}">${esc(val)}</span></td>`;
     if(k==="amount"||k==="price")return `<td>${esc(Number(val||0).toLocaleString("en-PK"))}</td>`;
     return `<td>${esc(val)}</td>`;
-  }).join("")}<td>${canWrite(document.body.dataset.page)?`<button class="btn" data-edit="${esc(row.id)}">Edit</button>`:""} ${canDelete(document.body.dataset.page)?`<button class="btn danger" data-delete="${esc(row.id)}">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${cfg.keys.length+1}" class="empty">No records found.</td></tr>`;
+  }).join("")}<td>${canWrite(document.body.dataset.page)?`<button class="btn" data-edit="${esc(row.id)}">Edit</button>`:""} ${canDelete(document.body.dataset.page)?`<button class="btn danger" data-delete="${esc(row.id)}">Delete</button>`:""} ${["invoices","quotations","payments"].includes(document.body.dataset.page)?`<button class="btn" data-print-doc="${esc(row.id)}">${document.body.dataset.page==="payments"?"Receipt PDF":"Print / PDF"}</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${cfg.keys.length+1}" class="empty">No records found.</td></tr>`;
   if($("#record-count"))$("#record-count").textContent=`${rows.length} record${rows.length===1?"":"s"}`;
 }
 function openForm(row={}){
@@ -270,6 +270,7 @@ async function initCrud(){
   });
   $("#data-rows")?.addEventListener("click",async e=>{
     const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
+    const print=e.target.closest("[data-print-doc]");if(print){const popup=window.open("about:blank","_blank");await openFinancePrint(page==="invoices"?"invoice":page==="quotations"?"quotation":"payment",print.dataset.printDoc,popup);return}
     if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row){if(page==="staff" && row.role==="Admin"){toast("The Admin owner profile is protected.",true);return}openForm(row)}}
     if(del && canDelete(page) && confirm("Delete this record?")){
       const {data,error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete).select("id");
@@ -329,31 +330,76 @@ async function initNotifications(){
   const {error:markError}=await supabaseClient.from("notifications").update({is_read:true}).eq("is_read",false);
   if(markError)toast(markError.message||"Notifications loaded, but read status could not be updated.",true);
 }
+
+function printMoney(amount,currency){return esc(currency||"PKR")+" "+Number(amount||0).toLocaleString("en-PK",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function printDate(value){if(!value)return "—";const d=new Date(value+"T00:00:00");return Number.isNaN(d.getTime())?esc(value):d.toLocaleDateString("en-PK",{day:"2-digit",month:"short",year:"numeric"})}
+async function openFinancePrint(kind,id,popup){
+ const win=popup||window.open("about:blank","_blank");if(!win){toast("Allow pop-ups to print or save this document as PDF.",true);return}
+ win.document.open();win.document.write("<title>Preparing document…</title><p style='font:16px Arial;padding:30px'>Preparing your document…</p>");win.document.close();
+ try{
+  const table=kind==="invoice"?"invoices":kind==="quotation"?"quotations":"payments";
+  const got=await supabaseClient.from(table).select("*").eq("id",id).single();if(got.error)throw got.error;const doc=got.data;
+  let customer=null,booking=null,items=[],invoice=null;
+  const jobs=[];
+  if(doc.customer_id)jobs.push(supabaseClient.from("customers").select("full_name,name,email,phone,whatsapp,country").eq("id",doc.customer_id).maybeSingle().then(x=>{if(x.error)throw x.error;customer=x.data}));
+  if(doc.booking_id)jobs.push(supabaseClient.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers").eq("id",doc.booking_id).maybeSingle().then(x=>{if(x.error)throw x.error;booking=x.data}));
+  if(kind==="invoice")jobs.push(supabaseClient.from("invoice_items").select("description,quantity,unit_price,line_total").eq("invoice_id",id).order("created_at").then(x=>{if(x.error)throw x.error;items=x.data||[]}));
+  if(kind==="quotation")jobs.push(supabaseClient.from("quotation_items").select("description,quantity,unit_price,line_total").eq("quotation_id",id).order("created_at").then(x=>{if(x.error)throw x.error;items=x.data||[]}));
+  if(kind==="payment"&&doc.invoice_id)jobs.push(supabaseClient.from("invoices").select("invoice_number").eq("id",doc.invoice_id).maybeSingle().then(x=>{if(x.error)throw x.error;invoice=x.data}));
+  const set=await supabaseClient.from("crm_settings").select("key,value");if(set.error)throw set.error;await Promise.all(jobs);
+  const settings=Object.fromEntries((set.data||[]).map(x=>[x.key,x.value?.value??x.value]));
+  const company=esc(settings.business_name||"Meeqan Travel & Tours"),email=esc(settings.business_email||"");
+  const customerName=esc(customer?.full_name||customer?.name||doc.customer_name||"Valued Customer"),currency=doc.currency||"PKR";
+  const receipt=kind==="payment",verified=String(doc.status||"").toLowerCase()==="verified";
+  const title=kind==="invoice"?"INVOICE":kind==="quotation"?"CUSTOMER QUOTATION":"PAYMENT RECEIPT";
+  const number=kind==="invoice"?doc.invoice_number:kind==="quotation"?doc.quotation_number:(doc.reference_number||doc.reference||("PAY-"+String(doc.id).slice(0,8).toUpperCase()));
+  const date=kind==="invoice"?doc.issue_date:kind==="quotation"?doc.issue_date:doc.payment_date;
+  const balance=Number(doc.total||0)-Number(doc.paid_amount||0);
+  const rows=items.length?items.map((x,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(x.description)+"</td><td class='num'>"+Number(x.quantity||0)+"</td><td class='num'>"+printMoney(x.unit_price,currency)+"</td><td class='num'>"+printMoney(x.line_total,currency)+"</td></tr>").join(""):"<tr><td>1</td><td>"+esc(doc.notes||(receipt?"Payment received":"Travel services as agreed"))+"</td><td class='num'>1</td><td class='num'>"+printMoney(receipt?doc.amount:doc.subtotal,currency)+"</td><td class='num'>"+printMoney(receipt?doc.amount:doc.subtotal,currency)+"</td></tr>";
+  const totals=receipt?"<div><span>Payment amount</span><strong>"+printMoney(doc.amount,currency)+"</strong></div>":"<div><span>Subtotal</span><strong>"+printMoney(doc.subtotal,currency)+"</strong></div><div><span>Discount</span><strong>"+printMoney(doc.discount,currency)+"</strong></div><div><span>Tax</span><strong>"+printMoney(doc.tax,currency)+"</strong></div><div class='grand'><span>Total</span><strong>"+printMoney(doc.total,currency)+"</strong></div>"+(kind==="invoice"?"<div><span>Paid</span><strong>"+printMoney(doc.paid_amount,currency)+"</strong></div><div class='grand'><span>Balance due</span><strong>"+printMoney(balance,currency)+"</strong></div>":"");
+  const status=receipt?(verified?"VERIFIED PAYMENT":"NOT VERIFIED — NOT A PAYMENT CONFIRMATION"):String(doc.status||"draft").toUpperCase();
+  const extra=receipt?"<p><b>Payment method:</b> "+esc(doc.payment_method||"—")+" &nbsp; <b>Reference:</b> "+esc(doc.reference_number||doc.reference||"—")+"</p>"+(invoice?"<p><b>Invoice:</b> "+esc(invoice.invoice_number)+"</p>":""):booking?"<p><b>Booking:</b> "+esc(booking.booking_number)+" · "+esc(booking.service_type)+" · "+printDate(booking.travel_date)+" · "+esc(booking.passengers)+" passenger(s)</p>":"";
+  const html="<!doctype html><html><head><meta charset='utf-8'><title>"+esc(title)+" "+esc(number)+"</title><style>*{box-sizing:border-box}body{margin:0;padding:34px;color:#172b3e;font:13px/1.55 Arial}.sheet{max-width:850px;margin:auto}.head{display:flex;justify-content:space-between;border-bottom:3px solid #173b5d;padding-bottom:20px}h1{font-size:23px;margin:0 0 6px;color:#173b5d}.doc{text-align:right}.doc h2{font-size:19px;margin:0 0 8px}.muted{color:#66788a}.meta{display:flex;justify-content:space-between;margin:24px 0}.pill{border:1px solid #9ab0c3;border-radius:5px;padding:5px 9px;font-size:11px;font-weight:bold}.warning{border-color:#d18a00;color:#8a5200;background:#fff8e8}table{width:100%;border-collapse:collapse;margin-top:16px}th{background:#edf3f8;text-align:left;color:#173b5d}th,td{padding:10px;border-bottom:1px solid #dfe7ee}.num{text-align:right;white-space:nowrap}.totals{margin:18px 0 0 auto;width:min(100%,340px)}.totals div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #edf0f3}.grand{font-size:16px;color:#173b5d;border-top:2px solid #173b5d}.notes{margin-top:24px;padding:14px;background:#f6f8fa}.foot{border-top:1px solid #dfe7ee;margin-top:40px;padding-top:14px;text-align:center;color:#718096;font-size:11px}.actions{max-width:850px;margin:0 auto 18px;text-align:right}.actions button{padding:9px 15px;background:#173b5d;color:white;border:0;border-radius:5px}@media print{body{padding:0}.actions{display:none}.sheet{max-width:none}tr{break-inside:avoid}}</style></head><body><div class='actions'><button onclick='window.print()'>Print / Save PDF</button></div><main class='sheet'><header class='head'><div><h1>"+company+"</h1><div class='muted'>"+email+"</div></div><div class='doc'><h2>"+title+"</h2><b>"+esc(number||"—")+"</b><div class='muted'>"+printDate(date)+"</div></div></header><section class='meta'><div><b>Bill to</b><div>"+customerName+"</div><div class='muted'>"+esc(customer?.email||"")+"</div><div class='muted'>"+esc(customer?.phone||customer?.whatsapp||"")+"</div><div class='muted'>"+esc(customer?.country||"")+"</div></div><div><span class='pill "+(receipt&&!verified?"warning":"")+"'>"+esc(status)+"</span><p class='muted'>Currency: "+esc(currency)+"</p>"+(kind==="invoice"?"<p class='muted'>Due date: "+printDate(doc.due_date)+"</p>":kind==="quotation"?"<p class='muted'>Valid until: "+printDate(doc.valid_until)+"</p>":"")+"</div></section>"+(extra?"<section>"+extra+"</section>":"")+"<table><thead><tr><th>#</th><th>Description</th><th class='num'>Qty</th><th class='num'>Unit price</th><th class='num'>Amount</th></tr></thead><tbody>"+rows+"</tbody></table><section class='totals'>"+totals+"</section>"+(doc.notes?"<section class='notes'><b>Notes / Terms</b><p>"+esc(doc.notes)+"</p></section>":"")+"<footer class='foot'>Thank you for choosing "+company+". Generated from Meeqan Travel & Tours CRM.</footer></main></body></html>";
+  win.document.open();win.document.write(html);win.document.close();win.focus();
+ }catch(error){win.document.open();win.document.write("<p style='font:14px Arial;padding:30px;color:#b42318'>Unable to prepare document: "+esc(error.message||"Unknown error")+"</p>");win.document.close();toast(error.message||"Unable to prepare document.",true)}
+}
+
 async function initReports(){
-  const [payments,bookings,inquiries,visas]=await Promise.all([
-    supabaseClient.from("payments").select("*"),
-    supabaseClient.from("bookings").select("*"),
-    supabaseClient.from("inquiries").select("*"),
-    supabaseClient.from("visa_cases").select("*")
-  ]);
-  const failed=[payments,bookings,inquiries,visas].find(result=>result.error);
-  if(failed)throw failed.error;
-  const revenue=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="verified").reduce((s,p)=>s+Number(p.amount||0),0);
-  const outstanding=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="pending").reduce((s,p)=>s+Number(p.amount||0),0);
-  const conversion=(inquiries.data||[]).length?Math.round((inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length/(inquiries.data||[]).length*100):0;
-  const visaPipeline=(visas.data||[]).filter(x=>!["approved","rejected"].includes(String(x.application_status||x.status||"not_started").toLowerCase())).length;
-  const stats=[["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Live paid payments"],["Bookings",bookings.data?.length||0,"Live booking records"],["Lead conversion",`${conversion}%`,"Converted inquiries"],["Visa pipeline",visaPipeline,"Open visa applications"]];
-  const grid=$(".stats");if(grid)grid.innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top">${s[0]}</div><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
-  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true}).eq("active",true).in("role",["staff","accounts"]);
-  if(staffResult.error)throw staffResult.error;
-  const panel=$(".panel");if(panel)panel.innerHTML=`<div class="panel-head"><h3>Live business reports</h3><span class="muted">Updated from Supabase</span></div>
-  <div class="list">
-    <div class="list-item"><span><strong>Bookings by date / service</strong><small>${bookings.data?.length||0} total bookings across ${new Set((bookings.data||[]).map(x=>x.service_type)).size} services</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Revenue and outstanding balances</strong><small>Paid PKR ${revenue.toLocaleString("en-PK")} · Outstanding PKR ${outstanding.toLocaleString("en-PK")}</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length} confirmed · ${(inquiries.data||[]).filter(x=>x.follow_up_at||x.followup).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Visa application status</strong><small>${visaPipeline} applications currently open</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Staff activity and workload</strong><small>${staffResult.count||0} staff profiles configured</small></span><span class="status completed">Live</span></div>
-  </div>`;
+ const panel=$(".panel"),today=new Date(),iso=d=>{const x=new Date(d);return new Date(x.getTime()-x.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+ const start=iso(new Date(today.getFullYear(),today.getMonth(),1)),end=iso(today);
+ if(panel)panel.innerHTML="<div class='panel-head'><div><h3>Financial & Business Reports</h3><span class='muted'>Live Supabase figures. Currency totals are kept separate.</span></div><button class='btn' id='report-print'>Print Report</button></div><div class='report-filters'><div class='field'><label for='report-from'>From date</label><input id='report-from' type='date' value='"+start+"'></div><div class='field'><label for='report-to'>To date</label><input id='report-to' type='date' value='"+end+"'></div><div class='field'><label for='report-currency'>Currency view</label><select id='report-currency'><option value='all'>All currencies (separate totals)</option></select></div><div class='field'><label>&nbsp;</label><button class='btn primary' id='report-refresh'>Apply filters</button></div></div><div id='report-status' class='muted' style='padding:0 18px 14px'>Loading live financial data…</div><div id='report-currency-cards' class='grid stats'></div><div class='report-tables'><section><h3>Income & Expenses by Currency</h3><div class='table-wrap'><table><thead><tr><th>Currency</th><th>Verified receipts</th><th>Paid expenses</th><th>Net cash movement</th></tr></thead><tbody id='report-cash'></tbody></table></div></section><section><h3>Invoices & Customer Balances</h3><div class='table-wrap'><table><thead><tr><th>Currency</th><th>Invoice total</th><th>Paid</th><th>Outstanding</th></tr></thead><tbody id='report-invoices'></tbody></table></div></section><section><h3>Supplier Ledger</h3><div class='table-wrap'><table><thead><tr><th>Currency</th><th>Supplier bills</th><th>Supplier payments</th><th>Refunds</th><th>Net payable</th></tr></thead><tbody id='report-suppliers'></tbody></table></div></section><section><h3>Operations Summary</h3><div class='table-wrap'><table><thead><tr><th>Metric</th><th>Count</th></tr></thead><tbody id='report-operations'></tbody></table></div></section></div>";
+ const tables=["payments","expenses","invoices","supplier_transactions","quotations","bookings","inquiries","visa_cases"];let data={};
+ const dateFor=(r,t)=>t==="payments"?r.payment_date:t==="expenses"?r.expense_date:t==="supplier_transactions"?r.transaction_date:t==="invoices"||t==="quotations"?r.issue_date:r.created_at;
+ const fmt=(v,c)=>esc(c)+" "+Number(v||0).toLocaleString("en-PK",{minimumFractionDigits:2,maximumFractionDigits:2});
+ const draw=(id,rows,cols)=>{const el=$("#"+id);if(el)el.innerHTML=rows.length?rows.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join(""):"<tr><td colspan='"+cols+"' class='empty'>No records in this period.</td></tr>"};
+ async function load(){
+  const from=$("#report-from").value,to=$("#report-to").value,old=$("#report-currency").value||"all";
+  if(from&&to&&from>to){toast("From date must be earlier than or equal to To date.",true);return}
+  $("#report-status").textContent="Refreshing live records…";
+  const results=await Promise.all(tables.map(t=>supabaseClient.from(t).select("*")));const failed=results.find(x=>x.error);if(failed)throw failed.error;
+  data=Object.fromEntries(tables.map((t,i)=>[t,(results[i].data||[]).filter(r=>{const d=String(dateFor(r,t)||"").slice(0,10);return(!from||d>=from)&&(!to||d<=to)})]));
+  const currencies=[...new Set(tables.flatMap(t=>data[t].map(r=>r.currency||"PKR")))].sort(),sel=$("#report-currency");
+  sel.innerHTML="<option value='all'>All currencies (separate totals)</option>"+currencies.map(c=>"<option value='"+esc(c)+"'>"+esc(c)+"</option>").join("");sel.value=currencies.includes(old)?old:"all";
+  const chosen=sel.value==="all"?currencies:[sel.value];
+  const sums=chosen.map(c=>{
+   const paid=data.payments.filter(x=>x.currency===c&&x.status==="verified").reduce((a,x)=>a+Number(x.amount||0),0);
+   const expense=data.expenses.filter(x=>x.currency===c&&x.status==="paid").reduce((a,x)=>a+Number(x.amount||0),0);
+   const inv=data.invoices.filter(x=>x.currency===c&&x.status!=="cancelled"),total=inv.reduce((a,x)=>a+Number(x.total||0),0),invPaid=inv.reduce((a,x)=>a+Number(x.paid_amount||0),0);
+   const tx=data.supplier_transactions.filter(x=>x.currency===c),bills=tx.filter(x=>x.transaction_type==="bill").reduce((a,x)=>a+Number(x.amount||0),0),payments=tx.filter(x=>x.transaction_type==="payment").reduce((a,x)=>a+Number(x.amount||0),0),refunds=tx.filter(x=>x.transaction_type==="refund").reduce((a,x)=>a+Number(x.amount||0),0);
+   return {c,paid,expense,net:paid-expense,total,invPaid,outstanding:Math.max(0,total-invPaid),bills,payments,refunds,payable:bills-payments-refunds};
+  });
+  $("#report-currency-cards").innerHTML=sums.length?sums.map(x=>"<div class='stat'><div class='stat-top'>"+esc(x.c)+" · Verified receipts</div><strong>"+fmt(x.paid,x.c)+"</strong><small>Paid customer payments</small></div><div class='stat'><div class='stat-top'>"+esc(x.c)+" · Net cash movement</div><strong>"+fmt(x.net,x.c)+"</strong><small>Receipts minus paid expenses</small></div><div class='stat'><div class='stat-top'>"+esc(x.c)+" · Outstanding invoices</div><strong>"+fmt(x.outstanding,x.c)+"</strong><small>Invoice total less paid amount</small></div>").join(""):"<div class='empty'>No currency records for this period.</div>";
+  draw("report-cash",sums.map(x=>[esc(x.c),fmt(x.paid,x.c),fmt(x.expense,x.c),"<strong>"+fmt(x.net,x.c)+"</strong>"]),4);
+  draw("report-invoices",sums.map(x=>[esc(x.c),fmt(x.total,x.c),fmt(x.invPaid,x.c),"<strong>"+fmt(x.outstanding,x.c)+"</strong>"]),4);
+  draw("report-suppliers",sums.map(x=>[esc(x.c),fmt(x.bills,x.c),fmt(x.payments,x.c),fmt(x.refunds,x.c),"<strong>"+fmt(x.payable,x.c)+"</strong>"]),5);
+  const ops=[["Bookings",data.bookings.length],["Quotations issued",data.quotations.length],["Invoices issued",data.invoices.length],["Payments verified",data.payments.filter(x=>x.status==="verified").length],["Pending payments",data.payments.filter(x=>x.status==="pending").length],["Paid expenses",data.expenses.filter(x=>x.status==="paid").length],["New inquiries",data.inquiries.length],["Open visa cases",data.visa_cases.filter(x=>!["approved","rejected"].includes(String(x.application_status||"").toLowerCase())).length]];
+  draw("report-operations",ops.map(x=>[esc(x[0]),String(x[1])]),2);
+  $("#report-status").textContent="Showing "+(from||"all dates")+" to "+(to||"today")+" · "+currencies.length+" currency group(s). Totals are not combined across currencies.";
+ }
+ $("#report-refresh").addEventListener("click",()=>load().catch(e=>toast(e.message||"Unable to load reports.",true)));
+ $("#report-currency").addEventListener("change",()=>load().catch(e=>toast(e.message||"Unable to load reports.",true)));
+ $("#report-print").addEventListener("click",()=>window.print());
+ await load();
 }
 async function initSettings(){
   const {data,error}=await supabaseClient.from("crm_settings").select("*");
