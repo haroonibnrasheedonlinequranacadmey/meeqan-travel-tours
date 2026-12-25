@@ -1,7 +1,7 @@
 {
   "sourceIndex": "assets/data/umrah-source-index.json",
   "sourceTotal": 178,
-  "parsedThrough": 30,
+  "parsedThrough": 60,
   "records": [
     {
       "title": "Lahore 21 Days Umrah Package UG-100632 - Meezab Group | Hajj & Umrah Services",
@@ -1232,7 +1232,1164 @@
       "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100772/",
       "optionNumber": 1,
       "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Lahore 30 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "code": "100776",
+      "city": "Lahore",
+      "days": 30,
+      "airline": "Saudia",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 19,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 10,
+      "outbound": {
+        "from": "Lahore",
+        "fromCode": "LHE",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Saudia (SV 735)",
+        "date": "19 Feb",
+        "time": "11:25 — 15:05",
+        "baggage": "1 Piece (23 kg Baggage)"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Lahore",
+        "toCode": "LHE",
+        "flight": "Saudia (SV 732)",
+        "date": "20 Mar",
+        "time": "10:05 — 16:45",
+        "baggage": "2 Pieces (Checked Baggage)"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-30-days-umrah-package-ug-100776/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Lahore 21 Days Umrah Package UG-100775 - Meezab Group | Hajj & Umrah Services",
+      "code": "100775",
+      "city": "Lahore",
+      "days": 21,
+      "airline": "Saudia",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Lahore",
+        "fromCode": "LHE",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Saudia (SV 735)",
+        "date": "13 Feb",
+        "time": "11:25 — 15:05",
+        "baggage": "1 Piece (23 kg Baggage)"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Lahore",
+        "toCode": "LHE",
+        "flight": "Saudia (SV 738)",
+        "date": "05 Mar",
+        "time": "17:15 — 23:55",
+        "baggage": "2 Pieces (Checked Baggage)"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket via Saudia",
+        "Hotel accommodation (12 nights Makkah, 8 nights Madinah)",
+        "Complete ground transportation",
+        "Makkah and Madinah Ziyarat"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100775/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 22 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "code": "100776",
+      "city": "Islamabad",
+      "days": 22,
+      "airline": "airblue",
+      "makkahHotel": "Snood Hotel",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Airblue (PA 272)",
+        "date": "26 Dec",
+        "time": "23:30 — 03:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "Airblue (PA 273)",
+        "date": "16 Jan",
+        "time": "05:00 — 12:10",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-22-days-umrah-package-ug-100776/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 15 Days Umrah Package UG-100779 - Meezab Group | Hajj & Umrah Services",
+      "code": "100779",
+      "city": "Islamabad",
+      "days": 15,
+      "airline": "AirSial",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 9,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 5,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "AirSial (PF 728)",
+        "date": "31 Dec",
+        "time": "10:55 — 15:10",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "AirSial (PF 729)",
+        "date": "14 Jan",
+        "time": "16:25 — 23:35",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100779/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 29 Days Umrah Package UG-100782 - Meezab Group | Hajj & Umrah Services",
+      "code": "100782",
+      "city": "Islamabad",
+      "days": 29,
+      "airline": "AirSial",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 20,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "AirSial (PF 718)",
+        "date": "10 Feb",
+        "time": "21:20 — 01:20",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "AirSial (PF 719)",
+        "date": "10 Mar",
+        "time": "02:35 — 09:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-29-days-umrah-package-ug-100782/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100783 - Meezab Group | Hajj & Umrah Services",
+      "code": "100783",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "AirSial",
+      "makkahHotel": "Arafat Zahbi / Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "AirSial (PF 718)",
+        "date": "19 Feb",
+        "time": "21:20 — 01:20",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "AirSial (PF 719)",
+        "date": "11 Mar",
+        "time": "02:35 — 09:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100783/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "code": "100792",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Fly Jinnah",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Fly Jinnah (9P 700)",
+        "date": "21 Jan",
+        "time": "06:30 — 10:40",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "Fly Jinnah (9P 701)",
+        "date": "10 Feb",
+        "time": "11:40 — 18:30",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "code": "100798",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Jazeera Airways",
+      "makkahHotel": "Arafat Zahbi / Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 512)",
+        "date": "28 Jan",
+        "time": "05:40 — 08:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 518)",
+        "date": "17 Feb",
+        "time": "19:10 — 21:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100797 - Meezab Group | Hajj & Umrah Services",
+      "code": "100797",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Jazeera",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 512)",
+        "date": "21 Jan",
+        "time": "05:40 — 08:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 518)",
+        "date": "10 Feb",
+        "time": "19:10 — 21:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100797/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100794 - Meezab Group | Hajj & Umrah Services",
+      "code": "100794",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Fly Jinnah",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Fly Jinnah (9P 700)",
+        "date": "30 Jan",
+        "time": "06:30 — 10:40",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "Fly Jinnah (9P 701)",
+        "date": "19 Feb",
+        "time": "11:40 — 18:30",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100794/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100795 - Meezab Group | Hajj & Umrah Services",
+      "code": "100795",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Jazeera",
+      "makkahHotel": "",
+      "makkahNights": 0,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 0,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 512)",
+        "date": "07 Jan",
+        "time": "05:40 — 08:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 518)",
+        "date": "27 Jan",
+        "time": "19:10 — 21:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100795/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "code": "100792",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Fly Jinnah",
+      "makkahHotel": "Arafat Zahbi / Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Fly Jinnah (9P 700)",
+        "date": "21 Jan",
+        "time": "06:30 — 10:40",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "Fly Jinnah (9P 701)",
+        "date": "10 Feb",
+        "time": "11:40 — 18:30",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Return air ticket (Fly Jinnah)",
+        "Umrah visa",
+        "Hotel accommodation",
+        "Complete ground transportation",
+        "Makkah and Madinah Ziyarat included"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-5/",
+      "optionNumber": 5,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "code": "100798",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "Jazeera",
+      "makkahHotel": "Arafat Zahbi / Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 512)",
+        "date": "28 Jan",
+        "time": "05:40 — 08:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 518)",
+        "date": "17 Feb",
+        "time": "19:10 — 21:25",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-5/",
+      "optionNumber": 5,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 20 Days Umrah Package UG-100793 - Meezab Group | Hajj & Umrah Services",
+      "code": "100793",
+      "city": "Islamabad",
+      "days": 20,
+      "airline": "Fly Jinnah",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 11,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Fly Jinnah (9P 700)",
+        "date": "27 Jan",
+        "time": "06:30 — 10:40",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "Fly Jinnah (9P 701)",
+        "date": "15 Feb",
+        "time": "11:40 — 18:30",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket (Fly Jinnah)",
+        "Hotel accommodation",
+        "Complete ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-20-days-umrah-package-ug-100793/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Karachi 21 Days Umrah Package UG-100805 - Meezab Group | Hajj & Umrah Services",
+      "code": "100805",
+      "city": "Karachi",
+      "days": 21,
+      "airline": "Jazeera Airways",
+      "makkahHotel": "Arafat Zahbi / Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Karachi",
+        "fromCode": "KHI",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 508)",
+        "date": "05 Jan",
+        "time": "02:20 — 03:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 214)",
+        "date": "25 Jan",
+        "time": "15:30 — 17:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket (Jazeera Airways)",
+        "Hotel accommodation",
+        "Complete ground transport",
+        "Makkah & Madinah Ziyarat included"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100805/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Karachi 21 Days Umrah Package UG-100808 - Meezab Group | Hajj & Umrah Services",
+      "code": "100808",
+      "city": "Karachi",
+      "days": 21,
+      "airline": "PIA",
+      "makkahHotel": "Arafat Zahbi/ Fakhir Al Azizia",
+      "makkahNights": 13,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Karachi",
+        "fromCode": "KHI",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "PIA (PK 831)",
+        "date": "05 Feb",
+        "time": "02:35 — 05:15",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Karachi",
+        "toCode": "KHI",
+        "flight": "PIA (PK 932)",
+        "date": "25 Feb",
+        "time": "13:30 — 19:30",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100808/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Karachi 21 Days Umrah Package UG-100807 - Meezab Group | Hajj & Umrah Services",
+      "code": "100807",
+      "city": "Karachi",
+      "days": 21,
+      "airline": "Jazeera Airways",
+      "makkahHotel": "Arafat Zahbi / Fakhir Al Azizia",
+      "makkahNights": 12,
+      "madinahHotel": "Hala Taibah",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Karachi",
+        "fromCode": "KHI",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 508)",
+        "date": "23 Jan",
+        "time": "02:20 — 03:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Kuwait",
+        "toCode": "KWI",
+        "flight": "Jazeera Airways (J9 214)",
+        "date": "12 Feb",
+        "time": "15:30 — 17:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket (Jazeera Airways)",
+        "Hotel accommodation",
+        "Complete ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100807/",
+      "optionNumber": 1,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Lahore 21 Days Umrah Package UG-100632 - Meezab Group | Hajj & Umrah Services",
+      "code": "100632",
+      "city": "Lahore",
+      "days": 21,
+      "airline": "Saudia",
+      "makkahHotel": "That Hotel",
+      "makkahNights": 12,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Lahore",
+        "fromCode": "LHE",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Saudia (SV 733)",
+        "date": "26 Dec",
+        "time": "18:05 — 21:45",
+        "baggage": "1 Piece (23 kg Baggage)"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Lahore",
+        "toCode": "LHE",
+        "flight": "Saudia (SV 732)",
+        "date": "15 Jan",
+        "time": "09:50 — 16:30",
+        "baggage": "2 Pieces (Checked Baggage)"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100632-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Karachi 21 Days Umrah Package UG-100576 - Meezab Group | Hajj & Umrah Services",
+      "code": "100576",
+      "city": "Karachi",
+      "days": 21,
+      "airline": "Saudia",
+      "makkahHotel": "That Hotel",
+      "makkahNights": 12,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Karachi",
+        "fromCode": "KHI",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Saudia (SV 701)",
+        "date": "29 Dec",
+        "time": "10:20 — 12:45",
+        "baggage": "1 Piece (23 kg Baggage)"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Karachi",
+        "toCode": "KHI",
+        "flight": "Saudia (SV 704)",
+        "date": "18 Jan",
+        "time": "19:35 — 01:20",
+        "baggage": "2 Pieces (Checked Baggage)"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100576-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Karachi 21 Days Umrah Package UG-100577 - Meezab Group | Hajj & Umrah Services",
+      "code": "100577",
+      "city": "Karachi",
+      "days": 21,
+      "airline": "Saudia",
+      "makkahHotel": "That Hotel",
+      "makkahNights": 12,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Karachi",
+        "fromCode": "KHI",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Saudia (SV 701)",
+        "date": "30 Dec",
+        "time": "10:20 — 12:45",
+        "baggage": "1 Piece (23 kg Baggage)"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Karachi",
+        "toCode": "KHI",
+        "flight": "Saudia (SV 704)",
+        "date": "20 Jan",
+        "time": "19:35 — 01:20",
+        "baggage": "2 Pieces (Checked Baggage)"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100577-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 21 Days Umrah Package UG-100657 - Meezab Group | Hajj & Umrah Services",
+      "code": "100657",
+      "city": "Islamabad",
+      "days": 21,
+      "airline": "SAUDIA",
+      "makkahHotel": "That Hotel",
+      "makkahNights": 12,
+      "madinahHotel": "Diyar Al Safa",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "Saudia (SV 729)",
+        "date": "27 Dec",
+        "time": "17:45 — 21:15",
+        "baggage": "1 Piece (23 kg Baggage)"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "Saudia (SV 726)",
+        "date": "16 Jan",
+        "time": "18:10 — 00:50",
+        "baggage": "2 Pieces (Checked Baggage)"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100657-6/",
+      "optionNumber": 6,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Peshawar 21 Days Umrah Package UG-100665 - Meezab Group | Hajj & Umrah Services",
+      "code": "100665",
+      "city": "Peshawar",
+      "days": 21,
+      "airline": "Qatar Airways",
+      "makkahHotel": "Taj Fiddi Hotel",
+      "makkahNights": 14,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 6,
+      "outbound": {
+        "from": "Peshawar",
+        "fromCode": "PEW",
+        "to": "Doha",
+        "toCode": "DOH",
+        "flight": "Qatar Airways (QR 601)",
+        "date": "05 Jan",
+        "time": "03:00 — 05:00",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Doha",
+        "toCode": "DOH",
+        "flight": "Qatar Airways (QR 1249)",
+        "date": "25 Jan",
+        "time": "17:00 — 19:20",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100665-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Peshawar 22 Days Umrah Package UG-100666 - Meezab Group | Hajj & Umrah Services",
+      "code": "100666",
+      "city": "Peshawar",
+      "days": 22,
+      "airline": "Qatar Airways",
+      "makkahHotel": "That Hotel",
+      "makkahNights": 15,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 6,
+      "outbound": {
+        "from": "Peshawar",
+        "fromCode": "PEW",
+        "to": "Doha",
+        "toCode": "DOH",
+        "flight": "Qatar Airways (QR 601)",
+        "date": "15 Jan",
+        "time": "03:00 — 05:00",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Doha",
+        "toCode": "DOH",
+        "flight": "Qatar Airways (QR 1249)",
+        "date": "05 Feb",
+        "time": "17:00 — 19:20",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100666-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Peshawar 21 Days Umrah Package UG-100698 - Meezab Group | Hajj & Umrah Services",
+      "code": "100698",
+      "city": "Peshawar",
+      "days": 21,
+      "airline": "Qatar Airways",
+      "makkahHotel": "Taj Fiddi Hotel",
+      "makkahNights": 13,
+      "madinahHotel": "Diyar Al Safa",
+      "madinahNights": 7,
+      "outbound": {
+        "from": "Peshawar",
+        "fromCode": "PEW",
+        "to": "Doha",
+        "toCode": "DOH",
+        "flight": "Qatar Airways (QR 601)",
+        "date": "01 Jan",
+        "time": "03:00 — 05:00",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Doha",
+        "toCode": "DOH",
+        "flight": "Qatar Airways (QR 1249)",
+        "date": "21 Jan",
+        "time": "17:00 — 19:20",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket (Qatar Airways)",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100698-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 16 Days Umrah Package UG-100700 - Meezab Group | Hajj & Umrah Services",
+      "code": "100700",
+      "city": "Islamabad",
+      "days": 16,
+      "airline": "PIA",
+      "makkahHotel": "Taj Fiddi Hotel",
+      "makkahNights": 10,
+      "madinahHotel": "Diyar Al Safa",
+      "madinahNights": 6,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "PIA (PK 741)",
+        "date": "10 Feb",
+        "time": "00:10 — 04:15",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "PIA (PK 742)",
+        "date": "25 Feb",
+        "time": "12:45 — 19:50",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-16-days-umrah-package-ug-100700-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Faisalabad 21 Days Umrah Package UG-100712 - Meezab Group | Hajj & Umrah Services",
+      "code": "100712",
+      "city": "Faisalabad",
+      "days": 21,
+      "airline": "flydubai",
+      "makkahHotel": "Taj Fiddi Hotel",
+      "makkahNights": 10,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 10,
+      "outbound": {
+        "from": "Faisalabad",
+        "fromCode": "LYP",
+        "to": "Dubai",
+        "toCode": "DXB",
+        "flight": "Flydubai (FZ 392)",
+        "date": "08 Jan",
+        "time": "17:10 — 19:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Madinah",
+        "fromCode": "MED",
+        "to": "Dubai",
+        "toCode": "DXB",
+        "flight": "Flydubai (FZ 828)",
+        "date": "28 Jan",
+        "time": "01:15 — 04:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/faisalabad-21-days-umrah-package-ug-100712-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Lahore 21 Days Umrah Package UG-100701 - Meezab Group | Hajj & Umrah Services",
+      "code": "100701",
+      "city": "Lahore",
+      "days": 21,
+      "airline": "SalamAir",
+      "makkahHotel": "Taj Fiddi Hotel",
+      "makkahNights": 12,
+      "madinahHotel": "Wahat Al Shark",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Lahore",
+        "fromCode": "LHE",
+        "to": "Muscat",
+        "toCode": "MCT",
+        "flight": "OV (OV 522)",
+        "date": "03 Jan",
+        "time": "03:25 — 05:40",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Muscat",
+        "toCode": "MCT",
+        "flight": "OV (OV 286)",
+        "date": "23 Jan",
+        "time": "16:55 — 20:50",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket",
+        "Hotel accommodation",
+        "Ground transport",
+        "Ziyarat in Makkah and Madinah"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100701-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+    },
+    {
+      "title": "Islamabad 23 Days Umrah Package UG-100732 - Meezab Group | Hajj & Umrah Services",
+      "code": "100732",
+      "city": "Islamabad",
+      "days": 23,
+      "airline": "AirSial",
+      "makkahHotel": "Qila Ajyad",
+      "makkahNights": 14,
+      "madinahHotel": "Manazil Marjan",
+      "madinahNights": 8,
+      "outbound": {
+        "from": "Islamabad",
+        "fromCode": "ISB",
+        "to": "Jeddah",
+        "toCode": "JED",
+        "flight": "AirSial (PF 718)",
+        "date": "22 Feb",
+        "time": "21:20 — 01:20",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "return": {
+        "from": "Jeddah",
+        "fromCode": "JED",
+        "to": "Islamabad",
+        "toCode": "ISB",
+        "flight": "AirSial (PF 719)",
+        "date": "16 Mar",
+        "time": "02:35 — 09:45",
+        "baggage": "Standard Baggage Allowance"
+      },
+      "inclusions": [
+        "Umrah visa",
+        "Return air ticket (AirSial)",
+        "Hotel accommodation",
+        "Transport & Ziyarat included",
+        "Baggage allowance 20kg/30kg"
+      ],
+      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-23-days-umrah-package-ug-100732-2/",
+      "optionNumber": 2,
+      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
     }
   ],
-  "errors": []
+  "errors": [
+    {
+      "url": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100661-2/",
+      "error": "timeout"
+    },
+    {
+      "url": "https://meezabgroup.com/umrah-packages/islamabad-17-days-umrah-package-ug-100699-2/",
+      "error": "timeout"
+    }
+  ]
 }
