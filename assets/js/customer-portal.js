@@ -52,7 +52,7 @@
     const button=e.target.closest("[data-voucher-print]");if(!button)return;
     const v=customerVouchers[Number(button.dataset.voucherPrint)];if(!v)return;
     const rows=[["Voucher number",v.voucher_number],["Verification code",v.verification_code],["Type",v.voucher_type],["Service",v.service_name],["Destination",v.destination],["Lead traveller",v.lead_guest_name],["Travel dates",(v.start_date||"—")+" to "+(v.end_date||"—")],["Travellers",v.guest_count],["Room / Vehicle",v.room_type||v.room_or_vehicle],["Hotel address",v.hotel_address],["Amount",v.total_amount+" "+v.currency],["Status",v.status]];
-    const win=window.open("","_blank","noopener,noreferrer");if(!win)return;
+    const win=window.open("","_blank");if(!win){showMessage("Please allow pop-ups to print your voucher.","error");return;}win.opener=null;
     win.document.write("<!doctype html><html><head><title>Meeqan Voucher</title><style>body{font:15px Arial;padding:32px;color:#173b35}h1{color:#073b36}table{width:100%;border-collapse:collapse}td{padding:10px;border-bottom:1px solid #ddd}td:first-child{font-weight:bold;width:32%}</style></head><body><h1>Meeqan Travel & Tours</h1><h2>Official Travel Voucher</h2><table>"+rows.map(r=>"<tr><td>"+escapeHtml(r[0])+"</td><td>"+escapeHtml(r[1]??"—")+"</td></tr>").join("")+"</table><p>For verification, use the voucher number and verification code above.</p><script>window.onload=()=>window.print()<\/script></body></html>");
     win.document.close();
   });
