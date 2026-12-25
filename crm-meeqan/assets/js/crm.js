@@ -508,7 +508,7 @@ async function initDashboard(){
   const drawBars=values=>{
     if(!activity)return;
     const max=Math.max(1,...values);
-    activity.innerHTML=resources.map(([table,label],i)=>{
+    activity.innerHTML=resources.slice(0,10).map(([table,label],i)=>{
       const value=values[i]||0;
       const height=value?Math.max(16,Math.round(value/max*100)):18+(i%4)*13;
       return '<div class="activity-item"><div class="activity-bar-wrap"><span class="activity-bar bar-'+(i%6)+'" style="height:'+height+'%"></span></div><small>'+label+'</small><b>'+value+'</b></div>';
