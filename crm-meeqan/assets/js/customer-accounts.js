@@ -2,7 +2,7 @@
   const client = window.meeqanSupabase;
   const $ = id => document.getElementById(id);
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  let pendingUsers = [], unlinkedCustomers = [];
+  let pendingUsers = [], unlinkedCustomers = [], customerBookings = [];
   function toast(message, error=false) {
     const el=$("toast"); el.textContent=message; el.classList.add("show");
     if(error) el.style.background="#b42318";
@@ -12,11 +12,12 @@
   function draw(data) {
     pendingUsers=data.pending_portal_users||[];
     unlinkedCustomers=data.unlinked_customers||[];
+    customerBookings=data.customer_bookings||[];
     $("pending-count").textContent=pendingUsers.length+" unlinked portal account(s)";
     $("linked-count").textContent=(data.linked_accounts||[]).length+" linked account(s)";
     $("pending-rows").innerHTML=pendingUsers.length?pendingUsers.map(u=>'<tr><td>'+esc(u.full_name||"Customer")+'</td><td>'+esc(u.email)+'</td><td>'+ (u.email_confirmed?'<span class="status active">Verified</span>':'<span class="status pending">Not verified</span>')+'</td><td>'+esc(u.created_at?new Date(u.created_at).toLocaleDateString():"—")+'</td></tr>').join(""):'<tr><td colspan="4" class="empty">No pending portal accounts.</td></tr>';
     const linked=data.linked_accounts||[];
-    $("linked-rows").innerHTML=linked.length?linked.map(x=>'<tr><td>'+esc(x.email||"—")+'</td><td>'+esc(x.customer_name||"—")+'</td><td>'+esc(x.customer_email||"—")+'</td><td>'+esc(x.status||"active")+'</td><td>'+esc(x.expires_at?new Date(x.expires_at).toLocaleDateString():"No expiry")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString():"—")+'</td><td><select data-pstatus="'+esc(x.user_id)+'"><option value="" selected disabled>Choose action</option><option value="active">Active</option><option value="suspended">Suspend</option><option value="completed">Trip completed</option><option value="archived">Archive</option><option value="expired">Expire</option></select><input type="date" data-pexpiry="'+esc(x.user_id)+'" value="'+esc(x.expires_at?String(x.expires_at).slice(0,10):"")+'"><button class="btn" type="button" data-psave="'+esc(x.user_id)+'">Save</button></td></tr>').join(""):'<tr><td colspan="4" class="empty">No customer accounts have been linked yet.</td></tr>';
+    $("linked-rows").innerHTML=linked.length?linked.map(x=>'<tr><td>'+esc(x.email||"—")+'</td><td>'+esc(x.customer_name||"—")+(x.booking?.booking_number?" · "+esc(x.booking.booking_number):"")+'</td><td>'+esc(x.customer_email||"—")+'</td><td>'+esc(x.status||"active")+'</td><td>'+esc(x.expires_at?new Date(x.expires_at).toLocaleDateString():"No expiry")+'</td><td>'+esc(x.created_at?new Date(x.created_at).toLocaleDateString():"—")+'</td><td><select data-pstatus="'+esc(x.user_id)+'"><option value="" selected disabled>Choose action</option><option value="active">Active</option><option value="suspended">Suspend</option><option value="completed">Trip completed</option><option value="archived">Archive</option><option value="expired">Expire</option></select><input type="date" data-pexpiry="'+esc(x.user_id)+'" value="'+esc(x.expires_at?String(x.expires_at).slice(0,10):"")+'"><button class="btn" type="button" data-psave="'+esc(x.user_id)+'">Save</button></td></tr>').join(""):'<tr><td colspan="7" class="empty">No customer accounts have been linked yet.</td></tr>';
     const verified=pendingUsers.filter(u=>u.email_confirmed);
     $("portal-user").innerHTML='<option value="">Select verified portal user</option>'+verified.map(u=>'<option value="'+esc(u.user_id)+'">'+esc(u.full_name||u.email)+' · '+esc(u.email)+'</option>').join("");
     $("invite-customer").innerHTML='<option value="">Select existing CRM customer</option>'+unlinkedCustomers.map(c=>'<option value="'+esc(c.id)+'">'+esc(c.full_name||"Customer")+' · '+esc(c.email||"No email")+' · '+esc(c.phone||"No phone")+'</option>').join("");
@@ -66,18 +67,20 @@
   $("invite-customer").addEventListener("change",()=>{
     const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
     if(c){$("invite-email").value=c.email||"";$("invite-name").value=c.full_name||"";$("invite-phone").value=c.phone||"";}
+    const options=customerBookings.filter(b=>b.customer_id===$("invite-customer").value);
+    $("invite-booking").innerHTML='<option value="">No specific booking</option>'+options.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.booking_number||"Booking")+(b.travel_date?" · "+esc(b.travel_date):"")+'</option>').join("");
   });
   $("invite-button").addEventListener("click",async()=>{
-    const customerId=$("invite-customer").value,email=$("invite-email").value.trim(),name=$("invite-name").value.trim(),phone=$("invite-phone").value.trim(),expiry=$("invite-expiry").value;
+    const customerId=$("invite-customer").value,email=$("invite-email").value.trim(),name=$("invite-name").value.trim(),phone=$("invite-phone").value.trim(),expiry=$("invite-expiry").value,bookingId=$("invite-booking").value;
     if(!customerId||!email){$("invite-message").textContent="Select a customer and enter their email address.";return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("invite-message").textContent="Enter a valid email address.";return;}
     const customer=unlinkedCustomers.find(x=>x.id===customerId);
     if(!confirm("Send a secure customer-only portal invitation to "+email+" for "+(customer?.full_name||"this customer")+"? This does not grant CRM Admin or Staff access."))return;
     $("invite-button").disabled=true;$("invite-message").textContent="Sending secure invitation…";
-    const {data,error}=await client.functions.invoke("admin-invite-pilgrim",{body:{customer_id:customerId,email,full_name:name,phone,expires_at:expiry?new Date(expiry+"T23:59:59").toISOString():null}});
+    const {data,error}=await client.functions.invoke("admin-invite-pilgrim",{body:{customer_id:customerId,booking_id:bookingId||null,email,full_name:name,phone,expires_at:expiry?new Date(expiry+"T23:59:59").toISOString():null}});
     if(error||!data?.success){$("invite-message").textContent=data?.error||error?.message||"Invitation could not be sent.";$("invite-button").disabled=false;return;}
     $("invite-message").textContent="Invitation email sent to "+email+". The customer must open the link and set their own password.";
-    toast("Secure pilgrim invitation sent.");$("invite-customer").value="";$("invite-email").value="";$("invite-name").value="";$("invite-phone").value="";$("invite-expiry").value="";
+    toast("Secure pilgrim invitation sent.");$("invite-customer").value="";$("invite-email").value="";$("invite-name").value="";$("invite-phone").value="";$("invite-expiry").value="";$("invite-booking").value="";
     await load();
   });
   $("link-button").addEventListener("click",async()=>{
