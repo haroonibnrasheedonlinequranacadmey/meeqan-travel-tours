@@ -1,22 +1,72 @@
-window.MEEQAN_UMRAH_PACKAGES = [
- {code:"UG-100632",city:"Lahore",days:21,airline:"Saudia",makkahHotel:"Snood Hotel",makkahNights:12,madinahHotel:"Hala Taibah",madinahNights:8,outbound:"LHE → JED · SV 733 · 26 Dec · 18:05–21:45",return:"JED → LHE · SV 732 · 15 Jan · 09:50–16:30",source:"https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100632/"},
- {code:"UG-100576",city:"Karachi",days:21,airline:"Saudia",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:12,madinahHotel:"Hala Taibah",madinahNights:8,outbound:"KHI → JED · SV 701 · 29 Dec · 10:20–12:45",return:"JED → KHI · SV 704 · 18 Jan · 19:35–01:20",source:"https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100576/"},
- {code:"UG-100577",city:"Karachi",days:21,airline:"Saudia",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:12,madinahHotel:"Hala Taibah",madinahNights:8,outbound:"KHI → JED · SV 701 · 30 Dec · 10:20–12:45",return:"JED → KHI · SV 704 · 20 Jan · 19:35–01:20",source:"https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100577/"},
- {code:"UG-100657",city:"Islamabad",days:21,airline:"Saudia",makkahHotel:"Snood Hotel",makkahNights:12,madinahHotel:"Hala Taibah",madinahNights:8,outbound:"ISB → JED · SV 729 · 27 Dec · 17:45–21:15",return:"JED → ISB · SV 726 · 16 Jan · 18:10–00:50",source:"https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100657-5/"},
- {code:"UG-100665",city:"Peshawar",days:21,airline:"Qatar Airways",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:14,madinahHotel:"Hala Taibah",madinahNights:6,outbound:"PEW → DOH · QR 601 · 05 Jan · 03:00–05:00",return:"JED → DOH · QR 1249 · 25 Jan · 17:00–19:20",source:"https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100665/"},
- {code:"UG-100666",city:"Peshawar",days:22,airline:"Qatar Airways",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:15,madinahHotel:"Hala Taibah",madinahNights:6,outbound:"PEW → DOH · QR 601 · 15 Jan · 03:00–05:00",return:"JED → DOH · QR 1249 · 05 Feb · 17:00–19:20",source:"https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100666/"},
- {code:"UG-100661",city:"Peshawar",days:21,airline:"SalamAir",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:14,madinahHotel:"Hala Taibah",madinahNights:6,outbound:"PEW → MCT · OV 598 · 25 Jan · 04:30–06:20",return:"JED → MCT · OV 286 · 14 Feb · 16:55–20:50",source:"https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100661/"},
- {code:"UG-100698",city:"Peshawar",days:21,airline:"Qatar Airways",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:13,madinahHotel:"Hala Taibah",madinahNights:7,outbound:"PEW → DOH · QR 601 · 01 Jan · 03:00–05:00",return:"JED → DOH · QR 1249 · 21 Jan · 17:00–19:20",source:"https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100698/"},
- {code:"UG-100699",city:"Islamabad",days:17,airline:"Pakistan International Airlines",makkahHotel:"Arafat Zahbi / Fakhir Al Azizia",makkahNights:11,madinahHotel:"Hala Taibah",madinahNights:6,outbound:"ISB → JED · PK 741 · 08 Feb · 00:10–04:15",return:"JED → PEW · PK 736 · 24 Feb · 22:20–05:05",source:"https://meezabgroup.com/umrah-packages/islamabad-17-days-umrah-package-ug-100699/"}
-];
 (function(){
- const grid=document.getElementById("umrahPackageGrid");if(!grid)return;
- const data=window.MEEQAN_UMRAH_PACKAGES||[];
- const city=document.getElementById("packageCity"),duration=document.getElementById("packageDuration"),query=document.getElementById("packageSearch"),count=document.getElementById("packageCount");
- function render(){
-  let rows=data.filter(p=>(!city.value||p.city===city.value)&&(!duration.value||String(p.days)===duration.value)&&(!query.value||[p.code,p.city,p.airline,p.makkahHotel,p.madinahHotel].join(" ").toLowerCase().includes(query.value.toLowerCase())));
-  count.textContent=rows.length+" featured package records · prices and live availability are confirmed on enquiry";
-  grid.innerHTML=rows.map(p=>`<article class="package-card"><div class="package-content"><span class="pill">${p.code} · ${p.city.toUpperCase()}</span><h3>${p.days} Days Umrah Journey</h3><p><strong>Airline:</strong> ${p.airline}</p><p><strong>Makkah:</strong> ${p.makkahHotel} · ${p.makkahNights} nights</p><p><strong>Madinah:</strong> ${p.madinahHotel} · ${p.madinahNights} nights</p><p><strong>Outbound:</strong> ${p.outbound}</p><p><strong>Return:</strong> ${p.return}</p><p class="reference-note">Published itinerary reference. Confirm current dates, seats, baggage and hotel availability before booking.</p><a class="btn btn-dark" href="contact-us.html?service=Umrah%20Package&package=${encodeURIComponent(p.code)}">Enquire about this package ↗</a></div></article>`).join("")||"<p>No package matches those filters.</p>";
+ const grid=document.getElementById("umrahPackageGrid");
+ if(!grid)return;
+ const city=document.getElementById("packageCity");
+ const duration=document.getElementById("packageDuration");
+ const query=document.getElementById("packageSearch");
+ const count=document.getElementById("packageCount");
+ const esc=function(v){
+  return String(v==null?"":v).replace(/[&<>"']/g,function(c){
+   return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+  });
+ };
+ const flightHtml=function(f,label){
+  if(!f)return '<p><strong>'+label+':</strong> Not specified on the published source page.</p>';
+  return '<div class="umrah-flight"><h5>'+label+'</h5><p><strong>'+esc(f.from)+' ('+esc(f.fromCode)+') → '+esc(f.to)+' ('+esc(f.toCode)+')</strong></p><p>'+esc(f.flight||"Flight number not listed")+' · '+esc(f.date||"Date not listed")+' · '+esc(f.time||"Time not listed")+'</p><p>Baggage: '+esc(f.baggage||"Confirm with airline")+'</p></div>';
+ };
+ function showError(){
+  count.textContent="Package catalogue could not be loaded. Please refresh or contact Meeqan.";
+  grid.innerHTML='<p class="package-note">The package list is temporarily unavailable. You can still request the latest Umrah options using the enquiry form below.</p>';
  }
- [city,duration,query].forEach(el=>el.addEventListener("input",render));render();
+ fetch("assets/data/umrah-package-details.json?v=20261225.178",{cache:"no-cache"})
+  .then(function(res){if(!res.ok)throw new Error("Package data unavailable");return res.json();})
+  .then(function(payload){
+   const data=Array.isArray(payload.records)?payload.records:[];
+   if(!data.length)throw new Error("No package records");
+   const cityValues=Array.from(new Set(data.map(p=>p.city).filter(Boolean))).sort();
+   cityValues.forEach(function(v){
+    if(!Array.from(city.options).some(o=>o.value===v||o.text===v)){
+     const option=document.createElement("option");option.value=v;option.textContent=v;city.appendChild(option);
+    }
+   });
+   const durations=Array.from(new Set(data.map(p=>Number(p.days)).filter(Boolean))).sort((a,b)=>a-b);
+   durations.forEach(function(v){
+    if(!Array.from(duration.options).some(o=>o.value===String(v))){
+     const option=document.createElement("option");option.value=String(v);option.textContent=v+" days";duration.appendChild(option);
+    }
+   });
+   function render(){
+    const term=(query.value||"").trim().toLowerCase();
+    const rows=data.filter(function(p){
+     return (!city.value||p.city===city.value)&&(!duration.value||String(p.days)===duration.value)&&
+      (!term||[p.code,p.city,p.airline,p.makkahHotel,p.madinahHotel,p.title].join(" ").toLowerCase().includes(term));
+    });
+    const groups=new Map();
+    rows.forEach(function(p){const key=p.city+"|"+p.code;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(p);});
+    count.textContent=rows.length+" itinerary options · "+groups.size+" package groups · "+(payload.sourceTotal||data.length)+" source options in the full catalogue";
+    grid.innerHTML=Array.from(groups.values()).map(function(options){
+     const p=options[0];
+     const makkah=Array.from(new Set(options.map(x=>x.makkahHotel).filter(Boolean)));
+     const madinah=Array.from(new Set(options.map(x=>x.madinahHotel).filter(Boolean)));
+     const optionHtml=options.map(function(v,i){
+      const opt=String(v.optionNumber||i+1);
+      return '<section class="umrah-option"><h4>Option '+esc(opt)+' · '+esc(v.airline||"Airline to confirm")+'</h4>'+
+       '<div class="umrah-stays"><p><strong>Makkah:</strong> '+esc(v.makkahHotel||"Not specified")+' · '+(v.makkahNights?esc(v.makkahNights):"Not specified")+' nights</p>'+
+       '<p><strong>Madinah:</strong> '+esc(v.madinahHotel||"Not specified")+' · '+(v.madinahNights?esc(v.madinahNights):"Not specified")+' nights</p></div>'+
+       flightHtml(v.outbound,"Outbound flight")+flightHtml(v.return,"Return flight")+
+       '<p><strong>Package includes:</strong> '+esc((v.inclusions||[]).join(", ")||"Confirm with Meeqan")+'</p>'+
+       '<p class="reference-note">Published source itinerary only. Dates do not include a confirmed year; reconfirm dates, fare, hotel, seats and baggage before booking.</p>'+
+       '<p class="umrah-option-links"><a class="text-link" href="'+esc(v.sourceUrl)+'" target="_blank" rel="noopener noreferrer">View source itinerary ↗</a> · <a class="text-link" href="contact-us.html?service=Umrah%20Package&package='+encodeURIComponent(v.code)+'">Enquire with Meeqan ↗</a></p></section>';
+     }).join("");
+     return '<article class="package-card"><div class="package-content"><span class="pill">'+esc(p.code)+' · '+esc(p.city.toUpperCase())+'</span>'+
+      '<h3>'+esc(p.days)+' Days Umrah Journey</h3><p><strong>'+options.length+'</strong> hotel / flight option'+(options.length===1?"":"s")+'</p>'+
+      '<p><strong>Makkah hotels:</strong> '+esc(makkah.join(", ")||"See options below")+'</p>'+
+      '<p><strong>Madinah hotels:</strong> '+esc(madinah.join(", ")||"See options below")+'</p>'+
+      '<p class="package-price-note">Current price: on request · Availability: reconfirmation required</p>'+
+      '<details class="umrah-options"><summary>View all '+options.length+' itinerary option'+(options.length===1?"":"s")+'</summary>'+optionHtml+'</details></div></article>';
+    }).join("")||'<p class="package-note">No package matches those filters. Try another city or duration.</p>';
+   }
+   [city,duration,query].forEach(function(el){el.addEventListener("input",render);el.addEventListener("change",render);});
+   render();
+  }).catch(showError);
 })();
