@@ -7,7 +7,7 @@ const CRM = {
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
-    ["suppliers","Suppliers"],["vouchers","Voucher Management"],["quotations","Quotations"],["invoices","Invoices"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
+    ["suppliers","Suppliers"],["accounts","Accounts & Finance"],["vouchers","Voucher Management"],["quotations","Quotations"],["invoices","Invoices"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
   ]
 };
@@ -39,6 +39,9 @@ const PAGE_MAP = {
   tours: {table:"tours", singular:"Tour", order:"created_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"TOUR"),name:r.name||"",destination:r.destination||"",date:dateOnly(r.start_date),capacity:r.capacity||0,status:r.status||"Planned",description:r.description||""}),
     fromUi:o=>({name:o.name,destination:o.destination||null,start_date:o.date||null,capacity:Number(o.capacity||0),status:o.status||"Planned",description:o.description||null})},
+  accounts: {table:"chart_of_accounts", singular:"Account", order:"account_code",
+    toUi:r=>({id:r.id,code:r.account_code||"",name:r.account_name||"",type:r.account_type||"",status:r.is_active===false?"Inactive":"Active"}),
+    fromUi:o=>({account_code:o.code,account_name:o.name,account_type:o.type,is_active:o.status!=="Inactive"})},
   suppliers: {table:"suppliers", singular:"Supplier", order:"created_at",
     toUi:r=>({id:r.id,code:r.supplier_code||shortId(r.id,"SUP"),name:r.name||"",contact:r.contact_person||"",phone:r.phone||"",email:r.email||"",service:r.service_type||"",country:r.country||"",status:r.status||"Active",notes:r.notes||""}),
     fromUi:o=>({name:o.name,contact_person:o.contact||null,phone:o.phone||null,email:o.email||null,service_type:o.service||null,country:o.country||null,status:o.status||"Active",notes:o.notes||null})},
@@ -81,12 +84,12 @@ function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
   if(role()==="staff")return !["staff","expenses","supplier-transactions"].includes(page);
-  if(role()==="accounts")return ["dashboard","overview","payments","suppliers","vouchers","quotations","invoices","expenses","supplier-transactions","reports"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","suppliers","accounts","vouchers","quotations","invoices","expenses","supplier-transactions","reports"].includes(page);
   return false;
 }
 function canWrite(page){
   const currentRole=role();
-  if(page==="staff") return currentRole==="admin";
+  if(page==="staff" || page==="accounts") return currentRole==="admin";
   if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content","suppliers","vouchers","quotations"].includes(page)) return ["admin","staff"].includes(currentRole);
   if(page==="invoices") return ["admin","staff","accounts"].includes(currentRole);
   if(page==="expenses" || page==="supplier-transactions") return ["admin","accounts"].includes(currentRole);
