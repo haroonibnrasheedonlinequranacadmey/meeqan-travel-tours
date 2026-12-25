@@ -56,7 +56,7 @@ Deno.serve(async (req: Request) => {
   const bookingId = String(body.booking_id || "").trim();
   const expiry = body.expires_at ? new Date(String(body.expires_at)) : null;
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  if (!uuid.test(userId) || !uuid.test(customerId) || (bookingId && !uuid.test(bookingId))) {
+  if (!uuid.test(userId) || !uuid.test(customerId) || !uuid.test(bookingId)) {
     return json({ error: "A valid portal user ID and CRM customer ID are required." }, 400);
   }
 
