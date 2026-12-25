@@ -68,7 +68,7 @@
     const customerId=link.customer_id;
     const scoped = query => link.booking_id ? query.eq("booking_id",link.booking_id) : query;
     if(link.status!=="active"||(link.expires_at&&new Date(link.expires_at).getTime()<=Date.now())){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage("Your trip portal access has ended. Please contact Meeqan if you need assistance.","error");return;}
-    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes]=await Promise.all([
+    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes,travelDocsRes]=await Promise.all([
       client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
       link.booking_id ? client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("id",link.booking_id).limit(1) : client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
       scoped(client.from("quotations").select("quotation_number,issue_date,valid_until,status,currency,total,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30)),
@@ -79,11 +79,18 @@
       scoped(client.from("transport_requests").select("pickup_location,dropoff_location,pickup_at,vehicle_type,passengers,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20)),
       scoped(client.from("pilgrim_submissions").select("id,full_name,date_of_birth,nationality,phone,address,passport_number,passport_issue_date,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(10),
       scoped(client.from("vouchers").select("voucher_number,verification_code,voucher_type,service_name,destination,start_date,end_date,guest_count,room_or_vehicle,currency,total_amount,status,hotel_address,room_type,lead_guest_name,created_at").eq("customer_id",customerId)).in("status",["Final","Confirmed","Used","Expired"]).order("created_at",{ascending:false}).limit(30),
-      scoped(client.from("pilgrim_payment_submissions").select("id,amount,currency,payment_method,payment_date,reference_number,status,admin_note,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(20)
+      scoped(client.from("pilgrim_payment_submissions").select("id,amount,currency,payment_method,payment_date,reference_number,status,admin_note,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(20),
+      scoped(client.from("pilgrim_travel_documents").select("id,document_type,title,description,storage_path,file_name,created_at").eq("user_id",session.user.id).eq("is_published",true)).order("created_at",{ascending:false}).limit(50)
     ]);
-    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes].find(x=>x.error);
+    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes,travelDocsRes].find(x=>x.error);
     if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
     customerVouchers=voucherRes.data||[];
+    const travelDocs=await Promise.all((travelDocsRes.data||[]).map(async d=>{
+      const {data,error}=await client.storage.from("meeqan-private-documents").createSignedUrl(d.storage_path,300);
+      return '<div class="portal-row"><span><strong>'+escapeHtml(d.title)+'</strong><small>'+escapeHtml(d.document_type.replaceAll("_"," "))+' · '+escapeHtml(d.file_name)+'</small></span><span>'+(error?'<span class="portal-pill">Unavailable</span>':'<a class="portal-link" target="_blank" rel="noopener" href="'+escapeHtml(data.signedUrl)+'">Open / Download</a>')+'</span></div>';
+    }));
+    $("travel-document-list").innerHTML=travelDocs.length?travelDocs.join(""):'<div class="portal-empty">Your approved travel documents will appear here when Meeqan uploads them.</div>';
+
     const proofRows=paymentProofRes.data||[];
     $("payment-proof-list").innerHTML=proofRows.length?proofRows.map(x=>'<div class="portal-row"><span><strong>'+escapeHtml(Number(x.amount||0).toLocaleString())+' '+escapeHtml(x.currency)+'</strong><small>'+escapeHtml(x.payment_date)+' · '+escapeHtml(x.payment_method)+' · '+escapeHtml(x.reference_number||"No reference")+(x.admin_note?" · Meeqan: "+escapeHtml(x.admin_note):"")+'</small></span><span class="portal-pill">'+escapeHtml(x.status)+'</span></div>').join(""):'<div class="portal-empty">No payment proofs submitted yet.</div>';
 
