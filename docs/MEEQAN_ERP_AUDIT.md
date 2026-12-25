@@ -42,18 +42,19 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 
 ### Quality checks
 - JavaScript syntax checks passed for the CRM script, customer portal script, and finance config scripts.
+- Feature CI run #395 passed registry, cache-version, public-CMS asset and local HTML reference checks; run #396 also passed after the approved voucher migration was recorded.
 - RLS verification confirms 25/25 public tables have RLS, zero anonymous SELECT policies, and no Staff policies on the finance tables.
 - Browser end-to-end testing is still required.
 
 ## Remaining work
 
 ### Customer and travel operations
-1. Browser-test registration, email verification, sign-in, password recovery, sign-out, Admin linking, and customer A vs customer B data isolation.
+1. Complete authenticated browser E2E for registration, email verification, sign-in, password recovery, sign-out, Admin linking, and customer A vs customer B data isolation. This is still unverified.
 2. Add passenger manifests, itinerary, ticket/e-ticket and PNR workflows, and supplier confirmations.
 3. Audit Storage buckets and policies before storing passport, visa, or other identity documents.
 
 ### Finance
-1. Add printable/downloadable quotation, invoice, receipt, and service voucher PDFs.
+1. Verify print/PDF/QR flows end-to-end with real authenticated sessions; add any missing printable/downloadable quotation, invoice, receipt, and service voucher PDFs.
 2. Add supplier balance reconciliation and payment allocation workflows.
 3. Add exchange-rate history and base-currency reporting; never sum different currencies without conversion.
 4. Add commissions, booking-level cost/profit, and financial reporting.
@@ -65,8 +66,10 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 4. Complete RLS negative tests, backup/restore drill, mobile/PWA, accessibility, performance, and production deployment checks.
 
 ## Branch and release safety
-- The PR is Draft and is not merged.
+- PR #5 (`reconcile/erp-main-preserved` → `main`) is Draft, mergeable, and not merged. It is 69 commits ahead / 0 behind with 121 changed files at the 2026-12-25 verification.
 - This integration branch was created directly from the latest `main`; the previous divergent branch is kept separate and must not be merged into `main`.
 - Do not deploy the feature branch directly to production while this divergence remains.
+- Production voucher lifecycle schema is applied, but the frontend workflow has not yet passed authenticated browser E2E.
+- The reconciliation branch has 34 registered CRM modules in `CRM.modules`; it also contains the separate CRM login screen. This is a module count, not a claim that every module is complete or independently tested.
 - All schema changes are additive. No existing customer, booking, or CRM records were deleted or rewritten.
 - Third-party reservations, ticket issuance, visa approvals, and payment settlement must never be represented as confirmed unless the relevant provider actually confirms them.
