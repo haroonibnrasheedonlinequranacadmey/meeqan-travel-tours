@@ -11,6 +11,11 @@ async function loadFinanceTools(role){
  ]);
  const sumBy=(rows,key)=>rows.reduce((m,x)=>{m[x[key]]=(m[x[key]]||0)+Number(x.amount||0);return m},{});
  const paymentUsed=sumBy(allocations,'payment_id'),billUsed=sumBy(supplierAllocations,'bill_transaction_id'),supplierPaymentUsed=sumBy(supplierAllocations,'payment_transaction_id');
+ const openBills=transactions.filter(x=>x.transaction_type==='bill').map(x=>({...x,open:Math.max(0,Number(x.amount)-Number(billUsed[x.id]||0))})).filter(x=>x.open>.009);
+ const openByCurrency={};openBills.forEach(x=>{openByCurrency[x.currency]=(openByCurrency[x.currency]||0)+x.open});
+ $('#supplier-total').textContent=Object.entries(openByCurrency).map(([c,n])=>money(n,c)).join(' · ')||'—';
+ $('#supplier-count').textContent=openBills.length+' supplier bills with outstanding balances; unmatched payments are not netted.';
+
  const paySel=$('#allocation-payment'),invSel=$('#allocation-invoice'),spSel=$('#supplier-payment'),billSel=$('#supplier-bill');
  const fill=(el,items,label,empty)=>{el.replaceChildren(new Option(empty,''));items.forEach(x=>el.add(new Option(label(x),x.id)))};
  const eligiblePayments=payments.filter(x=>x.status==='verified'&&!x.invoice_id&&Number(x.amount)-Number(paymentUsed[x.id]||0)>.009);
