@@ -292,6 +292,8 @@ jobs:
           listing = Path('supabase/functions/admin-list-customer-links/index.ts').read_text(encoding='utf-8')
           access = Path('supabase/functions/admin-update-pilgrim-access/index.ts').read_text(encoding='utf-8')
           activation = Path('supabase/functions/activate-pilgrim-portal/index.ts').read_text(encoding='utf-8')
+          active_guard = Path('supabase/migrations/20261226233000_enforce_active_pilgrim_booking_and_expiry.sql').read_text(encoding='utf-8')
+          exact_booking = Path('supabase/migrations/20261226234500_require_exact_booking_for_all_pilgrim_reads.sql').read_text(encoding='utf-8')
           scoped = Path('supabase/migrations/20261226190000_scope_pilgrim_portal_to_assigned_booking.sql').read_text(encoding='utf-8')
           proof = Path('supabase/migrations/20261226200000_pilgrim_payment_proof_submissions.sql').read_text(encoding='utf-8')
           booking_fk = Path('supabase/migrations/20261226201500_customer_portal_booking_fk.sql').read_text(encoding='utf-8')
@@ -329,6 +331,17 @@ jobs:
           for item in ['!uuid.test(bookingId)','expiry.toISOString()','booking.customer_id !== customerId']:
               if item not in link_fn:
                   raise SystemExit('Manual link booking/expiry validation missing: ' + item)
+          for item in ['booking_id','!link.expires_at','!link.booking_id']:
+              if item not in activation:
+                  raise SystemExit('Portal activation must require assigned booking and expiry: ' + item)
+          for item in ["new.status='active'",'new.booking_id is null','new.expires_at is null','enforce_active_pilgrim_booking']:
+              if item not in active_guard:
+                  raise SystemExit('Database active-account guard missing: ' + item)
+          for item in ['ca.booking_id=bookings.id','ca.booking_id=flight_requests.booking_id','ca.booking_id=invoices.booking_id','ca.booking_id=payments.booking_id','ca.booking_id=quotations.booking_id','ca.booking_id=transport_requests.booking_id','ca.booking_id=visa_cases.booking_id','ca.booking_id=vouchers.booking_id']:
+              if item not in exact_booking:
+                  raise SystemExit('Exact booking isolation policy missing: ' + item)
+          if '(ca.booking_id IS NULL) OR' in scoped:
+              raise SystemExit('Legacy NULL booking wildcard must not remain in portal RLS')
           if 'link.status!=="active"' not in activation:
               raise SystemExit('Portal activation must reject non-active accounts')
           for item in ['ca.booking_id=bookings.id','ca.booking_id=vouchers.booking_id','ca.booking_id=invoices.booking_id','ca.booking_id=payments.booking_id']:
