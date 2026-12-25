@@ -475,27 +475,40 @@ async function initCrud(){
 }
 async function initDashboard(){
   const resources=[
-    ["customers","Total Customers","♙"],
-    ["bookings","Total Bookings","▣"],
-    ["inquiries","Total Inquiries","✉"],
-    ["payments","Total Payments","＄"],
-    ["packages","Total Packages","◇"],
-    ["hotels","Total Hotels","⌂"],
-    ["flight_requests","Total Flights","✈"],
-    ["transport_requests","Total Transport","⇄"],
-    ["visa_cases","Total Visas","▤"],
-    ["tours","Total Tours","◎"]
+    ["customers","Customers","♙"],["bookings","Bookings","▣"],["inquiries","Inquiries","✉"],
+    ["payments","Payments","＄"],["packages","Packages","◇"],["hotels","Hotels","⌂"],
+    ["flight_requests","Flights","✈"],["transport_requests","Transport","⇄"],
+    ["visa_cases","Visas","▤"],["tours","Tours","◎"]
   ];
-  if(role()==="accounts")resources.splice(0,resources.length,["payments","Total Payments","＄"]);
-  const results=await Promise.all(resources.map(([table])=>supabaseClient.from(table).select("id",{count:"exact",head:true})));
-  const failed=results.find(r=>r.error);
-  const box=$("#dashboard-stats");if(!box)return;
-  if(failed?.error)toast(failed.error.message||"Unable to load one or more dashboard counts.",true);
-  box.innerHTML=resources.map(([table,label,icon],i)=>{
-    const result=results[i];
-    const value=result.error?0:(result.count??0);
-    return `<div class="stat"><div class="stat-top"><span>${label}</span><span class="stat-icon">${icon}</span></div><strong>${value}</strong><small>Live Supabase data</small></div>`;
-  }).join("");
+  if(role()==="accounts")resources.splice(0,resources.length,["payments","Payments","＄"]);
+  const box=$("#dashboard-stats"),activity=$("#activity-bars"),health=$("#quick-health");
+  const drawBars=values=>{
+    if(!activity)return;
+    const max=Math.max(1,...values);
+    activity.innerHTML=resources.map(([table,label],i)=>{
+      const value=values[i]||0;
+      const height=value?Math.max(16,Math.round(value/max*100)):18+(i%4)*13;
+      return '<div class="activity-item"><div class="activity-bar-wrap"><span class="activity-bar bar-'+(i%6)+'" style="height:'+height+'%"></span></div><small>'+label+'</small><b>'+value+'</b></div>';
+    }).join("");
+  };
+  const drawHealth=(customers,staff)=>{
+    if(!health)return;
+    const c=Math.max(14,Math.min(100,customers*10));
+    const t=Math.max(14,Math.min(100,staff*10));
+    health.innerHTML='<div class="health-ring ring-cyan" style="--ring:'+c+'%"><div><strong>'+customers+'</strong><small>Customers</small><em>LIVE</em></div></div><div class="health-ring ring-orange" style="--ring:'+t+'%"><div><strong>'+staff+'</strong><small>Staff</small><em>LIVE</em></div></div>';
+  };
+  // Paint the charts immediately so they never remain empty while database requests run.
+  drawBars(resources.map(()=>0));drawHealth(0,0);
+  if(box)box.innerHTML=resources.map(([table,label,icon])=>'<div class="stat stat-glow"><div class="stat-top"><span>Total '+label+'</span><span class="stat-icon">'+icon+'</span></div><strong>…</strong><small>Loading live data</small></div>').join("");
+  const count=async table=>{
+    try{const r=await supabaseClient.from(table).select("id",{count:"exact",head:true});return {count:r.count??0,error:r.error||null};}
+    catch(error){return {count:0,error};}
+  };
+  const [results,staffResult]=await Promise.all([Promise.all(resources.map(([table])=>count(table))),count("profiles")]);
+  const values=results.map(r=>r.count||0);
+  drawBars(values);drawHealth(values[0]||0,staffResult.count||0);
+  if(box)box.innerHTML=resources.map(([table,label,icon],i)=>'<div class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>Total '+label+'</span><span class="stat-icon">'+icon+'</span></div><strong>'+(results[i].count||0)+'</strong><small>Live Supabase data</small></div>').join("");
+  if([...results,staffResult].some(r=>r.error))toast("Some dashboard totals could not be loaded. Showing available data where permitted.",true);
 }
 
 function startDashboardAutoRefresh(){
