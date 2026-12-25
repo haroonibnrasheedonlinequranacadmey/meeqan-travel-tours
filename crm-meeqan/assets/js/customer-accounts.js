@@ -56,7 +56,7 @@
     if(!["application/pdf","image/jpeg","image/png","image/webp"].includes(file.type)){message.textContent="Upload a PDF, JPG, PNG or WebP file.";return;}
     if(file.size>10*1024*1024){message.textContent="File must be smaller than 10 MB.";return;}
     const {data:{session}}=await client.auth.getSession();if(!session){message.textContent="Admin session expired. Sign in again.";return;}
-    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=userId+"/travel-documents/"+Date.now()+"-"+safe;
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),visibility=$("travel-doc-publish").checked?"published":"admin-only",path=userId+"/"+bookingId+"/"+visibility+"/"+Date.now()+"-"+safe;
     $("travel-doc-upload").disabled=true;message.textContent="Uploading private document…";
     const {error:uploadError}=await client.storage.from("meeqan-private-documents").upload(path,file,{upsert:false,contentType:file.type});
     if(uploadError){message.textContent="Upload failed: "+uploadError.message;$("travel-doc-upload").disabled=false;return;}
