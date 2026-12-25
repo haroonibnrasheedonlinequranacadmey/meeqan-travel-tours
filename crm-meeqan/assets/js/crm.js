@@ -4,7 +4,7 @@ const supabaseClient = window.meeqanSupabase;
 const CRM = {
   modules: [
     ["overview","Dashboard Overview"],["notifications","Notifications"],["customers","Customers"],
-    ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
+    ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["travel-operations","Travel Operations"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
     ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
     ["suppliers","Suppliers"],["vouchers","Voucher Management"],["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
@@ -89,7 +89,7 @@ function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
   if(role()==="staff")return !["staff","customer-accounts","payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports"].includes(page);
-  if(role()==="accounts")return ["dashboard","overview","payments","vouchers","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","vouchers","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports","travel-operations"].includes(page);
   return false;
 }
 function canWrite(page){
