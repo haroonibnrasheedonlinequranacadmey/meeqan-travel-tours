@@ -28,6 +28,42 @@
     $("invite-button").disabled=!unlinkedCustomers.length;
     setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
   }
+
+  async function loadTravelDocuments(){
+    const [docs,customers]=await Promise.all([
+      client.from("pilgrim_travel_documents").select("id,customer_id,user_id,booking_id,document_type,title,description,storage_path,file_name,is_published,created_at").order("created_at",{ascending:false}).limit(150),
+      client.from("customers").select("id,full_name,email")
+    ]);
+    if(docs.error||customers.error){$("travel-doc-rows").innerHTML='<tr><td colspan="6" class="empty">Unable to load travel documents.</td></tr>';return;}
+    const byId=new Map((customers.data||[]).map(x=>[x.id,x]));
+    const rows=await Promise.all((docs.data||[]).map(async d=>{
+      const {data,error}=await client.storage.from("meeqan-private-documents").createSignedUrl(d.storage_path,300);
+      const c=byId.get(d.customer_id)||{};
+      const booking=customerBookings.find(x=>x.id===d.booking_id);
+      return '<tr><td>'+esc(c.full_name||c.email||"Customer")+'</td><td>'+esc(d.title)+'<small>'+esc(d.file_name)+'</small></td><td>'+esc(d.document_type)+'</td><td>'+esc(booking?.booking_number||"Booking")+'</td><td>'+esc(d.is_published?"Published":"Admin only")+'</td><td>'+(error?"Unavailable":'<a target="_blank" rel="noopener" href="'+esc(data.signedUrl)+'">Open file</a>')+'</td></tr>';
+    }));
+    $("travel-doc-rows").innerHTML=rows.length?rows.join(""):'<tr><td colspan="6" class="empty">No travel documents uploaded yet.</td></tr>';
+  }
+  $("travel-doc-user").addEventListener("change",()=>{
+    const account=linkedAccounts.find(x=>x.user_id===$("travel-doc-user").value);
+    const options=customerBookings.filter(b=>b.customer_id===account?.customer_id);
+    $("travel-doc-booking").innerHTML='<option value="">Select booking</option>'+options.map(b=>'<option value="'+esc(b.id)+'" '+(b.id===account?.booking_id?'selected':'')+'>'+esc(b.booking_number||"Booking")+(b.travel_date?" · "+esc(b.travel_date):"")+'</option>').join("");
+  });
+  $("travel-doc-upload").addEventListener("click",async()=>{
+    const userId=$("travel-doc-user").value,bookingId=$("travel-doc-booking").value,file=$("travel-doc-file").files[0],title=$("travel-doc-title").value.trim(),message=$("travel-doc-message");
+    const account=linkedAccounts.find(x=>x.user_id===userId);
+    if(!account||!bookingId||!file||title.length<2){message.textContent="Select a pilgrim, booking, document file and title.";return;}
+    if(!["application/pdf","image/jpeg","image/png","image/webp"].includes(file.type)){message.textContent="Upload a PDF, JPG, PNG or WebP file.";return;}
+    if(file.size>10*1024*1024){message.textContent="File must be smaller than 10 MB.";return;}
+    const {data:{session}}=await client.auth.getSession();if(!session){message.textContent="Admin session expired. Sign in again.";return;}
+    const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_"),path=userId+"/travel-documents/"+Date.now()+"-"+safe;
+    $("travel-doc-upload").disabled=true;message.textContent="Uploading private document…";
+    const {error:uploadError}=await client.storage.from("meeqan-private-documents").upload(path,file,{upsert:false,contentType:file.type});
+    if(uploadError){message.textContent="Upload failed: "+uploadError.message;$("travel-doc-upload").disabled=false;return;}
+    const {error}=await client.from("pilgrim_travel_documents").insert({customer_id:account.customer_id,user_id:userId,booking_id:bookingId,document_type:$("travel-doc-type").value,title,description:$("travel-doc-description").value.trim()||null,storage_path:path,file_name:file.name,mime_type:file.type,file_size:file.size,is_published:$("travel-doc-publish").checked,created_by:session.user.id});
+    if(error){await client.storage.from("meeqan-private-documents").remove([path]);message.textContent="Document record could not be saved: "+error.message;$("travel-doc-upload").disabled=false;return;}
+    $("travel-doc-file").value="";$("travel-doc-title").value="";$("travel-doc-description").value="";message.textContent="Travel document uploaded successfully.";toast("Travel document saved.");$("travel-doc-upload").disabled=false;await loadTravelDocuments();
+  });
   async function loadPilgrimReviews(){
     const [subs,customers,paymentProofs]=await Promise.all([
       client.from("pilgrim_submissions").select("id,customer_id,user_id,full_name,passport_number,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").order("created_at",{ascending:false}).limit(100),
@@ -82,6 +118,7 @@
     if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
     draw(data);
     await loadPilgrimReviews();
+    await loadTravelDocuments();
   }
   $("invite-customer").addEventListener("change",()=>{
     const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
