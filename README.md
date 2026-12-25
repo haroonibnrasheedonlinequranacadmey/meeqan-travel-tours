@@ -13,7 +13,7 @@ The marketing website is a static GitHub Pages site. Main pages include Home, Ab
 - Protected CRM pages require a valid Supabase session and an active row in `public.profiles`.
 - Public self-registration is not exposed in the UI. Any Auth user created outside the Admin invitation flow receives an Inactive `staff` profile; only the Admin-only invitation function activates an invited account.
 - Roles in the existing database are `admin`, `staff`, and `accounts`. The existing owner profile is `admin`.
-- All 15 public tables have Row Level Security enabled. Database policies remain the final access-control boundary.
+- All 16 public tables have Row Level Security enabled. Database policies remain the final access-control boundary.
 
 ## Existing Supabase connection
 The CRM uses the existing Supabase project `jrzxymykwcelpxxkbwlz` (Meeqan Travel & Tours). Browser code uses only the publishable key. Never place a Supabase secret/service-role key in frontend code.
