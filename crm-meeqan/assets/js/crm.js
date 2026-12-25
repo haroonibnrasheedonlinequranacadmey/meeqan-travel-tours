@@ -249,7 +249,7 @@ async function openForm(row={}){
         return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}><option value="">— Not linked —</option>${opts.map(o=>`<option value="${esc(o.value)}" ${String(val)===String(o.value)?"selected":""}>${esc(o.label)}</option>`).join("")}</select></div>`;
       }
       if(f.type==="textarea")return `<div class="field full"><label for="f-${f.key}">${esc(f.label)}</label><textarea id="f-${f.key}" name="${f.key}" rows="3">${esc(val)}</textarea></div>`;
-      return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.readonly?"readonly":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>;
+      return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.readonly?"readonly":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>`;
     }));
     fields.innerHTML=parts.join("");
     modal.classList.add("open");modal.setAttribute("aria-hidden","false");
