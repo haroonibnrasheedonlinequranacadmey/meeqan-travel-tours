@@ -55,7 +55,7 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 ### Quality checks
 - JavaScript syntax checks passed for all project JavaScript files in CI after the package calculator and KSA report additions.
 - Feature CI run #395 passed registry, cache-version, public-CMS asset and local HTML reference checks; run #396 passed after the approved voucher migration was recorded.
-- Latest reconciliation CI run #51819332441 passed JavaScript syntax, CRM module registry, package calculator live-source/read-only checks, six KSA report/filter/read-only checks, KSA print action, public CMS cache version and local HTML asset references. The subsequent profile-settings CI run is being rerun after correcting a test assertion to match the actual Supabase client variable.
+- Latest reconciliation CI run #51819582074 passed JavaScript syntax, CRM module registry, package calculator live-source/read-only checks, six KSA report/filter/read-only checks, KSA print action, profile/password safeguards, public CMS cache version and local HTML asset references.
 - RLS verification confirms 25/25 public tables have RLS, zero anonymous SELECT policies, and no Staff policies on the finance tables.
 - Browser end-to-end testing is still required.
 
