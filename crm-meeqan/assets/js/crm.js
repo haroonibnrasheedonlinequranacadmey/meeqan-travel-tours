@@ -89,7 +89,7 @@ function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
   if(role()==="staff")return !["staff","customer-accounts","payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports"].includes(page);
-  if(role()==="accounts")return ["dashboard","overview","operations-reports","payments","vouchers","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports","ticketing"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","vouchers","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","ticketing"].includes(page);
   return false;
 }
 function canWrite(page){
