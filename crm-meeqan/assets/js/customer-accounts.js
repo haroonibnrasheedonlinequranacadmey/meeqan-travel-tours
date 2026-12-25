@@ -25,6 +25,33 @@
     $("invite-button").disabled=!unlinkedCustomers.length;
     setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
   }
+  async function loadPilgrimReviews(){
+    const [subs,customers]=await Promise.all([
+      client.from("pilgrim_submissions").select("id,customer_id,user_id,full_name,passport_number,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").order("created_at",{ascending:false}).limit(100),
+      client.from("customers").select("id,full_name,email")
+    ]);
+    if(subs.error||customers.error){$("pilgrim-review-rows").innerHTML='<tr><td colspan="7" class="empty">Unable to load pilgrim submissions.</td></tr>';return;}
+    const byId=new Map((customers.data||[]).map(c=>[c.id,c]));
+    const rows=await Promise.all((subs.data||[]).map(async s=>{
+      const docs=await Promise.all((s.document_paths||[]).map(async d=>{
+        const {data,error}=await client.storage.from("meeqan-private-documents").createSignedUrl(d.path,300);
+        return error?"":'<a target="_blank" rel="noopener" href="'+esc(data.signedUrl)+'">'+esc(d.name||"View document")+'</a>';
+      }));
+      const c=byId.get(s.customer_id)||{};
+      const family=(s.family_members||[]).map(x=>x.full_name).filter(Boolean).join(", ");
+      return '<tr><td>'+esc(c.full_name||c.email||"Customer")+'</td><td>'+esc(s.full_name||"—")+'</td><td>'+esc(s.passport_number||"—")+'<small>'+esc(s.passport_expiry_date||"")+'</small></td><td>'+esc(family||"No family listed")+'</td><td>'+esc(s.status)+'</td><td>'+docs.filter(Boolean).join(" · ")+'</td><td><select data-review-status="'+esc(s.id)+'"><option value="" selected disabled>Choose review</option><option value="approved">Approve details</option><option value="correction_requested">Request correction</option><option value="rejected">Reject</option></select><input data-review-note="'+esc(s.id)+'" maxlength="500" placeholder="Note for customer" value="'+esc(s.admin_note||"")+'"><button class="btn" type="button" data-review-save="'+esc(s.id)+'">Save review</button></td></tr>';
+    }));
+    $("pilgrim-review-rows").innerHTML=rows.length?rows.join(""):'<tr><td colspan="7" class="empty">No pilgrim details have been submitted yet.</td></tr>';
+  }
+  $("pilgrim-review-rows").addEventListener("click",async e=>{
+    const button=e.target.closest("[data-review-save]");if(!button)return;
+    const id=button.dataset.reviewSave,status=$("pilgrim-review-rows").querySelector('[data-review-status="'+id+'"]').value,note=$("pilgrim-review-rows").querySelector('[data-review-note="'+id+'"]').value.trim();
+    if(!status){toast("Choose an approval, correction or rejection action.",true);return;}
+    const {data:{session}}=await client.auth.getSession();button.disabled=true;
+    const {error}=await client.from("pilgrim_submissions").update({status,admin_note:note,reviewed_by:session.user.id,reviewed_at:new Date().toISOString()}).eq("id",id);
+    if(error){toast("Review could not be saved: "+error.message,true);button.disabled=false;return;}
+    toast("Pilgrim details review saved.");await loadPilgrimReviews();
+  });
   async function load() {
     const {data:{session},error:sessionError}=await client.auth.getSession();
     if(sessionError||!session){location.replace("crm-login.html");return;}
@@ -33,7 +60,7 @@
     $("admin-name").textContent=profile.full_name||session.user.email||"CRM Admin";
     const {data,error}=await client.functions.invoke("admin-list-customer-links",{body:{}});
     if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
-    draw(data);
+    draw(data);\n    await loadPilgrimReviews();
   }
   $("invite-customer").addEventListener("change",()=>{
     const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
