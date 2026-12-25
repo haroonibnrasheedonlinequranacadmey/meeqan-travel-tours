@@ -214,7 +214,7 @@ async function openForm(row={}){
   const modal=$("#record-modal"); if(!modal)return;
   const page=document.body.dataset.page;
   let supplierOptions=[];
-  if(page==="supplier-transactions"){
+  if(page==="supplier-transactions" || page==="expenses"){
     const {data,error}=await supabaseClient.from("suppliers").select("id,supplier_code,name,status").order("name");
     if(error){toast(error.message||"Unable to load registered suppliers.",true);return}
     supplierOptions=(data||[]).filter(s=>row.id||String(s.status||"").toLowerCase()==="active");
@@ -231,7 +231,7 @@ async function openForm(row={}){
     if(f.type==="supplier"){
       const hasCurrent=supplierOptions.some(s=>s.id===val);
       const currentOption=val&&!hasCurrent?`<option value="${esc(val)}" selected disabled>Current supplier unavailable</option>`:"";
-      return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" required><option value="">Choose a registered supplier</option>${currentOption}${supplierOptions.map(s=>{const label=[s.name,s.supplier_code].filter(Boolean).join(" · ")+(String(s.status||"").toLowerCase()==="inactive"?" (Inactive)":"");return `<option value="${esc(s.id)}" ${s.id===val?"selected":""}>${esc(label)}</option>`}).join("")}</select></div>`;
+      return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}><option value="">Choose a registered supplier</option>${currentOption}${supplierOptions.map(s=>{const label=[s.name,s.supplier_code].filter(Boolean).join(" · ")+(String(s.status||"").toLowerCase()==="inactive"?" (Inactive)":"");return `<option value="${esc(s.id)}" ${s.id===val?"selected":""}>${esc(label)}</option>`}).join("")}</select></div>`;
     }
     if(f.type==="select")return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}>${f.options.map(o=>`<option value="${esc(o)}" ${String(val||f.options[0])===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
     if(f.type==="textarea")return `<div class="field full"><label for="f-${f.key}">${esc(f.label)}</label><textarea id="f-${f.key}" name="${f.key}" rows="3">${esc(val)}</textarea></div>`;
@@ -284,7 +284,7 @@ async function initCrud(){
     const id=$("#record-id").value; const ui={};
     const formFields=page==="staff" ? (id ? PAGE_CONFIG.fields.filter(f=>f.key!=="email") : PAGE_CONFIG.fields.filter(f=>f.key!=="status")) : PAGE_CONFIG.fields;
     formFields.forEach(f=>{const el=$(`[name="${f.key}"]`,e.currentTarget);ui[f.key]=el?el.value.trim():""});
-    if(page==="supplier-transactions" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ui.supplier||"")){
+    if(["supplier-transactions","expenses"].includes(page) && ui.supplier && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ui.supplier||"")){
       toast("Choose a registered supplier from the list. A supplier code or number is not a valid Supplier ID.",true);return;
     }
     if(page==="staff" && !id){
