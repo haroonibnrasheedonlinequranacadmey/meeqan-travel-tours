@@ -86,3 +86,34 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 - The reconciliation branch has 34 registered CRM modules in `CRM.modules`; it also contains the separate CRM login screen. This is a module count, not a claim that every module is complete or independently tested.
 - All schema changes are additive. No existing customer, booking, or CRM records were deleted or rewritten.
 - Third-party reservations, ticket issuance, visa approvals, and payment settlement must never be represented as confirmed unless the relevant provider actually confirms them.
+
+
+## Production release follow-up — 2026-12-25
+
+This section supersedes earlier branch/PR status statements above.
+
+- PR #5 was merged into `main` as commit `a4744f6f9b0f262f4b75dc687a66a6bdf0e05b3e`. GitHub Pages deployment for that release completed successfully.
+- The live public website, CRM login page and Finance Workspace were fetched successfully from the GitHub Pages origin after the merge.
+- Finance Workspace was added to the CRM module registry. It reads existing invoices, payments, expenses and supplier transaction records using the current authenticated Supabase client. Monetary amounts are displayed by currency; supplier figures are gross recorded movement, not a reconciled balance. Only expenses with status `paid` are included in the paid-expense summary.
+- CI now also runs on pushes to `main`. Latest full CI run #51820907116 passed all JavaScript syntax checks, all 35 registered CRM page checks, package calculator, six KSA report modes, profile/password safeguards, Finance Workspace safeguards, multi-passenger voucher assignment safeguards, public CMS cache version and local asset references.
+- Travel Operations now supports selecting and assigning multiple passengers to a voucher in one database insert. The UI rejects duplicates, passengers outside the voucher-linked booking, and selections above the voucher's guest_count. This is client-side validation plus a single atomic PostgREST insert; it is not a substitute for a server-side concurrency-safe capacity RPC.
+- Production Supabase project remains `jrzxymykwcelpxxkbwlz`; no replacement project was created and no existing records were intentionally rewritten or deleted.
+
+### Remaining verified limitations
+
+1. Authenticated browser E2E across Admin, Staff and Accounts roles remains outstanding; TinyFish browser automation was not run because the connected wallet had a negative balance.
+2. No Supabase Storage buckets currently exist. My Logo upload and passport/visa document storage are not active.
+3. Supabase Auth Leaked Password Protection remains disabled; the available project connection does not expose Auth dashboard configuration mutation.
+4. Profile address/mobile/phone columns and password-history enforcement are not present.
+5. Multi-passenger voucher assignment has client-side guest-capacity validation but needs a server-side transactional RPC/trigger before it can be treated as concurrency-safe.
+6. KSA transfer-city/airport classification remains disabled because the current transport schema has no verified category field.
+7. The public Website CMS currently has no Published records, so no new CMS hero content is expected on the public site.
+8. Supplier balances, payment allocation reconciliation, exchange-rate history, and base-currency reporting require additional finance work; the new Finance Workspace is an overview, not a general ledger reconciliation.
+9. Leaked-password protection, Storage bucket policies, and real authenticated browser tests must be completed before describing the ERP as fully security-verified.
+
+### Current deployment
+
+- Public site: https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/
+- CRM login: https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/crm-meeqan/crm-login.html
+- Finance Workspace: https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/crm-meeqan/finance-center.html
+- Latest successful CI: https://github.com/haroonibnrasheedonlinequranacadmey/meeqan-travel-tours/actions/runs/51820907116
