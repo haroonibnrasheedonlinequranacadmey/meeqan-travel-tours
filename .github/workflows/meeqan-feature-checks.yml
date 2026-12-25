@@ -27,6 +27,23 @@ jobs:
             echo "Checking $file"
             node --check "$file"
           done
+      - name: Verify CRM module registry pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, sys
+          root = Path('.')
+          crm = root / 'crm-meeqan'
+          source = (crm / 'assets/js/crm.js').read_text(encoding='utf-8')
+          match = re.search(r'modules:\s*\[(.*?)\n\s*\]', source, re.S)
+          if not match:
+              raise SystemExit('CRM module registry was not found')
+          ids = re.findall(r'\["([^"]+)"\s*,', match.group(1))
+          missing = [name for name in ids if not (crm / f'{name}.html').is_file()]
+          if missing:
+              raise SystemExit('Missing CRM module pages: ' + ', '.join(missing))
+          print(f'All {len(ids)} CRM module registry pages exist.')
+          PY
       - name: Verify local HTML asset references
         run: |
           python3 - <<'PY'
