@@ -352,3 +352,58 @@ body[data-page="dashboard"] .health-ring strong{color:#1c3857!important;text-sha
 
 @keyframes meeqanBarPulse{from{filter:drop-shadow(0 0 4px currentColor) drop-shadow(0 0 9px currentColor)}to{filter:drop-shadow(0 0 8px currentColor) drop-shadow(0 0 17px currentColor) drop-shadow(0 0 25px currentColor)}}
 @keyframes meeqanRingPulse{from{filter:brightness(1);transform:scale(1)}to{filter:brightness(1.12);transform:scale(1.025)}}
+
+
+/* Global readability repair — keep dark shell, enforce high contrast on light surfaces */
+:root{
+  --ink:#172b3e;
+  --muted:#5b6d7e;
+  --line:#dce5ed;
+}
+.stat,.panel,.modal,.login-card,.table-wrap,
+.crm-card,.dashboard-card,.report-card,.widget-card,
+.settings-card,.form-card,.content-card{
+  color:#172b3e!important;
+}
+.stat :is(h1,h2,h3,h4,strong,b,label,span),
+.panel :is(h1,h2,h3,h4,strong,b,label),
+.modal :is(h1,h2,h3,h4,strong,b,label),
+.login-card :is(h1,h2,h3,h4,strong,b,label){
+  color:inherit;
+}
+.stat .stat-top,.stat small,.panel .muted,.panel small,
+.modal .muted,.login-card p,.field label{
+  color:#526579!important;
+}
+.panel h1,.panel h2,.panel h3,.panel h4,
+.stat strong,.modal h1,.modal h2,.modal h3,.login-card h1{
+  color:#142b40!important;
+}
+.table-wrap table,.table-wrap tbody,.table-wrap tr,.table-wrap td,
+table tbody,table tbody tr,table tbody td{
+  color:#26394b!important;
+}
+table th{
+  color:#40566b!important;
+  background:#edf2f7!important;
+}
+tbody tr:hover{background:#f1f7fc!important}
+.field label{color:#334b61!important}
+.field input,.field select,.field textarea,
+.toolbar input,.toolbar select{
+  color:#172b3e!important;
+  background:#fff!important;
+  border-color:#cbd8e3!important;
+}
+.field input::placeholder,.field textarea::placeholder,
+.toolbar input::placeholder{color:#718397!important;opacity:1}
+.btn:not(.primary):not(.danger),.icon-btn{
+  color:#20384e!important;
+}
+.status{font-weight:800}
+.notice,.notice.info{color:#29465e}
+.stat .stat-icon{color:#1769aa}
+@media (prefers-contrast:more){
+  .stat,.panel,.modal,.login-card{border-color:#8a9bab!important}
+  .muted,.stat small,.panel small{color:#3f5265!important}
+}
