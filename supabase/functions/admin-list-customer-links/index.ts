@@ -41,6 +41,10 @@ Deno.serve(async (req: Request) => {
     if (!data.users || data.users.length < 1000) break;
   }
 
+  const expiryNow = new Date().toISOString();
+  const { error: expiryError } = await admin.from("customer_accounts").update({ status: "expired", updated_at: expiryNow }).in("status", ["active", "invited"]).not("expires_at", "is", null).lte("expires_at", expiryNow);
+  if (expiryError) return json({ error: "Unable to update expired pilgrim access." }, 500);
+
   const { data: links, error: linksError } = await admin.from("customer_accounts")
     .select("user_id,customer_id,created_at,status,expires_at,booking_id");
   if (linksError) return json({ error: "Unable to load customer account links." }, 500);
@@ -60,7 +64,7 @@ Deno.serve(async (req: Request) => {
     email_confirmed: !!u.email_confirmed_at, created_at: u.created_at,
   }));
   const customerById = new Map((customers || []).map(c => [c.id, c]));
-  const userById = new Map(portalUsers.map(u => [u.id, u]));
+  const userById = new Map(users.map(u => [u.id, u]));
   const linked = (links || []).map(link => ({
     user_id: link.user_id, customer_id: link.customer_id, created_at: link.created_at, status: link.status, expires_at: link.expires_at, booking_id: link.booking_id,
     booking: (bookings || []).find(b => b.id === link.booking_id) || null,
