@@ -1,76 +1,72 @@
-# Meeqan Travel & Tours — Baseline Audit
+# Meeqan Travel & Tours — Audit and Delivery Plan
 Date: 2026-12-25
-Target: existing repository, `main`, and existing Supabase project `jrzxymykwcelpxxkbwlz`.
-Working branch: `feature/meeqan-advanced-erp`.
+Repository: `haroonibnrasheedonlinequranacadmey/meeqan-travel-tours`
+Working branch: `feature/meeqan-advanced-erp`
+Supabase: existing Meeqan project `jrzxymykwcelpxxkbwlz` only.
 
 ## Executive summary
-The current project is a functioning single-agency static website + Supabase-backed staff CRM foundation. It is not yet a full travel ERP or customer self-service portal. Preserve the current website, login, staff workflow, data, and visual identity while extending it incrementally.
+The current project is a single-agency website and Supabase-backed CRM. The work in this branch adds a customer portal foundation and finance operations without replacing the existing website, staff CRM, or database. The feature branch is not deployed to the public GitHub Pages site and must be reconciled with the latest `main` before merge.
 
-## Verified baseline
+## Verified database baseline
 - Supabase project is ACTIVE_HEALTHY, PostgreSQL 17.11, region ap-southeast-1.
-- 25 public tables; all 25 have Row Level Security enabled after the Customer Portal foundation migration.
-- 95 public RLS policies are present; the existing role model is admin, staff, accounts, with customer-owned read-only policies added for the portal.
-- Existing Edge Function: invite-crm-staff (ACTIVE, JWT verification enabled).
-- Existing migrations include profile signup hardening, split admin/profile policies, inactive default for new profiles, audit/event notifications, FK indexes, and profile protection.
-- Current database records at the baseline check: 1 auth user/profile, 3 customers, 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website content row. Payments, quotations, invoices, expenses, suppliers, supplier transactions, visa cases, tours, transport requests, tasks, notifications, and audit log currently have no records.
-- The database now also contains a `vouchers` table for service voucher issuance and verification; the feature-branch CRM voucher UI still needs reconciliation with the latest main branch changes.\n- The database already contains an accounting foundation: quotations, quotation_items, invoices, invoice_items, expenses, suppliers, and supplier_transactions. These are not yet exposed as complete admin CRM modules in the inspected frontend.
-- Existing CRM modules: dashboard, notifications, customers, inquiries/leads, bookings, packages, hotels, flights, transport, visa cases, tours, payments/invoices, staff, reports, website content, settings.
-- Existing app uses Supabase Auth and a browser publishable key; no service-role key was found in the inspected frontend config.
-- README confirms no live airline inventory, hotel availability, visa provider, or payment gateway integration. Public forms currently guide visitors to contact the business rather than creating third-party confirmed reservations.
-- Supabase advisor: leaked-password protection is disabled (security warning). 23 unused indexes are informational findings; do not remove them without workload evidence.
+- 25 public tables; all 25 have Row Level Security enabled.
+- 95 public RLS policies.
+- One anonymous INSERT policy is intentionally retained for the public website inquiry form; there are zero anonymous SELECT policies.
+- Finance tables (quotations, quotation items, invoices, invoice items, expenses, suppliers, supplier transactions and payments) are restricted to Admin and Accounts roles. Staff has no finance-table access.
+- Accounts receives read-only access to customer and booking records needed to link financial transactions.
+- Existing Edge Function: `invite-crm-staff` (ACTIVE, JWT verification enabled).
+- Existing customer data has 3 customer rows; the current portal mapping table has 0 linked customer accounts. There are duplicate customer email addresses, so automatic email-only account linking is deliberately blocked.
+- Current operational records include 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website-content row, and 2 suppliers. The new quotation, invoice, payment, expense, and supplier-ledger workflows currently have no records.
+- A `vouchers` table has also appeared in the existing database through a newer migration. Its admin UI must be reconciled with the latest `main` branch before it is extended here.
+- The frontend uses a Supabase publishable key. No service-role key was found in the inspected browser configuration.
+- Supabase Security Advisor still reports Leaked Password Protection disabled.
 
-## Findings / work required
-1. Customer Portal foundation is now added in the feature branch and its additive database migration has been applied to the existing project. The current portal reads own customer, booking, quotation, invoice, payment, visa, flight and transport information. It still needs browser end-to-end testing, existing-customer linking workflow, invoices/flight/transport screens, and private document storage.
-2. Finance is incomplete: payment rows are empty and a proper expense, supplier payable, refund, multi-currency, reconciliation, and booking-level profit model is not present in the verified module list.
-3. Travel operations need fuller ticket/PNR/e-ticket, passenger manifest, visa document checklist, hotel/transport supplier confirmation, itinerary, and voucher workflows.
-4. Staff permissions are coarse-grained (admin/staff/accounts). Add fine-grained permissions only after documenting the current role matrix and testing RLS.
-5. Existing customer data contains three rows sharing the same non-null email address. Email-only account linking would be unsafe; the portal intentionally blocks automatic linking to those records. Build an admin-verified linking flow for existing customers.
-5. The public website does not yet create trackable CRM enquiries through a protected public endpoint.
-6. File/document storage and its bucket policies need a dedicated audit before passport/visa files are uploaded. Never make identity documents publicly readable.
-7. The CRM JS contains schema-fallback behavior that silently drops unknown payload fields; replace with explicit schema compatibility and visible errors before adding many fields.
-8. Notifications are marked read in bulk when the notification page is opened; change to per-notification read actions.
-9. Dashboard refreshes every 10 seconds; review load and prefer targeted refresh/realtime once the feature set stabilizes.
-10. Auth leaked-password protection should be enabled in Supabase Auth settings and tested with email reset/invitation delivery.
+## Implemented on the feature branch
 
-## Security baseline
-- RLS is enabled on all 25 public tables.
-- Current staff policies use the private.crm_role() helper and restrict the main CRM tables to authenticated CRM roles.
-- Customer Portal policies now grant authenticated users read-only access only to rows linked to their customer_accounts mapping. No customer write policy was added.
-- Finance data (quotations, invoices, line items, expenses, suppliers, supplier ledger) is restricted by RLS to Admin and Accounts. Accounts receives read-only customer/booking context for finance linking; Staff is excluded.
-- One anonymous INSERT policy is intentionally retained for the public website inquiry form. There are no anonymous SELECT policies.
-- Tighten broad default table grants to least privilege after confirming every current frontend and Edge Function dependency.
-- Do not place Supabase secret/service-role keys in browser code.
-- Add customer ownership checks using auth.uid() and a verified customer-account mapping. Never trust user-editable metadata for authorization.
-- Keep passport and payment details behind authenticated access and private Storage policies.
+### Customer Portal foundation
+- Separate `customer-portal.html` with registration, sign-in, password reset, and customer dashboard.
+- Trusted `customer_accounts` mapping between Auth user and customer record.
+- Customer-owned read-only RLS for their customer profile, bookings, quotations, invoices, invoice items, payments, visa cases, flight requests, and transport requests.
+- Existing customer accounts are not automatically linked by email; a staff-verified linking workflow remains to be built.
+- Private passport/visa document storage has not been enabled; bucket and storage-policy audit is still required.
 
-## Current feature-branch additions (2026-12-25)
-- `crm-meeqan/quotations.html`, `invoices.html`, `expenses.html`, `suppliers.html`, and `supplier-transactions.html` added with shared CRUD engine.
-- Finance pages use existing database tables and link customers, bookings, and suppliers through dropdown selectors.
-- Accounts role can access finance modules; Staff role cannot access finance modules; only Admin can delete records.
-- A GitHub Actions workflow was added to run Node syntax checks for CRM and portal JavaScript when the branch workflow is enabled.
+### Finance operations
+- Admin/Accounts CRM pages for payments, quotations, quotation items, invoices, invoice items, expenses, suppliers, and supplier ledger.
+- Customer, supplier, booking, quotation, and invoice dropdown selectors.
+- Multi-currency fields and database-aligned status choices.
+- Finance RLS and frontend role checks restrict these modules to Admin and Accounts; only Admin can delete finance records.
+- Database triggers calculate quotation/invoice line totals and update parent subtotal/total.
+- Payments can be allocated to invoices. Verified payments update invoice paid balance/status; refunds reverse the allocation. Currency, customer, and booking mismatches are rejected.
+- Line-item totals and payment/refund allocation were tested inside rolled-back SQL transactions, so no test rows were retained.
 
-## Delivery plan
-### Phase 0 — Audit & baseline (this document)
-Complete before production schema changes.
+### Quality checks
+- JavaScript syntax checks passed for the CRM script, customer portal script, and finance config scripts.
+- RLS verification confirms 25/25 public tables have RLS, zero anonymous SELECT policies, and no Staff policies on the finance tables.
+- Browser end-to-end testing is still required.
 
-### Phase 1 — Customer Portal foundation (foundation committed/applied)
-Customer identity mapping, customer portal login/register/reset pages, own-profile and own-booking/quotation/invoice/payment/visa/flight/transport read access are implemented on the feature branch and the additive RLS migration is applied. Remaining: end-to-end tests, secure linking for existing customers, invoices/flight/transport views, and private document access. Test customer A cannot read customer B before merge.
+## Remaining work
 
-### Phase 2 — Booking operations
-Improve booking lifecycle, passengers, itinerary, tickets/PNR, vouchers, Hajj/Umrah group handling, and service-provider confirmation.
+### Customer and travel operations
+1. Securely link existing customers to portal accounts through an Admin-controlled verification flow.
+2. Browser-test registration, email verification, sign-in, password recovery, sign-out, and customer A vs customer B data isolation.
+3. Add passenger manifests, itinerary, ticket/e-ticket and PNR workflows, supplier confirmations, and voucher UI integration.
+4. Audit Storage buckets and policies before storing passport, visa, or other identity documents.
 
-### Phase 3 — Finance ERP (first admin modules implemented)
-The feature branch now includes admin CRUD pages for quotations, invoices, expenses, suppliers and supplier ledger, with customer/supplier/booking selectors, multi-currency fields, role restrictions, and database-aligned status options. Payments were aligned to the actual payment schema. Database triggers now calculate quotation/invoice line totals and update parent subtotal/total when items change. Trigger behavior was verified with a transaction that was rolled back, leaving production records unchanged. Payment-to-invoice allocation is now implemented: verified payments update invoice paid balances/status, refunds reverse the allocation, and invoice currency/customer/booking consistency is enforced. The allocation trigger was tested in a rolled-back transaction. Remaining: receipt/PDF generation, supplier balance reconciliation, exchange-rate history, commissions, and booking-level profit reporting.
+### Finance
+1. Add printable/downloadable quotation, invoice, receipt, and service voucher PDFs.
+2. Add supplier balance reconciliation and payment allocation workflows.
+3. Add exchange-rate history and base-currency reporting; never sum different currencies without conversion.
+4. Add commissions, booking-level cost/profit, and financial reporting.
 
-### Phase 4 — Staff operations & automation
-Fine-grained roles/permissions, task assignment, reminders, WhatsApp/email integration, notifications, audit trail and reporting. Finance pages are restricted in the frontend to Admin and Accounts roles; staff navigation is hidden for these modules. Database RLS remains the enforcement boundary.
+### Staff, automation, and production
+1. Document and test a fine-grained role/permission matrix.
+2. Add task assignment, reminders, WhatsApp/email notifications, and per-notification read actions.
+3. Enable Leaked Password Protection in Supabase Auth and verify email redirect/SMTP settings.
+4. Complete RLS negative tests, backup/restore drill, mobile/PWA, accessibility, performance, and production deployment checks.
 
-### Phase 5 — Production readiness
-Backup/restore drill, auth/email testing, RLS negative tests, mobile/PWA, accessibility, performance and deployment verification.
-
-## Safety rules
-- Keep the existing Supabase project and repository.
-- Do not delete, truncate, rename, or bulk rewrite existing records.
-- All schema changes must be additive and documented in migrations.
-- Work on the feature branch first; merge to main only after tests.
-- Third-party bookings, prices, ticket issuance, visa approvals, and payments must never be represented as live/confirmed unless the provider actually confirms them.
+## Branch and release safety
+- The PR is Draft and is not merged.
+- The feature branch has diverged from the current `main` branch and is behind it; reconcile/rebase and review conflicts before merging.
+- Do not deploy the feature branch directly to production while this divergence remains.
+- All schema changes are additive. No existing customer, booking, or CRM records were deleted or rewritten.
+- Third-party reservations, ticket issuance, visa approvals, and payment settlement must never be represented as confirmed unless the relevant provider actually confirms them.
