@@ -11,7 +11,7 @@ The marketing website is a static GitHub Pages site. Main pages include Home, Ab
 - CRM modules: customers, inquiries, bookings, packages, hotels, flight requests, transport requests, visa cases, tours, payments, staff, reports, website content, notifications, and settings.
 - Authentication and password recovery use Supabase Auth.
 - Protected CRM pages require a valid Supabase session and an active row in `public.profiles`.
-- No public self-registration is exposed. Add authorized staff accounts in Supabase Authentication; the database trigger creates a default `staff` profile.
+- Public self-registration is not exposed in the UI. Any Auth user created outside the Admin invitation flow receives an Inactive `staff` profile; only the Admin-only invitation function activates an invited account.
 - Roles in the existing database are `admin`, `staff`, and `accounts`. The existing owner profile is `admin`.
 - All 15 public tables have Row Level Security enabled. Database policies remain the final access-control boundary.
 
