@@ -40,23 +40,23 @@ const PAGE_MAP = {
     toUi:r=>({id:r.id,code:shortId(r.id,"TOUR"),name:r.name||"",destination:r.destination||"",date:dateOnly(r.start_date),capacity:r.capacity||0,status:r.status||"Planned",description:r.description||""}),
     fromUi:o=>({name:o.name,destination:o.destination||null,start_date:o.date||null,capacity:Number(o.capacity||0),status:o.status||"Planned",description:o.description||null})},
   payments: {table:"payments", singular:"Payment", order:"created_at",
-    toUi:r=>({id:r.id,code:shortId(r.id,"PAY"),reference:r.reference||r.reference_number||"",customer:r.customer||"",amount:Number(r.amount||0),due:dateOnly(r.due||r.payment_date),status:({pending:"Pending",verified:"Verified",rejected:"Rejected",refunded:"Refunded"})[String(r.status||"pending").toLowerCase()]||r.status||"Pending",notes:r.notes||""}),
-    fromUi:o=>({reference:o.reference||null,reference_number:o.reference||null,customer:o.customer||null,amount:Number(o.amount||0),due:o.due||null,payment_date:o.due||null,status:({"Pending":"pending","Verified":"verified","Rejected":"rejected","Refunded":"refunded"})[o.status]||"pending",notes:o.notes||null})},
+    toUi:r=>({id:r.id,code:shortId(r.id,"PAY"),reference:r.reference_number||r.reference||"",customer:r.customer_id||"",customerName:r.customer_display||r.customer||"",booking:r.booking_id||"",bookingName:r.booking_display||"",amount:Number(r.amount||0),currency:r.currency||"PKR",method:r.payment_method||"",date:dateOnly(r.payment_date||r.due),status:({pending:"Pending",verified:"Verified",rejected:"Rejected",refunded:"Refunded"})[String(r.status||"pending").toLowerCase()]||r.status||"Pending",notes:r.notes||""}),
+    fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,reference_number:o.reference||null,reference:o.reference||null,amount:Number(o.amount||0),currency:o.currency||"PKR",payment_method:o.method||null,payment_date:o.date||undefined,due:o.date||null,status:({"Pending":"pending","Verified":"verified","Rejected":"rejected","Refunded":"refunded"})[o.status]||"pending",notes:o.notes||null,recorded_by:currentSession?.user?.id})},
 
   quotations: {table:"quotations", singular:"Quotation", order:"created_at",
-    toUi:r=>({id:r.id,code:r.quotation_number,customer:r.customer_id||"",booking:r.booking_id||"",issue:dateOnly(r.issue_date),valid:dateOnly(r.valid_until),status:r.status||"draft",currency:r.currency||"PKR",subtotal:Number(r.subtotal||0),discount:Number(r.discount||0),tax:Number(r.tax||0),total:Number(r.total||0),notes:r.notes||""}),
+    toUi:r=>({id:r.id,code:r.quotation_number,customer:r.customer_id||"",customerName:r.customer_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",issue:dateOnly(r.issue_date),valid:dateOnly(r.valid_until),status:r.status||"draft",currency:r.currency||"PKR",subtotal:Number(r.subtotal||0),discount:Number(r.discount||0),tax:Number(r.tax||0),total:Number(r.total||0),notes:r.notes||""}),
     fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,issue_date:o.issue||undefined,valid_until:o.valid||null,status:o.status||"draft",currency:o.currency||"PKR",subtotal:Number(o.subtotal||0),discount:Number(o.discount||0),tax:Number(o.tax||0),total:Number(o.total||0),notes:o.notes||null,created_by:currentSession?.user?.id})},
   invoices: {table:"invoices", singular:"Invoice", order:"created_at",
-    toUi:r=>({id:r.id,code:r.invoice_number,customer:r.customer_id||"",booking:r.booking_id||"",issue:dateOnly(r.issue_date),due:dateOnly(r.due_date),status:r.status||"draft",currency:r.currency||"PKR",subtotal:Number(r.subtotal||0),discount:Number(r.discount||0),tax:Number(r.tax||0),total:Number(r.total||0),paid:Number(r.paid_amount||0),notes:r.notes||""}),
+    toUi:r=>({id:r.id,code:r.invoice_number,customer:r.customer_id||"",customerName:r.customer_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",issue:dateOnly(r.issue_date),due:dateOnly(r.due_date),status:r.status||"draft",currency:r.currency||"PKR",subtotal:Number(r.subtotal||0),discount:Number(r.discount||0),tax:Number(r.tax||0),total:Number(r.total||0),paid:Number(r.paid_amount||0),notes:r.notes||""}),
     fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,issue_date:o.issue||undefined,due_date:o.due||null,status:o.status||"draft",currency:o.currency||"PKR",subtotal:Number(o.subtotal||0),discount:Number(o.discount||0),tax:Number(o.tax||0),total:Number(o.total||0),paid_amount:Number(o.paid||0),notes:o.notes||null,created_by:currentSession?.user?.id})},
   expenses: {table:"expenses", singular:"Expense", order:"expense_date",
-    toUi:r=>({id:r.id,code:r.expense_number,category:r.category||"General",description:r.description||"",supplier:r.supplier_id||"",booking:r.booking_id||"",amount:Number(r.amount||0),currency:r.currency||"PKR",date:dateOnly(r.expense_date),method:r.payment_method||"",reference:r.reference_number||"",status:r.status||"paid",notes:r.notes||""}),
+    toUi:r=>({id:r.id,code:r.expense_number,category:r.category||"General",description:r.description||"",supplier:r.supplier_id||"",supplierName:r.supplier_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",amount:Number(r.amount||0),currency:r.currency||"PKR",date:dateOnly(r.expense_date),method:r.payment_method||"",reference:r.reference_number||"",status:r.status||"paid",notes:r.notes||""}),
     fromUi:o=>({category:o.category||"General",description:o.description,supplier_id:o.supplier||null,booking_id:o.booking||null,amount:Number(o.amount||0),currency:o.currency||"PKR",expense_date:o.date||undefined,payment_method:o.method||null,reference_number:o.reference||null,status:o.status||"paid",notes:o.notes||null,created_by:currentSession?.user?.id})},
   suppliers: {table:"suppliers", singular:"Supplier", order:"created_at",
     toUi:r=>({id:r.id,code:r.supplier_code,name:r.name||"",contact:r.contact_person||"",phone:r.phone||"",email:r.email||"",country:r.country||"",service:r.service_type||"",status:r.status||"Active",notes:r.notes||""}),
     fromUi:o=>({name:o.name,contact_person:o.contact||null,phone:o.phone||null,email:o.email||null,country:o.country||null,service_type:o.service||null,status:o.status||"Active",notes:o.notes||null,created_by:currentSession?.user?.id})},
   "supplier-transactions": {table:"supplier_transactions", singular:"Supplier Transaction", order:"transaction_date",
-    toUi:r=>({id:r.id,code:shortId(r.id,"STX"),supplier:r.supplier_id||"",booking:r.booking_id||"",type:r.type||r.transaction_type||"payable",amount:Number(r.amount||0),currency:r.currency||"PKR",date:dateOnly(r.transaction_date),reference:r.reference_number||"",notes:r.notes||""}),
+    toUi:r=>({id:r.id,code:shortId(r.id,"STX"),supplier:r.supplier_id||"",supplierName:r.supplier_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",type:r.type||r.transaction_type||"payable",amount:Number(r.amount||0),currency:r.currency||"PKR",date:dateOnly(r.transaction_date),reference:r.reference_number||"",notes:r.notes||""}),
     fromUi:o=>({supplier_id:o.supplier,booking_id:o.booking||null,transaction_type:o.type||"payable",amount:Number(o.amount||0),currency:o.currency||"PKR",transaction_date:o.date||undefined,reference_number:o.reference||null,notes:o.notes||null,created_by:currentSession?.user?.id})},
   staff: {table:"profiles", singular:"Staff Member", order:"created_at",
     toUi:r=>({id:r.id,name:r.full_name||r.name||"",email:r.email||"",role:String(r.role||"staff").replace("_"," ").replace(/\b\w/g,m=>m.toUpperCase()),lastactive:dateOnly(r.lastactive||r.created_at),status:r.active===false||String(r.status||"").toLowerCase()==="inactive"?"Inactive":"Active"}),
@@ -173,7 +173,20 @@ async function loadRows(page){
   const cfg=PAGE_MAP[page]; if(!cfg)return [];
   const {data,error}=await supabaseClient.from(cfg.table).select("*");
   if(error)throw error;
-  const rows=(data||[]).slice().sort((a,b)=>{
+  let sourceRows=data||[];
+  if(["payments","quotations","invoices","expenses","supplier-transactions"].includes(page)){
+    const [customers,suppliers,bookings]=await Promise.all([
+      supabaseClient.from("customers").select("id,full_name,name"),
+      supabaseClient.from("suppliers").select("id,name"),
+      supabaseClient.from("bookings").select("id,booking_number,customer")
+    ]);
+    if(customers.error||suppliers.error||bookings.error)throw customers.error||suppliers.error||bookings.error;
+    const cm=new Map((customers.data||[]).map(x=>[x.id,x.full_name||x.name||"Customer"]));
+    const sm=new Map((suppliers.data||[]).map(x=>[x.id,x.name||"Supplier"]));
+    const bm=new Map((bookings.data||[]).map(x=>[x.id,x.booking_number||x.customer||"Booking"]));
+    sourceRows=sourceRows.map(x=>({...x,customer_display:cm.get(x.customer_id)||x.customer||"",supplier_display:sm.get(x.supplier_id)||"",booking_display:bm.get(x.booking_id)||""}));
+  }
+  const rows=sourceRows.slice().sort((a,b)=>{
     const av=a?.[cfg.order]||a?.updated_at||a?.created_at||"";
     const bv=b?.[cfg.order]||b?.updated_at||b?.created_at||"";
     return String(bv).localeCompare(String(av));
