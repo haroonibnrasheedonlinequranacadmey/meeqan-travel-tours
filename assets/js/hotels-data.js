@@ -907,10 +907,50 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/326974179.jpg.jpeg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/190399523.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/326974183.webp",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/326974207.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/326974207.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/c074901c-8c10-4500-8e51-3ef59c3cc035-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/326974158.jpg-768x512.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/326974169.jpg-768x512.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/326974172.jpg-768x512.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/326974179.jpg-768x512.jpeg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/park-inn-hotel/"
+    "photoSource": "https://meezabgroup.com/hotels/park-inn-hotel/",
+    "description": "Park Inn Hotel is a comfortable accommodation option in Aziziyah, Makkah, offering convenient facilities for Umrah pilgrims. With shuttle service, free Wi-Fi, air-conditioned rooms, 24/7 reception, elevators, room service, and family-sharing options, the hotel provides a comfortable and hassle-free stay during your pilgrimage.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/park-inn-hotel/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Park%20Inn%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3715.200896353522!2d39.872471!3d21.381992999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205b375baaae3%3A0x635847654e0558ad!2sPark%20Inn%20by%20Radisson%20Makkah%20Al%20Naseem!5e0!3m2!1sen!2s!4v1789369043396!5m2!1sen!2s"
   },
   {
     "name": "Arfat Zabhi",
@@ -927,7 +967,42 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/ARAFAT-ZAHBI-Main.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/arfat-zabhi/"
+    "photoSource": "https://meezabgroup.com/hotels/arfat-zabhi/",
+    "description": "Arfat Zabhi Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/arfat-zabhi/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arfat%20Zabhi%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d478.3009070706041!2d39.8153309!3d21.3841409!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c21b0066596be9%3A0xdcc2f3c665a6a4c4!2sArfat%20golden%20hotel%20Makkah!5e1!3m2!1sen!2s!4v1789382747666!5m2!1sen!2s"
   },
   {
     "name": "Time Ruba Hotel",
@@ -941,10 +1016,46 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/TIME-Ruba-Hote-03.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/TIME-Ruba-Hote-02.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/unnamed.webp",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/0a2d3d5a-efe4-43d2-ba2d-67996da30906-1024x1024.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/0a2d3d5a-efe4-43d2-ba2d-67996da30906-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/0a2d3d5a-efe4-43d2-ba2d-67996da30906-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/time-ruba-hotel/"
+    "photoSource": "https://meezabgroup.com/hotels/time-ruba-hotel/",
+    "description": "Time Ruba Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/time-ruba-hotel/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Time%20Ruba%20hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3824.133961518166!2d39.84084557530537!3d21.47090337244572!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c203c054fd43d9%3A0xb2a738e757823824!2z2YHZhtiv2YIg2YjYo9is2YbYrdipINiq2KfZitmFINix2KjYpw!5e1!3m2!1sen!2s!4v1789386072751!5m2!1sen!2s"
   },
   {
     "name": "Fakhir Al Azizia",
@@ -958,10 +1069,46 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Markad-Ajyad-Hotel-1.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/Markad-Ajyad-Hotel-4.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/Markad-Ajyad-Hotel-3.jpg",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/69ae5f5a-456b-4d2a-a617-73fae8367eee-1024x1024.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/69ae5f5a-456b-4d2a-a617-73fae8367eee-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/69ae5f5a-456b-4d2a-a617-73fae8367eee-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/fakhir-al-azizia/"
+    "photoSource": "https://meezabgroup.com/hotels/fakhir-al-azizia/",
+    "description": "Fakhir Al Azizia Hotel offers comfortable accommodation in Makkah, providing convenient access for Umrah pilgrims. The hotel features comfortable rooms and essential facilities for a pleasant and relaxing stay.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/fakhir-al-azizia/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Fakhir%20Al%20Azizia%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7650.969506273271!2d39.8509362!3d21.41938950000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c2047d45c43c09%3A0x9384e586eb42509d!2sFakher%20Al%20Azizia%20Hotel!5e1!3m2!1sen!2s!4v1789373649011!5m2!1sen!2s"
   },
   {
     "name": "Snood Hotel",
@@ -977,10 +1124,49 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_5-1024x768.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_6-768x1024.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_7-768x1024.webp",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_8-1024x767.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_8-1024x767.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/4fa3c03e-fc3c-4d02-975a-ed796c356aa1-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_3-768x432.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_4-768x576.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_5-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/snood-hotel/"
+    "photoSource": "https://meezabgroup.com/hotels/snood-hotel/",
+    "description": "Snood Hotel offers comfortable accommodation in Makkah, with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/snood-hotel/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Snood%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d239.11807765404038!2d39.81638185690548!3d21.40394088568938!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c21b67d40b7f25%3A0x8b3058dde95840e3!2z2YHZhtiv2YIg2LPZhtmI2K8g2YXZiNi32YYgfCBTbm9vZCBNYXd0ZW4gSG90ZWw!5e1!3m2!1sen!2s!4v1789374744195!5m2!1sen!2s"
   },
   {
     "name": "Qilla Ajyad Hotel",
@@ -998,7 +1184,42 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20250719-WA0003.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/qilla-ajyad-hotel/"
+    "photoSource": "https://meezabgroup.com/hotels/qilla-ajyad-hotel/",
+    "description": "Qilla Ajyad Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims. Its convenient location makes it a suitable choice for guests visiting the Holy City for Umrah and other religious activities.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/qilla-ajyad-hotel/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Qilla%20Ajyad%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.732295613448!2d39.8294115!3d21.4099364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205486f86933d%3A0xf350413dc768cafe!2sCastle%20Ajyad%20Hotel!5e1!3m2!1sen!2s!4v1789375228932!5m2!1sen!2s"
   },
   {
     "name": "Al Kiswah Towers",
@@ -1012,10 +1233,49 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/04-2-1-819x1024.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/02-2-1-819x1024.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/04.jpg",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/5061afb9-f7cf-44c1-af2c-b59ec741da27-1024x1024.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/5061afb9-f7cf-44c1-af2c-b59ec741da27-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/04-2-1-768x960.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/04-2-1.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/02-2-1-768x960.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/02-2-1.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/5061afb9-f7cf-44c1-af2c-b59ec741da27-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/al-kiswah-towers/"
+    "photoSource": "https://meezabgroup.com/hotels/al-kiswah-towers/",
+    "description": "Al Kiswah Towers offers comfortable accommodation in Makkah with modern facilities and spacious rooms. It is a convenient choice for pilgrims visiting the Holy City for Umrah, providing a pleasant and relaxing stay.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/al-kiswah-towers/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Al%20Kiswah%20Towers%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.228954746591!2d39.8133742!3d21.4291537!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c21b2a05224df9%3A0x98bbe3e12cd20e1b!2sAl%20Kiswah%20Towers%20Hotel!5e1!3m2!1sen!2s!4v1789377027293!5m2!1sen!2s"
   },
   {
     "name": "Rama Al Madinah",
@@ -1029,10 +1289,49 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-02.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-03.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-05.jpg",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-04.jpg"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-04.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-02-768x512.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-03-768x512.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-05-768x512.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-04-768x512.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/rama-al-madinah/"
+    "photoSource": "https://meezabgroup.com/hotels/rama-al-madinah/",
+    "description": "Rama Al Madinah is located in South Markazia, just 100 meters from Masjid Al-Nabawi. It offers comfortable accommodation with free Wi-Fi, air conditioning, room service, elevators, lockers, and 24/7 reception.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/rama-al-madinah-hotel/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rama%20AL%20Madinah%20Hotel%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.6199258745423!2d39.60957!3d24.4639685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf07c064874b%3A0x115ec08ae405d722!2sRama%20al-Madina%20Hotel!5e0!3m2!1sen!2s!4v1789373919486!5m2!1sen!2s"
   },
   {
     "name": "Rama AL Madinah Hotel",
@@ -1793,10 +2092,49 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Hala-Taibah-Hotel-03.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20250726-WA0374-768x1024.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2025-07-24-at-22.03.34_5deabe40-1024x576.webp",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/0fe41a7f-07d5-4443-998b-eb05f7de6552-1024x1024.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/0fe41a7f-07d5-4443-998b-eb05f7de6552-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Hala-Taibah-Hotel-06-768x512.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Hala-Taibah-Hotel-02-768x512.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Hala-Taibah-Hotel-04-768x512.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/Hala-Taibah-Hotel-03-768x512.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/hala-taiba-hotel/"
+    "photoSource": "https://meezabgroup.com/hotels/hala-taiba-hotel/",
+    "description": "Hala Taibah is a comfortable Madinah hotel on Abdul Aziz Road, offering convenient facilities including free Wi-Fi, air conditioning, elevators, room service, lockers, wheelchair access, and 24/7 reception for Umrah and Ziyarat travelers.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/hala-taiba-hotel/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hala%20Taiba%20Hotel%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3338.2249114533292!2d39.6267778!3d24.472166700000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDI4JzE5LjgiTiAzOcKwMzcnMzYuNCJF!5e1!3m2!1sen!2s!4v1789375313889!5m2!1sen!2s"
   },
   {
     "name": "Manazil Al Marjan",
@@ -1813,9 +2151,50 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.43-PM-1-1024x768.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.44-PM-1-1024x768.webp",
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.44-PM-768x1024.webp",
-      "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.45-PM-2-1024x768.webp"
+      "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.45-PM-2-1024x768.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/96d77ec1-10f6-4fee-af1d-a8e1daaf65df-1024x1024.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/04-8-768x960.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/04-8.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/03-7-768x960.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/03-7.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.43-PM-1-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/manazil-al-marjan/"
+    "photoSource": "https://meezabgroup.com/hotels/manazil-al-marjan/",
+    "description": "Manazil Al Marjan Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
+    "facilities": [
+      "24/7 RECEPTION",
+      "FREE WIFI",
+      "LOCKER",
+      "WHEEL CHAIR",
+      "AIR CONDITIONER",
+      "ELEVATOR",
+      "ROOM SERVICE",
+      "GENDER-WISE SHARING"
+    ],
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "documents": "Passport copy with the request",
+    "sourcePage": "https://meezabgroup.com/hotels/manazil-al-marjan/",
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Manazil%20Al%20Marjan%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3906.1495366032173!2d39.619158299999995!3d24.455369800000003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbfd235f5f7dd%3A0xb3ae91a27c618530!2sManazil%20Al%20Marjan%20Al%20madinah%20hotel!5e1!3m2!1sen!2s!4v1789387698611!5m2!1sen!2s"
   }
 ];
