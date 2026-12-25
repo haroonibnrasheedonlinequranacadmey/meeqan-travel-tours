@@ -168,3 +168,15 @@ document.querySelectorAll("form[data-inquiry-form]").forEach(form=>{
     submitPublicInquiry(form,{name,phone,email,service,details,website:fd.get("website")},message);
   });
 });
+
+/* Load published Meeqan CMS copy on public pages without changing the page layout. */
+(function(){
+  if (document.querySelector('script[data-meeqan-public-cms]')) return;
+  const current = document.currentScript;
+  const src = current && current.src ? new URL("./public-cms.js?v=20261225.2", current.src).href : "assets/js/public-cms.js?v=20261225.2";
+  const script = document.createElement("script");
+  script.src = src;
+  script.defer = true;
+  script.dataset.meeqanPublicCms = "true";
+  document.head.appendChild(script);
+})();
