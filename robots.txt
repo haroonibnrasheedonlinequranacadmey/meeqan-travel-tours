@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /crm-meeqan/
+Disallow: /crm-login.html
+
+Sitemap: https://haroonibnrasheedonlinequranacadmey.github.io/meeqan-travel-tours/sitemap.xml
