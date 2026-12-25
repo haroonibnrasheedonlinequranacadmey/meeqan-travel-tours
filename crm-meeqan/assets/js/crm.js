@@ -468,7 +468,7 @@ async function loadRows(page){
     const bv=b?.[cfg.order]||b?.updated_at||b?.created_at||"";
     return String(bv).localeCompare(String(av));
   });
-  return rows.map(cfg.toUi);
+  return rows.map(r=>{const ui=cfg.toUi(r);if(page==="hotel-contracts"||page==="hotel-seasonal-rates"){ui.hotelName=relationCache.hotels.find(x=>x.id===r.hotel_id)?.name||"Unknown hotel";ui.supplierName=relationCache.suppliers.find(x=>x.id===r.supplier_id)?.name||"—";if(page==="hotel-seasonal-rates")ui.contractName=relationCache.contracts.find(x=>x.id===r.contract_id)?.contract_number||"—";}return ui;});
 }
 function renderTable(data){
   const cfg=PAGE_CONFIG;if(!cfg)return;
