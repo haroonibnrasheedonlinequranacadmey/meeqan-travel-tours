@@ -303,10 +303,10 @@ jobs:
           for item in ['pilgrim_submissions','pilgrim_payment_submissions','activate-pilgrim-portal','payment-proof-form','Print / Save PDF']:
               if item not in portal_js:
                   raise SystemExit('Customer portal workflow missing: ' + item)
-          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','link-booking','invite-expiry','link-expiry','data-pbooking','linked-rows']:
+          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
               if item not in admin:
                   raise SystemExit('Admin pilgrim workspace missing: ' + item)
-          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions','booking_id:bookingId','link-expiry']:
+          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions','booking_id:bookingId','link-expiry','data-pbooking']:
               if item not in admin_js:
                   raise SystemExit('Admin review/access workflow missing: ' + item)
           for item in ['profile.role!=="admin"','bookingId','!uuid.test(bookingId)','Choose a future portal expiry date','status:"invited"']:
