@@ -35,7 +35,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/lolo-al-falah/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lolo%20Al%20Falah%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.5428969307536!2d39.82004627530415!3d21.4171694743248!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c20555d4f1135f%3A0x4013723e89b0866d!2sLoloat%20Al-Falah%20Hotel!5e1!3m2!1sen!2s!4v1789385706018!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Dhaif Ajyad",
@@ -69,7 +92,29 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/dhaif-ajyad/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dhaif%20Ajyad%20Makkah",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Areej Al Wafa",
@@ -106,7 +151,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/areej-al-wafa/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Areej%20Al%20Wafa%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.604310255949!2d39.82013537530409!3d21.41482437440665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c204cc001470a7%3A0x72e5f9e8b024dc2!2sAreej%20Al%20Wafa%20Hotel!5e1!3m2!1sen!2s!4v1789385022052!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Nawara Al Shams 3",
@@ -144,7 +212,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/nawarat-al-shams-3/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nawarat%20Al%20Shams%203%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.6096391984197!2d39.8201873753042!3d21.414620874413895!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205557d534d79%3A0xd3597213d8050a82!2sNawarat%20Al%20Shams%203%20Hotel!5e1!3m2!1sen!2s!4v1789385420630!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Shams Al Zahbi",
@@ -186,7 +277,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/shams-al-zahbi/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shams%20Al%20Zahbi%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.634622377245!2d39.823098300000005!3d21.413666799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205ba71fdd81f%3A0xf2d10496a234f7c2!2sShams%20Al%20Zahbi%20Hotel!5e1!3m2!1sen!2s!4v1789384296331!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Areej Al Zahbi",
@@ -224,7 +338,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/areej-al-zahbi/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Areej%20Al%20Zahbi%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4008.89209017736!2d39.81815392612861!3d21.413208362657663!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c204ceb6f14cf7%3A0x69d1ec8490c37bcd!2sAreej%20Al%20Zahbi!5e1!3m2!1sen!2s!4v1789383041434!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Arfat Golden Rushd",
@@ -260,7 +397,30 @@ window.MEEQAN_HOTELS = [
       "GENDER-WISE SHARING"
     ],
     "sourcePage": "https://meezabgroup.com/hotels/arfat-golden-rushd/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arfat%20Golden%20Rushd%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.6135926512416!2d39.8214052!3d21.4144699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205cc898d446f%3A0x1c6e95eca90855f3!2sDar%20Al%20Khalil%20Al%20Rushad%20Hotel!5e1!3m2!1sen!2s!4v1789383405067!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Diwan Al Bait",
@@ -295,7 +455,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/diwan-al-bait/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diwan%20Al%20Bait%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7651.164169249845!2d39.8204053!3d21.4156731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c2059bed837feb%3A0xbdea7a33f6e7068f!2sDIWAN%20AL%20BAIT%20HOTEL%20(Forsan%20Al%20Hazm%20Hotel)!5e1!3m2!1sen!2s!4v1789382164274!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Badar Al Massa Hotel",
@@ -329,7 +512,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/badar-al-massa-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Badar%20Al%20Massa%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.646432461635!2d39.81899407530405!3d21.413215774462905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c2053ff4912c85%3A0x881b22c698de64f4!2sAl%20Massa%20Bader%20Hotel!5e1!3m2!1sen!2s!4v1789383970451!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Saif Al Majd Hotel",
@@ -364,7 +570,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/saif-al-majd-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Saif%20Al%20Majd%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3825.6669576168683!2d39.822032!3d21.4124319!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205a1a6690a99%3A0xab4c88d0b88ac9fe!2sSaif%20Al%20Majd%20Hotel!5e1!3m2!1sen!2s!4v1789382531985!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Milla 1 Hotel",
@@ -400,7 +629,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/milla-1-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Milla%201%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.678428619451!2d39.822026!3d21.411993799999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c20559cd28ce31%3A0xa7c65779db7365fe!2sMila%201%20Hotel!5e1!3m2!1sen!2s!4v1789381097745!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Milla 2 Hotel",
@@ -438,7 +690,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/milla-2-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Milla%202%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3825.6783657795986!2d39.8194054!3d21.4119962!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205dc8e689181%3A0xbddc12ffbb356127!2sFundaq%20Mila%202!5e1!3m2!1sen!2s!4v1789381737960!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Rukan Al Zawia",
@@ -473,7 +748,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/rukan-al-zawia/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rukan%20Al%20Zawia%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d478.2112475706141!2d39.8210313!3d21.4115526!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205ab5ff9a981%3A0x6b6f0b271872f082!2zQWx6YXdpeWEgSG90ZWwgfCDZgdmG2K_ZgiDYp9mE2LLYp9mI2YrYqQ!5e1!3m2!1sen!2s!4v1789377682972!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Taj Faddi Hotel",
@@ -508,7 +806,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/taj-fiddi-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Taj%20Fiddi%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7651.36464411774!2d39.8278186!3d21.411845100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c205bfa096a8dd%3A0x7c4b18f272a1a47!2z2YHZhtiv2YIg2KfZhNiq2KfYrCDYp9mE2YHYttmK!5e1!3m2!1sen!2s!4v1789375870532!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "That Hotel",
@@ -546,7 +867,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/that-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=That%20Hotel%20Makkah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3825.6847832648464!2d39.819548999999995!3d21.411751099999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c2056e028878f9%3A0x5263f65cd904221e!2zVGhhdCBIb3RlbCB8INmB2YbYr9mCINiw2KfYqg!5e1!3m2!1sen!2s!4v1789376546656!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Park Inn Hotel",
@@ -726,7 +1070,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/rama-al-madinah-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rama%20AL%20Madinah%20Hotel%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.6199258745423!2d39.60957!3d24.4639685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf07c064874b%3A0x115ec08ae405d722!2sRama%20al-Madina%20Hotel!5e0!3m2!1sen!2s!4v1789373919486!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Ergwan Al Madinah",
@@ -764,7 +1131,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/ergwan-al-madinah/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ergwan%20Al%20Madinah%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d935.0928141122932!2d39.6031223!3d24.4642419!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf0f7d9aadef%3A0xc119a68a128e0f2d!2z2YHZhtiv2YIg2KfYsdis2YjYp9mGINin2YTZhdiv2YrZhtip!5e1!3m2!1sen!2s!4v1789391023751!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Taif Nibras Hotel",
@@ -805,7 +1195,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/taif-nibras-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Taif%20Nibras%20Hotel%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3740.3768878212695!2d39.6027065!3d24.4640523!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf5bb0286ee7%3A0xa2860412fa16972d!2sTaif%20Al%20Nebras%20Hotel!5e1!3m2!1sen!2s!4v1789391332299!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Burj Muwaddah",
@@ -840,7 +1253,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/burj-muwaddah/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Burj%20Muwaddah%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3740.2112127007267!2d39.599528075380675!3d24.469629760785182!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf0484dacf63%3A0x9359b92a89eb8b2c!2sBurj%20Mawadda%20Hotel!5e1!3m2!1sen!2s!4v1789390163306!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Burj Al Mukhtara",
@@ -881,7 +1317,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/burj-al-mukhtara/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Burj%20Al%20Mukhtara%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3740.358974807304!2d39.601418!3d24.4646554!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf05624cb899%3A0x6741f975547e5505!2sBurj%20Mukhtara%20Hotel!5e1!3m2!1sen!2s!4v1789390514633!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Manazil Majd",
@@ -926,7 +1385,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/manazil-majd/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Manazil%20Majd%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d935.1204099781797!2d39.6135405!3d24.4605252!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf0046bcd1a9%3A0xf13e82824a22d09c!2sHotel%20Manazl%20Al%20majd!5e1!3m2!1sen!2s!4v1789389587210!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Nuzul Waha Madain",
@@ -963,7 +1445,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/nuzul-waha-madain/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nuzul%20Waha%20Madain%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d467.5639011065945!2d39.6138613!3d24.4595295!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf004e26ace3%3A0xa21769116a6c7b32!2sHotel%20majd%20al%20madinah!5e1!3m2!1sen!2s!4v1789459218000!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Abraj Alam Al Najoom",
@@ -1000,7 +1505,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/abraj-alam-al-najoom/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Abraj%20Alam%20Al%20Najoom%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3631.6998159309237!2d39.6049722!3d24.461197999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf005593872b%3A0xf1317d144d6a3743!2z2YHZhtiv2YIg2KPYqNix2KfYrCDYudin2YTZhSDYp9mE2YbYrNmI2YUg2KfZhNmB2YbYr9mC2YrYqQ!5e0!3m2!1sen!2s!4v1789632976505!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Anwar Al Awali",
@@ -1035,7 +1563,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/anwar-al-awali/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Anwar%20Al%20Awali%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d467.55760088057247!2d39.6172756!3d24.4612267!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjTCsDI3JzQwLjUiTiAzOcKwMzcnMDIuOCJF!5e1!3m2!1sen!2s!4v1789389276502!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Essa Karim Hotel",
@@ -1078,7 +1629,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/essa-karim-hotel/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Essa%20Karim%20Hotel%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d935.1!2d39.6180663!3d24.4617987!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf000c98f47b%3A0x8a80e55e2099db4e!2sHostel%20issa%20karim!5e1!3m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Wahat Al Sahrk",
@@ -1114,7 +1688,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/wahat-al-sahrk/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wahat%20Al%20Sahrk%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d935.1408628455966!2d39.6157346!3d24.4577702!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbfa429bf8ebf%3A0x68f54dd14448de47!2sWahat%20al%20shark%20hotel!5e1!3m2!1sen!2s!4v1789388036366!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Diyar Al Safa",
@@ -1156,7 +1753,30 @@ window.MEEQAN_HOTELS = [
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
     "sourcePage": "https://meezabgroup.com/hotels/diyar-al-safa/",
-    "sourceListed": true
+    "sourceListed": true,
+    "roomTypes": [
+      {
+        "value": "Double",
+        "label": "Double (2 persons)"
+      },
+      {
+        "value": "Triple",
+        "label": "Triple (3 persons)"
+      },
+      {
+        "value": "Quad",
+        "label": "Quad (4 persons)"
+      },
+      {
+        "value": "Quint",
+        "label": "Quint (5 persons)"
+      }
+    ],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Diyar%20Al%20Safa%20Madinah",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d467.57131184778035!2d39.6147087!3d24.457533!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15bdbf00200e113f%3A0xd3717f35ae0d8f67!2sBurj%20Al%20Safa%20(Bilal%20Masjid%20Side)!5e1!3m2!1sen!2s!4v1789388271672!5m2!1sen!2s",
+    "maxNights": 60,
+    "maxPeople": 50,
+    "bookingReply": "Within 2 hours, 9am to 9pm"
   },
   {
     "name": "Hala Taiba Hotel",
