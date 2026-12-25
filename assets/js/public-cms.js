@@ -11,11 +11,21 @@
       (window.meeqanPublicCmsClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY));
   }
   async function load() {
-    const keys = [...document.querySelectorAll("[data-cms-key]")];
+    let keys = [...document.querySelectorAll("[data-cms-key]")];
+    if (!keys.length) {
+      const candidate = document.querySelector(".hero-copy") ||
+        document.querySelector(".hotel-hero .container > p") ||
+        document.querySelector(".hero-content p:not(.eyebrow)");
+      if (candidate) {
+        candidate.setAttribute("data-cms-key", "Hero Description");
+        keys = [candidate];
+      }
+    }
     if (!keys.length) return;
     const db = client();
     if (!db) return;
-    const pageKey = document.body?.dataset.cmsPage || location.pathname.split("/").pop().replace(/\.html?$/i, "") || "home";
+    const file = location.pathname.split("/").pop().replace(/\.html?$/i, "") || "home";
+    const pageKey = document.body?.dataset.cmsPage || (file === "index" ? "home" : file);
     const { data, error } = await db.from("website_content")
       .select("page_key,title,content,status,updated_at")
       .eq("page_key", pageKey)
