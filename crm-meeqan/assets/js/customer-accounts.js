@@ -60,7 +60,8 @@
     $("admin-name").textContent=profile.full_name||session.user.email||"CRM Admin";
     const {data,error}=await client.functions.invoke("admin-list-customer-links",{body:{}});
     if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
-    draw(data);\n    await loadPilgrimReviews();
+    draw(data);
+    await loadPilgrimReviews();
   }
   $("invite-customer").addEventListener("change",()=>{
     const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
