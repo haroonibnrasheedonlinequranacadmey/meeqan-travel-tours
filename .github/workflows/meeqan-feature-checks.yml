@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - feature/meeqan-erp-reconciled
+      - reconcile/erp-main-preserved
   pull_request:
     branches:
       - main
