@@ -139,7 +139,8 @@
     if(error){message.textContent="Payment proof could not be sent: "+error.message;return;}
     e.target.reset();message.textContent="Payment proof sent. Meeqan Accounts will review it; your balance is not changed until verified.";await loadPortal();
   });
-\n  client.auth.onAuthStateChange((event) => {
+
+  client.auth.onAuthStateChange((event) => {
     if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Choose a new password for your account.");}
   });
   loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
