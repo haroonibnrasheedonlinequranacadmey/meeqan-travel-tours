@@ -76,7 +76,7 @@ const PAGE_MAP = {
     fromUi:o=>({full_name:o.name,role:String(o.role||"staff").toLowerCase().replace(/\s+/g,"_"),active:o.status!=="Inactive",status:o.status||"Active"})},
   "website-content": {table:"website_content", singular:"Content Item", order:"updated_at",
     toUi:r=>({id:r.id,code:shortId(r.id,"WEB"),page:r.page_key||r.page||"home",title:r.title||"",content:r.content||"",updated:dateOnly(r.updated_at||r.updated),by:r.updated_by||r.by||"",status:r.status||"Draft"}),
-    fromUi:o=>({page_key:o.page||"home",page:o.page||"home",title:o.title,content:o.content||null,status:o.status||"Draft"})}
+    fromUi:o=>({page_key:o.page||"home",page:o.page||"home",title:o.title,content:o.content||null,status:o.status||"Draft"})},
   accounts: {table:"chart_of_accounts", singular:"Account", order:"account_code",
     toUi:r=>({id:r.id,code:r.account_code||"",name:r.account_name||"",type:r.account_type||"",status:r.is_active===false?"Inactive":"Active"}),
     fromUi:o=>({account_code:o.code,account_name:o.name,account_type:o.type,is_active:o.status!=="Inactive"})},
