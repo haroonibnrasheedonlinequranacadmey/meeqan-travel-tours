@@ -268,7 +268,7 @@ async function initDashboard(){
   if(activity)activity.innerHTML=resources.map((r,i)=>{const n=counts[i]||0,h=Math.max(12,Math.round(n/max*100));return '<div class="activity-item"><div class="activity-bar-wrap"><span class="activity-bar bar-'+(i%6)+'" style="height:'+h+'%"></span></div><small>'+r[1]+'</small><b>'+n+'</b></div>';}).join("");
  };
  const renderHealth=(customers,staff)=>{
-  if(health)health.innerHTML='<div class="health-ring ring-cyan" style="--ring:'+Math.min(100,customers*10)+'%"><div><strong>'+customers+'</strong><small>Customers</small><em>LIVE</em></div></div><div class="health-ring ring-orange" style="--ring:'+Math.min(100,staff*10)+'%"><div><strong>'+staff+'</strong><small>Staff</small><em>LIVE</em></div></div>';
+  if(health)health.innerHTML='<div class="health-ring ring-cyan" style="--ring:'+Math.max(12,Math.min(100,customers*10))+'%"><div><strong>'+customers+'</strong><small>Customers</small><em>LIVE</em></div></div><div class="health-ring ring-orange" style="--ring:'+Math.max(12,Math.min(100,staff*10))+'%"><div><strong>'+staff+'</strong><small>Staff</small><em>LIVE</em></div></div>';
  };
  renderActivity(resources.map(()=>0));renderHealth(0,0);
  const statsLabels=[["Total Leads","All incoming inquiries","✉"],["New Leads","Awaiting first contact","NEW"],["Customers","Customer records","♙"],["Staff","CRM team profiles","♧"],["Bookings","Travel reservations","▣"],["Packages","Travel packages","◇"],["Pending Payments","Awaiting verification","＄"],["Visa Cases","Visa applications","▤"]];
