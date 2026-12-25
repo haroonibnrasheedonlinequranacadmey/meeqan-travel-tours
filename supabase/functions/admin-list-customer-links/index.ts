@@ -42,7 +42,7 @@ Deno.serve(async (req: Request) => {
   }
 
   const { data: links, error: linksError } = await admin.from("customer_accounts")
-    .select("user_id,customer_id,created_at");
+    .select("user_id,customer_id,created_at,status,expires_at,booking_id");
   if (linksError) return json({ error: "Unable to load customer account links." }, 500);
   const { data: customers, error: customersError } = await admin.from("customers")
     .select("id,full_name,email,phone,country").order("created_at", { ascending: false });
@@ -58,7 +58,7 @@ Deno.serve(async (req: Request) => {
   const customerById = new Map((customers || []).map(c => [c.id, c]));
   const userById = new Map(portalUsers.map(u => [u.id, u]));
   const linked = (links || []).map(link => ({
-    user_id: link.user_id, customer_id: link.customer_id, created_at: link.created_at,
+    user_id: link.user_id, customer_id: link.customer_id, created_at: link.created_at, status: link.status, expires_at: link.expires_at, booking_id: link.booking_id,
     email: userById.get(link.user_id)?.email || "",
     customer_name: customerById.get(link.customer_id)?.full_name || "",
     customer_email: customerById.get(link.customer_id)?.email || "",
