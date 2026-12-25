@@ -1,7 +1,7 @@
 # Meeqan Travel & Tours — Audit and Delivery Plan
 Date: 2026-12-25
 Repository: `haroonibnrasheedonlinequranacadmey/meeqan-travel-tours`
-Working branch: `feature/meeqan-advanced-erp`
+Working branch: `feature/meeqan-erp-reconciled`
 Supabase: existing Meeqan project `jrzxymykwcelpxxkbwlz` only.
 
 ## Executive summary
@@ -17,7 +17,7 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 - Existing Edge Function: `invite-crm-staff` (ACTIVE, JWT verification enabled).
 - Existing customer data has 3 customer rows; the current portal mapping table has 0 linked customer accounts. There are duplicate customer email addresses, so automatic email-only account linking is deliberately blocked.
 - Current operational records include 1 booking, 1 inquiry, 2 flight requests, 1 hotel, 3 packages, 4 CRM settings, 1 website-content row, and 2 suppliers. The new quotation, invoice, payment, expense, and supplier-ledger workflows currently have no records.
-- A `vouchers` table has also appeared in the existing database through a newer migration. Its admin UI must be reconciled with the latest `main` branch before it is extended here.
+- The existing Voucher Management module and its service-specific details/verification functions are preserved from the latest `main` branch.
 - The frontend uses a Supabase publishable key. No service-role key was found in the inspected browser configuration.
 - Supabase Security Advisor still reports Leaked Password Protection disabled.
 
@@ -27,11 +27,12 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 - Separate `customer-portal.html` with registration, sign-in, password reset, and customer dashboard.
 - Trusted `customer_accounts` mapping between Auth user and customer record.
 - Customer-owned read-only RLS for their customer profile, bookings, quotations, invoices, invoice items, payments, visa cases, flight requests, and transport requests.
-- Existing customer accounts are not automatically linked by email; a staff-verified linking workflow remains to be built.
+- Existing customer accounts are not automatically linked by email. Verified portal users can be manually linked by an active CRM Admin through the Customer Portal Accounts screen and two JWT-protected Edge Functions.
 - Private passport/visa document storage has not been enabled; bucket and storage-policy audit is still required.
 
 ### Finance operations
 - Admin/Accounts CRM pages for payments, quotations, quotation items, invoices, invoice items, expenses, suppliers, and supplier ledger.
+- Existing Voucher Management is retained and linked to the current dashboard launcher; service-specific fields, print/PDF, WhatsApp share, and public verification remain intact.
 - Customer, supplier, booking, quotation, and invoice dropdown selectors.
 - Multi-currency fields and database-aligned status choices.
 - Finance RLS and frontend role checks restrict these modules to Admin and Accounts; only Admin can delete finance records.
@@ -47,10 +48,9 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 ## Remaining work
 
 ### Customer and travel operations
-1. Securely link existing customers to portal accounts through an Admin-controlled verification flow.
-2. Browser-test registration, email verification, sign-in, password recovery, sign-out, and customer A vs customer B data isolation.
-3. Add passenger manifests, itinerary, ticket/e-ticket and PNR workflows, supplier confirmations, and voucher UI integration.
-4. Audit Storage buckets and policies before storing passport, visa, or other identity documents.
+1. Browser-test registration, email verification, sign-in, password recovery, sign-out, Admin linking, and customer A vs customer B data isolation.
+2. Add passenger manifests, itinerary, ticket/e-ticket and PNR workflows, and supplier confirmations.
+3. Audit Storage buckets and policies before storing passport, visa, or other identity documents.
 
 ### Finance
 1. Add printable/downloadable quotation, invoice, receipt, and service voucher PDFs.
@@ -66,7 +66,7 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 
 ## Branch and release safety
 - The PR is Draft and is not merged.
-- The feature branch has diverged from the current `main` branch and is behind it; reconcile/rebase and review conflicts before merging.
+- This integration branch was created directly from the latest `main`; the previous divergent branch is kept separate and must not be merged into `main`.
 - Do not deploy the feature branch directly to production while this divergence remains.
 - All schema changes are additive. No existing customer, booking, or CRM records were deleted or rewritten.
 - Third-party reservations, ticket issuance, visa approvals, and payment settlement must never be represented as confirmed unless the relevant provider actually confirms them.
