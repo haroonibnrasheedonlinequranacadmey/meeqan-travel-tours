@@ -8,7 +8,10 @@
   $("year").textContent = new Date().getFullYear();
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const showMessage = (text, type="") => { message.textContent = text; message.className = "portal-message" + (type ? " "+type : ""); };
-  let customerVouchers = [];\n  let inviteFlow = /(?:^|[&#])type=invite(?:&|$)/.test(window.location.hash);\n  $("tab-register").hidden = true;\n  const showMode = mode => {
+  let customerVouchers = [];
+  let inviteFlow = /(?:^|[&#])type=invite(?:&|$)/.test(window.location.hash);
+  $("tab-register").hidden = true;
+  const showMode = mode => {
     loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset"; newPasswordForm.hidden = mode !== "password";
     $("tab-login").classList.toggle("active", mode === "login"); $("tab-register").classList.toggle("active", mode === "register");
     $("tab-login").parentElement.hidden = mode === "reset" || mode === "password"; showMessage("");
@@ -25,7 +28,8 @@
     if(error){showMessage(error.message || "Unable to sign in.", "error");return;}
     await loadPortal();
   });
-  registerForm.hidden = true;\n  resetForm.addEventListener("submit", async e => {
+  registerForm.hidden = true;
+  resetForm.addEventListener("submit", async e => {
     e.preventDefault(); busy(resetForm,true,"Send Password Reset Email");
     const {error}=await client.auth.resetPasswordForEmail($("reset-email").value.trim(),{redirectTo:window.location.origin+window.location.pathname});
     busy(resetForm,false,"Send Password Reset Email");
@@ -40,7 +44,7 @@
     const {error}=await client.auth.updateUser({password});
     busy(newPasswordForm,false,"Update Password");
     if(error){showMessage(error.message || "Unable to update password.","error");return;}
-    showMessage("Password updated successfully. Opening your customer portal…","success");
+    inviteFlow=false;\n    showMessage("Password saved. Opening your customer portal…","success");
     await loadPortal();
   });
   $("voucher-list").addEventListener("click",e=>{
@@ -79,7 +83,7 @@
     const customer=customerRes.data||{};
     const submissions=pilgrimRes.data||[];
     const latest=submissions[0];
-    if(latest){$("pilgrim-name").value=latest.full_name||"";$("pilgrim-dob").value=latest.date_of_birth||"";$("pilgrim-nationality").value=latest.nationality||"";$("pilgrim-phone").value=latest.phone||"";$("pilgrim-address").value=latest.address||"";$("pilgrim-passport").value=latest.passport_number||"";$("pilgrim-issue").value=latest.passport_issue_date||"";$("pilgrim-expiry").value=latest.passport_expiry_date||"";$("pilgrim-family").value=(latest.family_members||[]).map(x=>[x.full_name,x.date_of_birth,x.passport_number].filter(Boolean).join(" | ")).join("\\n");}
+    if(latest){$("pilgrim-name").value=latest.full_name||"";$("pilgrim-dob").value=latest.date_of_birth||"";$("pilgrim-nationality").value=latest.nationality||"";$("pilgrim-phone").value=latest.phone||"";$("pilgrim-address").value=latest.address||"";$("pilgrim-passport").value=latest.passport_number||"";$("pilgrim-issue").value=latest.passport_issue_date||"";$("pilgrim-expiry").value=latest.passport_expiry_date||"";$("pilgrim-family").value=(latest.family_members||[]).map(x=>[x.full_name,x.date_of_birth,x.passport_number].filter(Boolean).join(" | ")).join("\n");}
     $("pilgrim-submission-list").innerHTML=submissions.length?submissions.map(x=>'<div class="portal-row"><span><strong>'+escapeHtml(x.full_name||"Traveller details")+'</strong><small>'+escapeHtml(new Date(x.created_at).toLocaleDateString())+(x.admin_note?' · Meeqan: '+escapeHtml(x.admin_note):'')+'</small></span><span class="portal-pill">'+escapeHtml(x.status||"Submitted")+'</span></div>').join(""):'<div class="portal-empty">No details submitted yet.</div>';
     $("welcome-name").textContent="Welcome, "+(customer.full_name||"Customer");
     $("customer-email").textContent=customer.email||session.user.email||"";
@@ -99,7 +103,7 @@
     e.preventDefault();const status=$("pilgrim-message");status.textContent="Submitting your details securely…";
     const {data:{session}}=await client.auth.getSession();if(!session){status.textContent="Please sign in again.";return;}
     const {data:link}=await client.from("customer_accounts").select("customer_id").eq("user_id",session.user.id).maybeSingle();if(!link){status.textContent="Customer account link not found.";return;}
-    const family= $("pilgrim-family").value.split("\\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [full_name,date_of_birth,passport_number]=line.split("|").map(x=>x.trim());return {full_name,date_of_birth:date_of_birth||null,passport_number:passport_number||null};});
+    const family= $("pilgrim-family").value.split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [full_name,date_of_birth,passport_number]=line.split("|").map(x=>x.trim());return {full_name,date_of_birth:date_of_birth||null,passport_number:passport_number||null};});
     const paths=[];const file=$("pilgrim-document").files[0];
     if(file){if(file.size>10*1024*1024){status.textContent="Please choose a file smaller than 10 MB.";return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=session.user.id+"/pilgrim/"+Date.now()+"-"+safe;const {error:uploadError}=await client.storage.from("meeqan-private-documents").upload(path,file,{upsert:false,contentType:file.type});if(uploadError){status.textContent="Document upload failed: "+uploadError.message;return;}paths.push({path,name:file.name});}
     const payload={customer_id:link.customer_id,user_id:session.user.id,submission_type:"traveller_details",full_name:$("pilgrim-name").value.trim(),date_of_birth:$("pilgrim-dob").value||null,nationality:$("pilgrim-nationality").value.trim(),phone:$("pilgrim-phone").value.trim(),address:$("pilgrim-address").value.trim(),passport_number:$("pilgrim-passport").value.trim(),passport_issue_date:$("pilgrim-issue").value||null,passport_expiry_date:$("pilgrim-expiry").value||null,family_members:family,document_paths:paths,status:"submitted",submitted_at:new Date().toISOString()};
