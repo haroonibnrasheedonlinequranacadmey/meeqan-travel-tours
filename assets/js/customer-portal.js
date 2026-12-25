@@ -74,7 +74,9 @@
       client.from("payments").select("amount,currency,payment_method,reference_number,payment_date,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
       client.from("visa_cases").select("country,type,submitted,application_status,documents_status,passport_expiry,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20),
       client.from("flight_requests").select("airline,origin,destination,departure_date,return_date,passengers,status,reference_number,pnr,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20),
-      client.from("transport_requests").select("pickup_location,dropoff_location,pickup_at,vehicle_type,passengers,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20)
+      client.from("transport_requests").select("pickup_location,dropoff_location,pickup_at,vehicle_type,passengers,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20),
+      client.from("pilgrim_submissions").select("id,full_name,date_of_birth,nationality,phone,address,passport_number,passport_issue_date,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(10),
+      client.from("vouchers").select("voucher_number,verification_code,voucher_type,service_name,destination,start_date,end_date,guest_count,room_or_vehicle,currency,total_amount,status,hotel_address,room_type,lead_guest_name,created_at").eq("customer_id",customerId).in("status",["Final","Confirmed","Used","Expired"]).order("created_at",{ascending:false}).limit(30)
     ]);
     const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes].find(x=>x.error);
     if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
@@ -110,7 +112,8 @@
     const {error}=await client.from("pilgrim_submissions").insert(payload);if(error){status.textContent="Could not submit: "+error.message;return;}
     $("pilgrim-document").value="";status.textContent="Thank you. Your details have been sent to Meeqan for review.";await loadPortal();
   });
-\n  client.auth.onAuthStateChange((event) => {
+
+  client.auth.onAuthStateChange((event) => {
     if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Choose a new password for your account.");}
   });
   loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
