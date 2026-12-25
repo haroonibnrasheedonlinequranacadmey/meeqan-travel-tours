@@ -44,6 +44,9 @@ Deno.serve(async (req: Request) => {
   const { data: links, error: linksError } = await admin.from("customer_accounts")
     .select("user_id,customer_id,created_at,status,expires_at,booking_id");
   if (linksError) return json({ error: "Unable to load customer account links." }, 500);
+  const { data: bookings, error: bookingsError } = await admin.from("bookings")
+    .select("id,customer_id,booking_number,travel_date,return_date,status").order("created_at", { ascending: false });
+  if (bookingsError) return json({ error: "Unable to load customer bookings." }, 500);
   const { data: customers, error: customersError } = await admin.from("customers")
     .select("id,full_name,email,phone,country").order("created_at", { ascending: false });
   if (customersError) return json({ error: "Unable to load CRM customers." }, 500);
