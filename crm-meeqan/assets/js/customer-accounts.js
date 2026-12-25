@@ -89,7 +89,7 @@
   });
   const setSuggestedExpiry=(bookingId,inputId)=>{
     const booking=customerBookings.find(b=>b.id===bookingId);if(!booking?.return_date)return;
-    const date=new Date(booking.return_date+"T00:00:00");date.setDate(date.getDate()+7);
+    const parts=booking.return_date.split("-").map(Number);const date=new Date(Date.UTC(parts[0],parts[1]-1,parts[2]+7));
     $(inputId).value=date.toISOString().slice(0,10);
   };
   $("invite-booking").addEventListener("change",()=>setSuggestedExpiry($("invite-booking").value,"invite-expiry"));
