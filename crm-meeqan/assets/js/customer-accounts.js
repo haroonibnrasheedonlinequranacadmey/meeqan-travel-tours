@@ -52,7 +52,7 @@
   $("travel-doc-upload").addEventListener("click",async()=>{
     const userId=$("travel-doc-user").value,bookingId=$("travel-doc-booking").value,file=$("travel-doc-file").files[0],title=$("travel-doc-title").value.trim(),message=$("travel-doc-message");
     const account=linkedAccounts.find(x=>x.user_id===userId);
-    if(!account||!bookingId||!file||title.length<2){message.textContent="Select a pilgrim, booking, document file and title.";return;}
+    if(!account||!bookingId||!file||title.length<2){message.textContent="Select a pilgrim, booking, document file and title.";return;}\n    if(account.booking_id!==bookingId){message.textContent="Assign this booking to the pilgrim account first in Linked accounts.";return;}
     if(!["application/pdf","image/jpeg","image/png","image/webp"].includes(file.type)){message.textContent="Upload a PDF, JPG, PNG or WebP file.";return;}
     if(file.size>10*1024*1024){message.textContent="File must be smaller than 10 MB.";return;}
     const {data:{session}}=await client.auth.getSession();if(!session){message.textContent="Admin session expired. Sign in again.";return;}
