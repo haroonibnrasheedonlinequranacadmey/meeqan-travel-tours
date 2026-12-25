@@ -631,6 +631,7 @@ async function initPage(){
   if(page==="notifications")return initNotifications();
   if(page==="reports")return initReports();
   if(page==="settings")return initSettings();
+  if(page==="vouchers")return initVoucherPage();
   return initCrud();
 }
 (async()=>{if(await enforceLogin()){if(document.body.dataset.page==="login")await initLogin();else{try{await initPage()}catch(e){toast(e.message||"Unable to load CRM.",true)}}}})();
