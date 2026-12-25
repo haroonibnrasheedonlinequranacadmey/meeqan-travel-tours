@@ -216,9 +216,12 @@ async function openForm(row={}){
   let supplierOptions=[];
   if(page==="supplier-transactions" || page==="expenses"){
     const {data,error}=await supabaseClient.from("suppliers").select("id,supplier_code,name,status").order("name");
-    if(error){toast(error.message||"Unable to load registered suppliers.",true);return}
+    if(error){
+      if(page==="supplier-transactions"){toast(error.message||"Unable to load registered suppliers.",true);return}
+      console.warn("Optional expense supplier list unavailable:",error.message);
+    }
     supplierOptions=(data||[]).filter(s=>row.id||String(s.status||"").toLowerCase()==="active");
-    if(!supplierOptions.length){
+    if(page==="supplier-transactions" && !supplierOptions.length){
       toast(row.id?"The linked supplier could not be found. Refresh and try again.":"Add an active supplier in Suppliers before recording a bill, payment or refund.",true);
       return;
     }
