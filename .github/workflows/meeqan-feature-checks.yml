@@ -47,7 +47,7 @@ jobs:
           for page in crm.glob('*.html'):
               html = page.read_text(encoding='utf-8')
               versions = re.findall(r'assets/js/crm\.js\?v=([0-9.]+)', html)
-              expected = '20261225.40' if page.name == 'packages.html' else ('20261225.39' if page.name in ['hotels.html', 'flights.html', 'transport.html', 'visas.html', 'bookings.html'] else ('20261225.35' if page.name == 'vouchers.html' else ('20261225.33' if page.name == 'expenses.html' else '20261225.31')))
+              expected = '20261225.40' if page.name == 'packages.html' else ('20261225.39' if page.name in ['hotels.html', 'flights.html', 'transport.html', 'visas.html', 'bookings.html'] else ('20261225.35' if page.name == 'vouchers.html' else ('20261225.33' if page.name == 'expenses.html' else ('20261225.32' if page.name == 'dashboard.html' else '20261225.31'))))
               if any(version != expected for version in versions):
                   stale.append(page.name)
           router = re.search(r'async function initPage\(\)\s*\{(.*?)\n\}', source, re.S)
@@ -58,7 +58,7 @@ jobs:
               raise SystemExit('CRM must have exactly one login/bootstrap initializer')
           if stale:
               raise SystemExit('CRM script cache version is stale on: ' + ', '.join(stale))
-          print(f'All {len(ids)} CRM module pages exist; CRM script cache version is current.')
+          fleet = crm / 'fleet-manager.html'\n  if not fleet.is_file(): raise SystemExit('Fleet & Service Media Manager page is missing')\n  print(f'All {len(ids)} CRM module pages exist; Fleet Manager is present; CRM script cache version is current.')
           PY
       - name: Verify package calculator integration
         run: |
