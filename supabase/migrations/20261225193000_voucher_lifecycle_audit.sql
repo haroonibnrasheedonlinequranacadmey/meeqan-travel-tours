@@ -26,7 +26,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = ''
-as $
+as $$
 declare
   v_role text := private.crm_role();
 begin
@@ -45,7 +45,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 revoke all on function public.enforce_voucher_status_rules() from public, anon, authenticated;
 drop trigger if exists vouchers_enforce_status_rules on public.vouchers;
 create trigger vouchers_enforce_status_rules
