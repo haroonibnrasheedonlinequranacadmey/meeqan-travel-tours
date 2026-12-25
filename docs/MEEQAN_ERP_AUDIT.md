@@ -136,3 +136,14 @@ This section supersedes earlier branch/PR status statements above.
 Supabase Security Advisor still reports `auth_leaked_password_protection` as disabled. This is an Auth project setting, not a database setting, and no connected project-configuration write action is available in this session. It must be enabled in the Supabase Dashboard under Authentication / Email settings. Supabase documentation states leaked-password protection is available on Pro plan and above. The CRM Settings page now links directly to the correct project's Auth settings.
 
 Authenticated browser testing with real Admin and Staff sessions remains outstanding; the database-side negative tests do not replace a full logged-in upload and assignment test.
+
+
+## Profile and visa-document follow-up — 2026-12-25
+
+- Applied and committed migration `20261225172600_add_self_service_profile_contact_fields.sql` to the existing Supabase project. Added `profiles.address`, `profiles.mobile`, and `profiles.phone`.
+- Added `public.update_my_profile_contact(text,text,text)`, a narrowly scoped SECURITY DEFINER RPC that only updates the signed-in user's own three contact fields, enforces field-length limits, and does not accept a user ID or role. Execute is revoked from PUBLIC/anon and granted to authenticated users.
+- CRM Settings now loads and saves Address, Mobile and Phone through that RPC. Full name, email and role remain read-only.
+- Added a Private Visa Documents panel to Visa Management. Active Admin/Staff users can upload PDF/PNG/JPEG/WebP files up to 10 MB to the private Storage bucket, list files per visa case, and obtain signed download links that expire after 60 seconds. The files remain private in Storage; no passport or visa file is published through the public website.
+- CI now validates the profile RPC/migration and visa document upload, role, type, size and signed-link safeguards.
+- Live browser validation is still required with an authenticated Admin/Staff account for actual upload/download and profile save. No account credentials were used or requested.
+- Password history enforcement remains unimplemented: Supabase Auth does not expose a safe browser-only password-history API. Do not treat front-end checks as password-history enforcement.
