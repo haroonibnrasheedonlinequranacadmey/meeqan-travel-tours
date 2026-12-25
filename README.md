@@ -5,7 +5,7 @@ Public travel website and private staff CRM for Meeqan Travel & Tours.
 ## Public website
 The marketing website is a static GitHub Pages site. Main pages include Home, About, Hajj & Umrah packages, hotels, flights, tours, services, visa information, transport, companies, careers, and contact.
 
-## Private CRM
+## Customer portal (in development on feature branch)\n- Customer entry: `customer-portal.html`\n- Customer sign-up creates a separate customer record and trusted Auth-to-customer mapping through the database trigger.\n- Customer data is read-only and scoped by RLS to the signed-in customer's linked record.\n- The portal foundation migration is `supabase/migrations/20261225133000_customer_portal_foundation.sql`; it must be reviewed and applied to the existing Supabase project before the portal can authenticate successfully.\n- Existing customers whose email already exists in CRM are not auto-linked by email; they must be linked through a secure staff-controlled workflow to prevent account takeover.\n\n## Private CRM
 - Public CRM entry: `crm-login.html`
 - Protected CRM workspace: `crm-meeqan/dashboard.html`
 - CRM modules: customers, inquiries, bookings, packages, hotels, flight requests, transport requests, visa cases, tours, payments, staff, reports, website content, notifications, and settings.
