@@ -650,3 +650,16 @@ body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
   box-shadow: none !important;
   filter: none !important;
 }
+
+
+.report-filters{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:14px;padding:18px;border-bottom:1px solid var(--line);align-items:end}
+.report-filters .field{margin:0}.report-filters label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.report-filters input,.report-filters select{width:100%;min-height:42px;border:1px solid var(--line);border-radius:8px;padding:9px;background:#fff;color:var(--ink)}
+.report-tables{display:grid;gap:22px;padding:18px}.report-tables section{min-width:0}.report-tables h3{font-size:15px;margin:0 0 10px;color:var(--navy)}
+.report-tables .table-wrap{overflow-x:auto}.report-tables table{width:100%;border-collapse:collapse;min-width:560px}
+.report-tables th,.report-tables td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}
+.report-tables th{background:#f0f5f9;color:#314b61}.report-tables strong{color:var(--navy)}
+#report-currency-cards{padding:16px 18px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+@media(max-width:850px){.report-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.report-filters{grid-template-columns:1fr}.report-tables{padding:12px}.report-filters{padding:12px}}
+@media print{.sidebar,.topbar,.report-filters,#report-print,.toast{display:none!important}.app{display:block}.main{width:100%}.content{padding:0}.report-tables{break-inside:avoid}.panel{box-shadow:none;border:0}}

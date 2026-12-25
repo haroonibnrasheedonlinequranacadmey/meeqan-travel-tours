@@ -1,0 +1,65 @@
+name: Meeqan feature branch checks
+on:
+  push:
+    branches:
+      - feature/meeqan-erp-reconciled
+  pull_request:
+    branches:
+      - main
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check every project JavaScript file
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -d '' files < <(find . -type f -name '*.js' -not -path './.git/*' -not -path '*/node_modules/*' -print0)
+          echo "Checking ${#files[@]} JavaScript files"
+          for file in "${files[@]}"; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Verify local HTML asset references
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import sys
+          root = Path('.').resolve()
+          errors = []
+          class Checker(HTMLParser):
+              def __init__(self, file):
+                  super().__init__()
+                  self.file = file
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for key in ('src', 'href'):
+                      value = attrs.get(key, '')
+                      if not value or value.startswith(('#', 'http://', 'https://', 'mailto:', 'tel:', 'data:', 'javascript:')):
+                          continue
+                      value = value.split('#', 1)[0].split('?', 1)[0]
+                      if not value:
+                          continue
+                      target = (self.file.parent / value).resolve()
+                      if not target.exists():
+                          errors.append(f'{self.file}: missing {key}={value}')
+          for file in root.rglob('*.html'):
+              if '.git' in file.parts or 'node_modules' in file.parts:
+                  continue
+              parser = Checker(file)
+              try:
+                  parser.feed(file.read_text(encoding='utf-8'))
+              except Exception as exc:
+                  errors.append(f'{file}: HTML parse error: {exc}')
+          if errors:
+              print('\n'.join(errors))
+              sys.exit(1)
+          print('All local HTML src/href references resolve.')
+          PY

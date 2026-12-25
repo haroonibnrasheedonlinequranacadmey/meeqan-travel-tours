@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Customer Portal Accounts | Meeqan CRM</title><link rel="stylesheet" href="assets/css/crm.css?v=20261225.23"></head>
+<body data-page="customer-accounts">
+<div class="app">
+<aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark">M</span><span><strong>MEEQAN CRM</strong><small>TRAVEL & TOURS</small></span></a><div class="nav-label">ADMINISTRATION</div><nav class="nav"><a href="dashboard.html"><span class="nav-icon">▦</span>Dashboard</a><a href="customers.html"><span class="nav-icon">♙</span>Customers</a><a href="staff.html"><span class="nav-icon">♧</span>Staff Management</a><a class="active" href="customer-accounts.html"><span class="nav-icon">◎</span>Customer Portal Accounts</a></nav><div class="sidebar-bottom">CRM Workspace<br><span>Admin-only access</span></div></aside>
+<main class="main"><header class="topbar"><div class="topbar-left"><a class="btn" href="dashboard.html">← Dashboard</a><div><h2>Customer Portal Accounts</h2><p>Securely link verified portal users with existing CRM customers.</p></div></div><div class="user-chip"><div class="avatar">M</div><div><strong id="admin-name">CRM Admin</strong><small>Admin access</small></div><button class="btn" id="logout">Exit</button></div></header>
+<div class="content">
+<div class="page-head"><div><div class="eyebrow">Meeqan Travel & Tours · Administration</div><h1>Customer Account Linking</h1><p>Existing customers are never linked by email automatically. Review the verified account and select the correct customer record.</p></div></div>
+<div class="panel" style="margin-bottom:18px"><div class="panel-head"><div><h3>Link a verified portal account</h3><span class="muted">Linking grants this login access to that customer's portal records.</span></div></div>
+<div class="form-grid" style="padding:18px">
+<div class="field"><label for="portal-user">Verified customer portal user</label><select id="portal-user"><option value="">Loading portal users…</option></select></div>
+<div class="field"><label for="crm-customer">Existing CRM customer</label><select id="crm-customer"><option value="">Loading CRM customers…</option></select></div>
+<div class="field full"><p class="muted" id="link-message" aria-live="polite">Loading secure account records…</p></div>
+<div class="field full"><button class="btn primary" id="link-button" disabled>Link Customer Account</button></div>
+</div></div>
+<section class="panel" style="margin-bottom:18px"><div class="panel-head"><div><h3>Pending portal accounts</h3><span class="muted" id="pending-count">Loading…</span></div></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Email verification</th><th>Registered</th></tr></thead><tbody id="pending-rows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div></section>
+<section class="panel"><div class="panel-head"><div><h3>Linked accounts</h3><span class="muted" id="linked-count">Loading…</span></div></div><div class="table-wrap"><table><thead><tr><th>Portal email</th><th>CRM customer</th><th>Customer email</th><th>Linked date</th></tr></thead><tbody id="linked-rows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div></section>
+</div></main></div><div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/js/supabase-config.js?v=20261225.1"></script><script src="assets/js/customer-accounts.js?v=20261225.1"></script></body></html>

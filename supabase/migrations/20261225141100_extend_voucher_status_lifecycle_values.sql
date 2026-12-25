@@ -1,0 +1,2 @@
+alter table public.vouchers drop constraint if exists vouchers_status_check;
+alter table public.vouchers add constraint vouchers_status_check check(status = any(array['Draft','Final','Void','Pending','Confirmed','Cancelled','Used','Expired']::text[]));

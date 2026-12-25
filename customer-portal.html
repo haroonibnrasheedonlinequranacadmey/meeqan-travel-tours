@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b36">
+<meta name="description" content="Secure Meeqan Travel & Tours customer portal.">
+<title>Customer Portal | Meeqan Travel & Tours</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/meeqan-mark.svg">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.portal-wrap{min-height:70vh;padding:48px 18px;background:linear-gradient(135deg,#f2f7f4,#fff 55%,#edf5f1)}
+.portal-shell{width:min(100%,1050px);margin:auto}.portal-heading{text-align:center;margin:0 auto 28px;max-width:680px}.portal-heading h1{color:#073b36;margin:8px 0;font-size:clamp(30px,5vw,44px)}.portal-heading p{color:#53645f;line-height:1.7}
+.portal-card{background:#fff;border:1px solid #dce8e2;border-radius:20px;padding:clamp(22px,4vw,34px);box-shadow:0 16px 48px rgba(7,59,54,.09)}
+.portal-auth{max-width:520px;margin:auto}.portal-tabs{display:flex;gap:8px;background:#f1f6f3;border-radius:12px;padding:5px;margin-bottom:20px}.portal-tabs button{flex:1;border:0;border-radius:9px;padding:11px;background:transparent;color:#31534a;font-weight:700;cursor:pointer}.portal-tabs button.active{background:#073b36;color:white}
+.portal-form label{display:block;margin:14px 0 6px;color:#183d37;font-weight:650}.portal-form input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #cbd9d3;border-radius:10px;font:inherit}.portal-form button,.portal-primary{border:0;border-radius:10px;background:#073b36;color:#fff;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}.portal-form button{width:100%;margin-top:20px}.portal-form button:disabled{opacity:.6;cursor:wait}.portal-message{min-height:1.5em;color:#52645f;line-height:1.5}.portal-message.error{color:#a12a2a}.portal-message.success{color:#146c43}.portal-small{font-size:13px;color:#687a74}.portal-link{color:#087b69;font-weight:650;text-decoration:none}.portal-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.portal-top h2{margin:0;color:#073b36}.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.portal-stat{background:#f4f8f6;border:1px solid #e1ebe6;border-radius:14px;padding:18px}.portal-stat strong{display:block;font-size:26px;color:#073b36}.portal-stat span{font-size:13px;color:#61716b}.portal-section{margin-top:22px}.portal-section h3{color:#073b36;margin:0 0 12px}.portal-list{display:grid;gap:10px}.portal-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px;border:1px solid #e5ece8;border-radius:12px}.portal-row strong{display:block;color:#203d35}.portal-row small{display:block;color:#697a74;margin-top:4px}.portal-pill{border-radius:999px;padding:6px 10px;background:#edf6f1;color:#146c43;font-size:12px;font-weight:700;white-space:nowrap}.portal-empty{padding:18px;background:#f7faf8;border-radius:12px;color:#61716b}.portal-dashboard[hidden],.portal-auth[hidden],.portal-form[hidden]{display:none!important}
+@media(max-width:650px){.portal-grid{grid-template-columns:1fr}.portal-row{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body id="top">
+<div class="topbar"><div class="container topbar-inner"><span>Thoughtful journeys. Trusted guidance.</span><div><a href="mailto:info.meeqanofficial@gmail.com">info.meeqanofficial@gmail.com</a></div></div></div>
+<header class="site-header"><div class="container nav-wrap">
+<a class="brand" href="index.html" aria-label="Meeqan Travel & Tours home"><img src="assets/images/meeqan-logo.svg" alt="Meeqan Travel & Tours logo"></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+<nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="umrah-packages.html">Hajj &amp; Umrah</a><a href="services.html">Services</a><a href="contact-us.html">Contact</a><a class="nav-cta" href="crm-login.html">Staff Login</a></nav>
+</div></header>
+<main class="portal-wrap"><div class="portal-shell">
+<div class="portal-heading"><p class="eyebrow">MEEQAN CUSTOMER SERVICES</p><h1>Your Travel, In One Place</h1><p>Sign in securely to view your Meeqan bookings, payment records and travel-service updates.</p></div>
+<section class="portal-card portal-auth" id="auth-panel">
+<div class="portal-tabs"><button type="button" class="active" id="tab-login">Sign In</button><button type="button" id="tab-register">Create Account</button></div>
+<form class="portal-form" id="login-form">
+<label for="login-email">Email address</label><input id="login-email" type="email" autocomplete="email" required>
+<label for="login-password">Password</label><input id="login-password" type="password" autocomplete="current-password" required>
+<p style="text-align:right;margin:12px 0 0"><a class="portal-link" href="#" id="forgot-link">Forgot password?</a></p>
+<button type="submit">Sign In to Customer Portal</button>
+</form>
+<form class="portal-form" id="register-form" hidden>
+<label for="register-name">Full name</label><input id="register-name" autocomplete="name" maxlength="120" required>
+<label for="register-email">Email address</label><input id="register-email" type="email" autocomplete="email" required>
+<label for="register-phone">Phone / WhatsApp</label><input id="register-phone" type="tel" autocomplete="tel" maxlength="40">
+<label for="register-country">Country</label><input id="register-country" autocomplete="country-name" maxlength="80">
+<label for="register-password">Create password</label><input id="register-password" type="password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Create Customer Account</button>
+<p class="portal-small">Use an email address you control. You may need to verify it before signing in.</p>
+</form>
+<form class="portal-form" id="reset-form" hidden>
+<label for="reset-email">Email address</label><input id="reset-email" type="email" autocomplete="email" required>
+<button type="submit">Send Password Reset Email</button>
+<p style="text-align:center"><a class="portal-link" href="#" id="back-login">Back to sign in</a></p>
+</form>
+<form class="portal-form" id="new-password-form" hidden>
+<label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required>
+<label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required>
+<button type="submit">Update Password</button>
+</form>
+<p class="portal-message" id="auth-message" role="status" aria-live="polite"></p>
+</section>
+<section class="portal-card portal-dashboard" id="dashboard-panel" hidden>
+<div class="portal-top"><div><p class="eyebrow">CUSTOMER DASHBOARD</p><h2 id="welcome-name">Welcome</h2><p class="portal-small" id="customer-email"></p></div><button class="portal-primary" id="signout-button" type="button">Sign Out</button></div>
+<div class="portal-grid"><div class="portal-stat"><strong id="booking-count">0</strong><span>Bookings</span></div><div class="portal-stat"><strong id="invoice-count">0</strong><span>Invoices</span></div><div class="portal-stat"><strong id="payment-count">0</strong><span>Payment records</span></div><div class="portal-stat"><strong id="visa-count">0</strong><span>Visa applications</span></div><div class="portal-stat"><strong id="quotation-count">0</strong><span>Quotations</span></div></div>
+<div class="portal-section"><h3>My Bookings</h3><div class="portal-list" id="booking-list"><div class="portal-empty">Loading bookings…</div></div></div>
+<div class="portal-section"><h3>My Quotations</h3><div class="portal-list" id="quotation-list"><div class="portal-empty">Loading quotations…</div></div></div>
+<div class="portal-section"><h3>My Invoices</h3><div class="portal-list" id="invoice-list"><div class="portal-empty">Loading invoices…</div></div></div>
+<div class="portal-section"><h3>Flight Updates</h3><div class="portal-list" id="flight-list"><div class="portal-empty">Loading flight requests…</div></div></div>
+<div class="portal-section"><h3>Transport Updates</h3><div class="portal-list" id="transport-list"><div class="portal-empty">Loading transport requests…</div></div></div>
+<div class="portal-section"><h3>My Payments</h3><div class="portal-list" id="payment-list"><div class="portal-empty">Loading payment records…</div></div></div>
+<div class="portal-section"><h3>Visa Updates</h3><div class="portal-list" id="visa-list"><div class="portal-empty">Loading visa updates…</div></div></div>
+<p class="portal-small">For changes, ticket copies, document uploads or assistance, contact Meeqan Travel &amp; Tours. A displayed booking status is not a third-party ticket or visa confirmation.</p>
+</section>
+</div></main>
+<footer class="site-footer"><div class="container footer-bottom"><span>© <span id="year"></span> Meeqan Travel &amp; Tours</span><a href="index.html">Back to website</a></div></footer>
+<script src="assets/js/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="crm-meeqan/assets/js/supabase-config.js?v=20261225.1"></script>
+<script src="assets/js/customer-portal.js?v=20261225.2"></script>
+</body></html>

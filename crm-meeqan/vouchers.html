@@ -10,8 +10,22 @@
 <main class="main"><header class="topbar"><div class="topbar-left"><button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button><div><h2>Voucher Management</h2><p id="today"></p></div></div><div class="user-chip"><div class="avatar">M</div><div><strong>CRM User</strong><small>Connecting to Supabase…</small></div><button class="btn" id="logout">Exit</button></div></header>
 <div class="content"><div class="page-head"><div><div class="eyebrow">Meeqan Travel & Tours · CRM</div><h1>Voucher Management</h1><p>Create, manage, print and share customer service vouchers linked with existing bookings.</p></div></div>
 <section class="panel"><div class="panel-head"><div><h3>Travel vouchers</h3><span class="muted" id="voucher-count">Loading…</span></div><div class="actions"><button class="btn primary" id="voucher-add">＋ Create Voucher</button></div></div>
-<div class="toolbar"><input id="voucher-search" class="search" placeholder="Search voucher number, customer, service or destination…" aria-label="Search vouchers"></div>
+<div class="toolbar voucher-filters">
+<input id="voucher-search" class="search" placeholder="Search voucher, customer, group, package or PNR…" aria-label="Search vouchers">
+<select id="filter-status"><option value="">All statuses</option><option>Draft</option><option>Final</option><option>Void</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option><option>Used</option><option>Expired</option></select>
+<input id="filter-group" placeholder="Group name"><input id="filter-family" placeholder="Family head">
+<input id="filter-branch" placeholder="Branch"><input id="filter-visa" placeholder="Visa company / Shirkah">
+<select id="filter-makkah"><option value="">All Makkah hotels</option></select><select id="filter-madinah"><option value="">All Madinah hotels</option></select>
+<input id="filter-room" placeholder="Room type">
+<label class="filter-check"><input id="filter-unbooked" type="checkbox"> Without booking</label>
+<label>Voucher date from <input id="filter-voucher-from" type="date"></label><label>to <input id="filter-voucher-to" type="date"></label>
+<label>Departure from <input id="filter-departure-from" type="date"></label><label>to <input id="filter-departure-to" type="date"></label>
+<label>Return from <input id="filter-return-from" type="date"></label><label>to <input id="filter-return-to" type="date"></label>
+<label>Records <select id="filter-limit"><option>50</option><option>100</option><option>250</option><option>500</option><option>1000</option><option value="All">All</option></select></label>
+<button type="button" class="btn" id="voucher-filter-reset">Reset filters</button>
+</div>
 <div class="table-wrap"><table><thead><tr><th>Voucher No.</th><th>Customer</th><th>Type / Service</th><th>Destination</th><th>Travel dates</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody id="voucher-rows"><tr><td colspan="8" class="empty">Loading vouchers…</td></tr></tbody></table></div></section>
+<section class="panel" id="voucher-history-panel" hidden style="margin-top:18px"><div class="panel-head"><div><h3 id="voucher-history-title">Voucher status history</h3><span class="muted">Audit trail of status changes</span></div><button class="btn" type="button" id="voucher-history-close">Close</button></div><div class="table-wrap"><table><thead><tr><th>Date / Time</th><th>Previous status</th><th>New status</th><th>Reason / Note</th></tr></thead><tbody id="voucher-history-rows"><tr><td colspan="4" class="empty">Select History on a voucher.</td></tr></tbody></table></div></section>
 <div class="modal-backdrop" id="voucher-modal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="voucher-modal-title"><div class="modal-head"><h3 id="voucher-modal-title">Create Voucher</h3><button class="icon-btn" id="voucher-close" aria-label="Close">✕</button></div>
 <form id="voucher-form"><input type="hidden" id="v-id"><div class="form-grid">
 <div class="field"><label for="v-customer">Link customer</label><select id="v-customer"><option value="">Select customer (optional)</option></select></div>
@@ -19,6 +33,12 @@
 <div class="field"><label for="v-customer-name">Customer name *</label><input id="v-customer-name" required maxlength="160"></div>
 <div class="field"><label for="v-phone">Customer phone / WhatsApp</label><input id="v-phone" type="tel" maxlength="40"></div>
 <div class="field"><label for="v-type">Voucher type *</label><select id="v-type" required><option>Hotel</option><option>Flight/Ticket</option><option>Transport</option><option>Umrah Package</option><option>Tour/Ziyarat</option><option>Other</option></select></div>
+<div class="field"><label for="v-group-name">Group name</label><input id="v-group-name" maxlength="160" placeholder="Umrah group / batch"></div>
+<div class="field"><label for="v-family-head">Family head</label><input id="v-family-head" maxlength="160"></div>
+<div class="field"><label for="v-branch">Branch</label><input id="v-branch" maxlength="120"></div>
+<div class="field"><label for="v-visa-company">Visa company / Shirkah</label><input id="v-visa-company" maxlength="160"></div>
+<div class="field"><label for="v-makkah-hotel">Makkah hotel</label><select id="v-makkah-hotel"><option value="">Select hotel</option></select></div>
+<div class="field"><label for="v-madinah-hotel">Madinah hotel</label><select id="v-madinah-hotel"><option value="">Select hotel</option></select></div>
 <div class="field"><label for="v-service">Service / package details</label><input id="v-service" maxlength="180" placeholder="e.g. 5 nights Makkah hotel"></div>
 <div class="field"><label for="v-supplier">Supplier / Hotel / Airline</label><input id="v-supplier" maxlength="160"></div>
 <div class="field"><label for="v-reference">Supplier booking reference / PNR</label><input id="v-reference" maxlength="100"></div>
@@ -33,13 +53,14 @@
 <div class="field"><label for="v-lead-guest">Lead guest / passenger name</label><input id="v-lead-guest" maxlength="160"></div>
 <div class="field full"><label for="v-service-details">Service-specific details / inclusions</label><textarea id="v-service-details" rows="3" placeholder="Flight segments, hotel meal plan, transport vehicle details, ziyarat inclusions…"></textarea></div>
 <div class="field"><label for="v-destination">Destination / Route</label><input id="v-destination" maxlength="180" placeholder="e.g. Makkah → Madinah"></div>
+<div class="field"><label for="v-voucher-date">Voucher date</label><input id="v-voucher-date" type="date"></div>
 <div class="field"><label for="v-start">Start / Check-in / Departure</label><input id="v-start" type="date"></div>
 <div class="field"><label for="v-end">End / Check-out / Return</label><input id="v-end" type="date"></div>
 <div class="field"><label for="v-guests">Guests / Passengers</label><input id="v-guests" type="number" min="1" max="1000" value="1" required></div>
 <div class="field"><label for="v-room">Room / Vehicle / Seat details</label><input id="v-room" maxlength="180"></div>
 <div class="field"><label for="v-currency">Currency</label><select id="v-currency"><option>PKR</option><option>SAR</option><option>USD</option><option>AED</option><option>GBP</option><option>EUR</option></select></div>
 <div class="field"><label for="v-amount">Total amount</label><input id="v-amount" type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label for="v-status">Voucher status</label><select id="v-status"><option>Pending</option><option>Confirmed</option><option>Cancelled</option><option>Used</option><option>Expired</option></select></div>
+<div class="field"><label for="v-status">Voucher status</label><select id="v-status"><option>Draft</option><option>Final</option><option>Void</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option><option>Used</option><option>Expired</option></select></div>
 <div class="field full"><label for="v-notes">Notes / instructions</label><textarea id="v-notes" rows="2"></textarea></div>
 <div class="field full"><label for="v-terms">Terms & conditions</label><textarea id="v-terms" rows="3" placeholder="Supplier conditions, check-in rules, cancellation terms…"></textarea></div>
 </div><div class="modal-foot"><button type="button" class="btn" id="voucher-cancel">Cancel</button><button type="submit" class="btn primary">Save Voucher</button></div></form></div></div>
