@@ -19,7 +19,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Lolo-Al-Falah-4-2.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/lolo-al-falah/",
     "description": "Lolo Al Falah Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -34,7 +33,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/lolo-al-falah/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -76,7 +74,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/4a497f8e-d0ba-4736-b377-3e5097b260a5-1024x1024.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/dhaif-ajyad/",
     "description": "Dhaif Ajyad Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -91,7 +88,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/dhaif-ajyad/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -135,7 +131,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20240820-WA0639-768x1021.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/areej-al-wafa/",
     "description": "Areej Al Wafa Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -150,7 +145,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/areej-al-wafa/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -195,7 +189,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-12-at-11.55.41-AM-768x1020.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/nawarat-al-shams-3/",
     "description": "Nawara Al Shams 3 Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -211,7 +204,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/nawarat-al-shams-3/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -260,7 +252,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20240611-WA0077-768x1021.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/shams-al-zahbi/",
     "description": "Shams Al Zahbi Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -276,7 +267,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/shams-al-zahbi/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -321,7 +311,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/8fa0fe28-64a9-4179-a0d0-32d7c5e9cd2e-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/areej-al-zahbi/",
     "description": "Areej Al Zahbi Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -337,7 +326,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/areej-al-zahbi/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -371,7 +359,6 @@ window.MEEQAN_HOTELS = [
     "slug": "arfat-golden-rushd",
     "image": "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-4-1.jpg",
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/arfat-golden-rushd/",
     "gallery": [
       "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-4-1.jpg",
       "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-5.jpg",
@@ -396,7 +383,6 @@ window.MEEQAN_HOTELS = [
       "ROOM SERVICE",
       "GENDER-WISE SHARING"
     ],
-    "sourcePage": "https://meezabgroup.com/hotels/arfat-golden-rushd/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -438,7 +424,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/ec97edb0-5690-4074-8134-3ed77d0824f0-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/diwan-al-bait/",
     "description": "Diwan Al Bait Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -454,7 +439,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/diwan-al-bait/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -496,7 +480,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/ad920459-f1f1-4fac-98e3-2f8ac5d2b201-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/badar-al-massa-hotel/",
     "description": "Badar Al Massa Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -511,7 +494,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/badar-al-massa-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -553,7 +535,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/c9aa3da4-c555-418e-9e5f-77b2334b80f3-1024x1024.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/saif-al-majd-hotel/",
     "description": "Saif Al Majd Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -569,7 +550,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/saif-al-majd-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -613,7 +593,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/0e1576c0-7c7a-45b9-b3aa-4f7fcd43a220-1-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/milla-1-hotel/",
     "description": "Milla 1 Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -628,7 +607,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/milla-1-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -673,7 +651,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/08927332-cdb2-4593-856c-7ffec7358277-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/milla-2-hotel/",
     "description": "Milla 2 Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -689,7 +666,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/milla-2-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -731,7 +707,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/60215607-c32b-4da6-a0b6-4308615ed99d-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/rukan-al-zawia/",
     "description": "Rukan Al Zawia Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests visiting the Holy City for Umrah.",
     "facilities": [
       "24/7 RECEPTION",
@@ -747,7 +722,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/rukan-al-zawia/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -789,7 +763,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/66264665-c150-4d9f-b28c-cbf8c6ce76fb-1024x1024.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/taj-fiddi-hotel/",
     "description": "Taj Faddi Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests visiting the Holy City for Umrah.",
     "facilities": [
       "24/7 RECEPTION",
@@ -805,7 +778,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/taj-fiddi-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -850,7 +822,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2025-05-15-at-23.55.21_ff916dcd-768x478.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/that-hotel/",
     "description": "That Hotel offers comfortable accommodation with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests visiting Makkah for Umrah and religious activities.",
     "facilities": [
       "24/7 RECEPTION",
@@ -866,7 +837,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/that-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -915,7 +885,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/326974179.jpg-768x512.jpeg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/park-inn-hotel/",
     "description": "Park Inn Hotel is a comfortable accommodation option in Aziziyah, Makkah, offering convenient facilities for Umrah pilgrims. With shuttle service, free Wi-Fi, air-conditioned rooms, 24/7 reception, elevators, room service, and family-sharing options, the hotel provides a comfortable and hassle-free stay during your pilgrimage.",
     "facilities": [
       "24/7 RECEPTION",
@@ -930,7 +899,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/park-inn-hotel/",
     "roomTypes": [
       {
         "value": "Double",
@@ -967,7 +935,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/ARAFAT-ZAHBI-Main.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/arfat-zabhi/",
     "description": "Arfat Zabhi Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -982,7 +949,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/arfat-zabhi/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1020,7 +986,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/0a2d3d5a-efe4-43d2-ba2d-67996da30906-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/time-ruba-hotel/",
     "description": "Time Ruba Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1035,7 +1000,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/time-ruba-hotel/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1073,7 +1037,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/69ae5f5a-456b-4d2a-a617-73fae8367eee-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/fakhir-al-azizia/",
     "description": "Fakhir Al Azizia Hotel offers comfortable accommodation in Makkah, providing convenient access for Umrah pilgrims. The hotel features comfortable rooms and essential facilities for a pleasant and relaxing stay.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1088,7 +1051,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/fakhir-al-azizia/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1131,7 +1093,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/SNOWD-HOTEL-PICTURES-PDF_Page_5-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/snood-hotel/",
     "description": "Snood Hotel offers comfortable accommodation in Makkah, with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1146,7 +1107,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/snood-hotel/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1184,7 +1144,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20250719-WA0003.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/qilla-ajyad-hotel/",
     "description": "Qilla Ajyad Hotel offers comfortable accommodation in Makkah with essential facilities for pilgrims. Its convenient location makes it a suitable choice for guests visiting the Holy City for Umrah and other religious activities.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1199,7 +1158,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/qilla-ajyad-hotel/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1241,7 +1199,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/5061afb9-f7cf-44c1-af2c-b59ec741da27-768x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/al-kiswah-towers/",
     "description": "Al Kiswah Towers offers comfortable accommodation in Makkah with modern facilities and spacious rooms. It is a convenient choice for pilgrims visiting the Holy City for Umrah, providing a pleasant and relaxing stay.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1255,7 +1212,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/al-kiswah-towers/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1296,7 +1252,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-04-768x512.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/rama-al-madinah/",
     "description": "Rama Al Madinah is located in South Markazia, just 100 meters from Masjid Al-Nabawi. It offers comfortable accommodation with free Wi-Fi, air conditioning, room service, elevators, lockers, and 24/7 reception.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1311,7 +1266,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/rama-al-madinah-hotel/",
     "roomTypes": [
       {
         "value": "Double",
@@ -1352,7 +1306,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Rama-AL-Madinah-Hotel-04-768x512.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/rama-al-madinah-hotel/",
     "description": "Rama Al Madinah is located in South Markazia, just 100 meters from Masjid Al-Nabawi. It offers comfortable accommodation with free Wi-Fi, air conditioning, room service, elevators, lockers, and 24/7 reception.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1368,7 +1321,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/rama-al-madinah-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1413,7 +1365,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-05-23-at-10.41.05-PM-1-1-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/ergwan-al-madinah/",
     "description": "Ergwan Al Madinah Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests visiting the Holy City and performing religious activities.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1429,7 +1380,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/ergwan-al-madinah/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1478,7 +1428,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20250120-WA0954-1-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/taif-nibras-hotel/",
     "description": "Taif Nibras Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1493,7 +1442,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/taif-nibras-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1535,7 +1483,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/JODH-MARJAN-Main.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/burj-muwaddah/",
     "description": "Burj Muwaddah Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests visiting the Holy City and performing religious activities.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1551,7 +1498,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/burj-muwaddah/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1599,7 +1545,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-11-at-3.13.59-PM-1-1-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/burj-al-mukhtara/",
     "description": "Burj Al Mukhtara Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests visiting the Holy City and performing religious activities.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1615,7 +1560,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/burj-al-mukhtara/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1667,7 +1611,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-06-06-at-4.46.14-PM-4-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/manazil-majd/",
     "description": "Manazil Majd Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1683,7 +1626,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/manazil-majd/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1727,7 +1669,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2026-07-07-at-4.46.50-PM-1-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/nuzul-waha-madain/",
     "description": "Nuzul Waha Madain is a comfortable hotel in Madinah, offering convenient accommodation for pilgrims and visitors. The hotel provides a pleasant stay with essential facilities and easy access to important places in the city.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1743,7 +1684,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/nuzul-waha-madain/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1787,7 +1727,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/55555555555555555-1024x768.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/abraj-alam-al-najoom/",
     "description": "Abraj Alam Al Najoom is a comfortable hotel in Madinah, located in the Al Zahida area on Quba Road. It is approximately 550 meters from Masjid an-Nabawi, offering pilgrims a convenient location during their stay.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1803,7 +1742,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/abraj-alam-al-najoom/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1845,7 +1783,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/c21c70ec-ce30-48db-9ec2-ccd350d85904-1024x1024.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/anwar-al-awali/",
     "description": "Anwar Al Awali Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1861,7 +1798,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/anwar-al-awali/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1911,7 +1847,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20260217-WA0399-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/essa-karim-hotel/",
     "description": "Essa Karim Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1927,7 +1862,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/essa-karim-hotel/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -1970,7 +1904,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20250624-WA0015-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/wahat-al-sahrk/",
     "description": "Wahat Al Sahrk Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -1986,7 +1919,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/wahat-al-sahrk/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -2035,7 +1967,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/IMG-20251023-WA0802-768x1021.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/diyar-al-safa/",
     "description": "Diyar Al Safa Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and relaxing stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -2051,7 +1982,6 @@ window.MEEQAN_HOTELS = [
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
     "cancellation": "Not specified on the source page. Confirm the property's written cancellation and refund terms before payment.",
-    "sourcePage": "https://meezabgroup.com/hotels/diyar-al-safa/",
     "sourceListed": true,
     "roomTypes": [
       {
@@ -2099,7 +2029,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/Hala-Taibah-Hotel-03-768x512.jpg"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/hala-taiba-hotel/",
     "description": "Hala Taibah is a comfortable Madinah hotel on Abdul Aziz Road, offering convenient facilities including free Wi-Fi, air conditioning, elevators, room service, lockers, wheelchair access, and 24/7 reception for Umrah and Ziyarat travelers.",
     "facilities": [
       "24/7 RECEPTION",
@@ -2114,7 +2043,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/hala-taiba-hotel/",
     "roomTypes": [
       {
         "value": "Double",
@@ -2160,7 +2088,6 @@ window.MEEQAN_HOTELS = [
       "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2023-09-02-at-6.02.43-PM-1-768x576.webp"
     ],
     "photoVerified": true,
-    "photoSource": "https://meezabgroup.com/hotels/manazil-al-marjan/",
     "description": "Manazil Al Marjan Hotel offers comfortable accommodation in Madinah with essential facilities for pilgrims and visitors. It provides a convenient and peaceful stay for guests performing Umrah and visiting the Holy City.",
     "facilities": [
       "24/7 RECEPTION",
@@ -2175,7 +2102,6 @@ window.MEEQAN_HOTELS = [
     "checkIn": "After 4:00 PM",
     "checkOut": "Before 12:00 PM",
     "documents": "Passport copy with the request",
-    "sourcePage": "https://meezabgroup.com/hotels/manazil-al-marjan/",
     "roomTypes": [
       {
         "value": "Double",
