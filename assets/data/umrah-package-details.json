@@ -1,10 +1,10 @@
 {
-  "sourceIndex": "assets/data/umrah-source-index.json",
+  "sourceIndex": "Meeqan internal package catalogue",
   "sourceTotal": 178,
   "parsedThrough": 178,
   "records": [
     {
-      "title": "Lahore 21 Days Umrah Package UG-100632 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100632",
       "code": "100632",
       "city": "Lahore",
       "days": 21,
@@ -40,12 +40,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100632/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100576 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100576",
       "code": "100576",
       "city": "Karachi",
       "days": 21,
@@ -81,12 +80,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100576/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100577 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100577",
       "code": "100577",
       "city": "Karachi",
       "days": 21,
@@ -122,12 +120,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100577/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100657 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100657",
       "code": "100657",
       "city": "Islamabad",
       "days": 21,
@@ -163,12 +160,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100657-5/",
       "optionNumber": 5,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100665 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100665",
       "code": "100665",
       "city": "Peshawar",
       "days": 21,
@@ -204,12 +200,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100665/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100666 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100666",
       "code": "100666",
       "city": "Peshawar",
       "days": 22,
@@ -245,12 +240,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100666/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100661 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100661",
       "code": "100661",
       "city": "Peshawar",
       "days": 21,
@@ -286,12 +280,11 @@
         "Ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100661/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100698 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100698",
       "code": "100698",
       "city": "Peshawar",
       "days": 21,
@@ -327,12 +320,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100698/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 17 Days Umrah Package UG-100699 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 17 Days Umrah Package UG-100699",
       "code": "100699",
       "city": "Islamabad",
       "days": 17,
@@ -368,12 +360,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-17-days-umrah-package-ug-100699/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 16 Days Umrah Package UG-100700 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 16 Days Umrah Package UG-100700",
       "code": "100700",
       "city": "Islamabad",
       "days": 16,
@@ -409,12 +400,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-16-days-umrah-package-ug-100700/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Faisalabad 21 Days Umrah Package UG-100712 - Meezab Group | Hajj & Umrah Services",
+      "title": "Faisalabad 21 Days Umrah Package UG-100712",
       "code": "100712",
       "city": "Faisalabad",
       "days": 21,
@@ -450,12 +440,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/faisalabad-21-days-umrah-package-ug-100712/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100701 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100701",
       "code": "100701",
       "city": "Lahore",
       "days": 21,
@@ -491,12 +480,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100701/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 23 Days Umrah Package UG-100732 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 23 Days Umrah Package UG-100732",
       "code": "100732",
       "city": "Islamabad",
       "days": 23,
@@ -532,12 +520,11 @@
         "Transport & Ziyarat included",
         "Baggage allowance 20kg/30kg"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-23-days-umrah-package-ug-100732/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100731 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100731",
       "code": "100731",
       "city": "Islamabad",
       "days": 15,
@@ -573,12 +560,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100731/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100730 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100730",
       "code": "100730",
       "city": "Islamabad",
       "days": 21,
@@ -614,12 +600,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100730/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100728 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100728",
       "code": "100728",
       "city": "Islamabad",
       "days": 21,
@@ -655,12 +640,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100728/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100729 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100729",
       "code": "100729",
       "city": "Islamabad",
       "days": 21,
@@ -696,12 +680,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100729/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100744 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100744",
       "code": "100744",
       "city": "Islamabad",
       "days": 21,
@@ -737,12 +720,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100744/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100745 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100745",
       "code": "100745",
       "city": "Islamabad",
       "days": 21,
@@ -778,12 +760,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100745/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 22 Days Umrah Package UG-100751 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 22 Days Umrah Package UG-100751",
       "code": "100751",
       "city": "Lahore",
       "days": 22,
@@ -819,12 +800,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-22-days-umrah-package-ug-100751/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 22 Days Umrah Package UG-100750 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 22 Days Umrah Package UG-100750",
       "code": "100750",
       "city": "Lahore",
       "days": 22,
@@ -860,12 +840,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-22-days-umrah-package-ug-100750/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 15 Days Umrah Package UG-100749 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 15 Days Umrah Package UG-100749",
       "code": "100749",
       "city": "Lahore",
       "days": 15,
@@ -901,12 +880,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-15-days-umrah-package-ug-100749/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100767 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100767",
       "code": "100767",
       "city": "Peshawar",
       "days": 22,
@@ -942,12 +920,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100767/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100764 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100764",
       "code": "100764",
       "city": "Peshawar",
       "days": 22,
@@ -983,12 +960,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100764/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100769 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100769",
       "code": "100769",
       "city": "Peshawar",
       "days": 22,
@@ -1024,12 +1000,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100769/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100773 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100773",
       "code": "100773",
       "city": "Peshawar",
       "days": 22,
@@ -1065,12 +1040,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100773/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100774 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100774",
       "code": "100774",
       "city": "Peshawar",
       "days": 22,
@@ -1106,12 +1080,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100774/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100770 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100770",
       "code": "100770",
       "city": "Peshawar",
       "days": 22,
@@ -1147,12 +1120,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100770/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100771 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100771",
       "code": "100771",
       "city": "Peshawar",
       "days": 22,
@@ -1188,12 +1160,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100771/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100772 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100772",
       "code": "100772",
       "city": "Peshawar",
       "days": 21,
@@ -1229,12 +1200,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100772/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 30 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 30 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Lahore",
       "days": 30,
@@ -1270,12 +1240,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-30-days-umrah-package-ug-100776/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100775 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100775",
       "code": "100775",
       "city": "Lahore",
       "days": 21,
@@ -1311,12 +1280,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100775/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 22 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 22 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Islamabad",
       "days": 22,
@@ -1352,12 +1320,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-22-days-umrah-package-ug-100776/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100779 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100779",
       "code": "100779",
       "city": "Islamabad",
       "days": 15,
@@ -1393,12 +1360,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100779/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 29 Days Umrah Package UG-100782 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 29 Days Umrah Package UG-100782",
       "code": "100782",
       "city": "Islamabad",
       "days": 29,
@@ -1434,12 +1400,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-29-days-umrah-package-ug-100782/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100783 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100783",
       "code": "100783",
       "city": "Islamabad",
       "days": 21,
@@ -1475,12 +1440,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100783/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -1516,12 +1480,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -1557,12 +1520,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100797 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100797",
       "code": "100797",
       "city": "Islamabad",
       "days": 21,
@@ -1598,12 +1560,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100797/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100794 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100794",
       "code": "100794",
       "city": "Islamabad",
       "days": 21,
@@ -1639,12 +1600,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100794/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100795 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100795",
       "code": "100795",
       "city": "Islamabad",
       "days": 21,
@@ -1680,12 +1640,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100795/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -1721,12 +1680,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-5/",
       "optionNumber": 5,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -1762,12 +1720,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-5/",
       "optionNumber": 5,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 20 Days Umrah Package UG-100793 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 20 Days Umrah Package UG-100793",
       "code": "100793",
       "city": "Islamabad",
       "days": 20,
@@ -1803,12 +1760,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-20-days-umrah-package-ug-100793/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100805 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100805",
       "code": "100805",
       "city": "Karachi",
       "days": 21,
@@ -1844,12 +1800,11 @@
         "Complete ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100805/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100808 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100808",
       "code": "100808",
       "city": "Karachi",
       "days": 21,
@@ -1885,12 +1840,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100808/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100807 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100807",
       "code": "100807",
       "city": "Karachi",
       "days": 21,
@@ -1926,12 +1880,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100807/",
       "optionNumber": 1,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100632 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100632",
       "code": "100632",
       "city": "Lahore",
       "days": 21,
@@ -1967,12 +1920,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100632-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100576 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100576",
       "code": "100576",
       "city": "Karachi",
       "days": 21,
@@ -2008,12 +1960,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100576-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100577 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100577",
       "code": "100577",
       "city": "Karachi",
       "days": 21,
@@ -2049,12 +2000,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100577-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100657 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100657",
       "code": "100657",
       "city": "Islamabad",
       "days": 21,
@@ -2090,12 +2040,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100657-6/",
       "optionNumber": 6,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100665 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100665",
       "code": "100665",
       "city": "Peshawar",
       "days": 21,
@@ -2131,12 +2080,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100665-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100666 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100666",
       "code": "100666",
       "city": "Peshawar",
       "days": 22,
@@ -2172,12 +2120,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100666-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100698 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100698",
       "code": "100698",
       "city": "Peshawar",
       "days": 21,
@@ -2213,12 +2160,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100698-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 16 Days Umrah Package UG-100700 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 16 Days Umrah Package UG-100700",
       "code": "100700",
       "city": "Islamabad",
       "days": 16,
@@ -2254,12 +2200,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-16-days-umrah-package-ug-100700-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Faisalabad 21 Days Umrah Package UG-100712 - Meezab Group | Hajj & Umrah Services",
+      "title": "Faisalabad 21 Days Umrah Package UG-100712",
       "code": "100712",
       "city": "Faisalabad",
       "days": 21,
@@ -2295,12 +2240,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/faisalabad-21-days-umrah-package-ug-100712-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100701 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100701",
       "code": "100701",
       "city": "Lahore",
       "days": 21,
@@ -2336,12 +2280,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100701-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 23 Days Umrah Package UG-100732 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 23 Days Umrah Package UG-100732",
       "code": "100732",
       "city": "Islamabad",
       "days": 23,
@@ -2377,12 +2320,11 @@
         "Transport & Ziyarat included",
         "Baggage allowance 20kg/30kg"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-23-days-umrah-package-ug-100732-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100731 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100731",
       "code": "100731",
       "city": "Islamabad",
       "days": 15,
@@ -2418,12 +2360,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100731-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100730 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100730",
       "code": "100730",
       "city": "Islamabad",
       "days": 21,
@@ -2459,12 +2400,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100730-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100728 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100728",
       "code": "100728",
       "city": "Islamabad",
       "days": 21,
@@ -2500,12 +2440,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100728-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100729 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100729",
       "code": "100729",
       "city": "Islamabad",
       "days": 21,
@@ -2541,12 +2480,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100729-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100744 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100744",
       "code": "100744",
       "city": "Islamabad",
       "days": 21,
@@ -2582,12 +2520,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100744-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100745 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100745",
       "code": "100745",
       "city": "Islamabad",
       "days": 21,
@@ -2623,12 +2560,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100745-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 22 Days Umrah Package UG-100750 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 22 Days Umrah Package UG-100750",
       "code": "100750",
       "city": "Lahore",
       "days": 22,
@@ -2664,12 +2600,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-22-days-umrah-package-ug-100750-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 22 Days Umrah Package UG-100751 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 22 Days Umrah Package UG-100751",
       "code": "100751",
       "city": "Lahore",
       "days": 22,
@@ -2705,12 +2640,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-22-days-umrah-package-ug-100751-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 15 Days Umrah Package UG-1007492 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 15 Days Umrah Package UG-1007492",
       "code": "100749",
       "city": "Lahore",
       "days": 15,
@@ -2746,12 +2680,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-15-days-umrah-package-ug-1007492/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100767 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100767",
       "code": "100767",
       "city": "Peshawar",
       "days": 22,
@@ -2787,12 +2720,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100767-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100764 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100764",
       "code": "100764",
       "city": "Peshawar",
       "days": 22,
@@ -2828,12 +2760,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100764-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100769 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100769",
       "code": "100769",
       "city": "Peshawar",
       "days": 22,
@@ -2869,12 +2800,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100769-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100773 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100773",
       "code": "100773",
       "city": "Peshawar",
       "days": 22,
@@ -2910,12 +2840,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100773-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100774 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100774",
       "code": "100774",
       "city": "Peshawar",
       "days": 22,
@@ -2951,12 +2880,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100774-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100770 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100770",
       "code": "100770",
       "city": "Peshawar",
       "days": 22,
@@ -2992,12 +2920,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100770-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100771 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100771",
       "code": "100771",
       "city": "Peshawar",
       "days": 22,
@@ -3033,12 +2960,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100771-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100772 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100772",
       "code": "100772",
       "city": "Peshawar",
       "days": 21,
@@ -3074,12 +3000,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100772-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 30 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 30 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Lahore",
       "days": 30,
@@ -3115,12 +3040,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-30-days-umrah-package-ug-100776-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100775 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100775",
       "code": "100775",
       "city": "Lahore",
       "days": 21,
@@ -3156,12 +3080,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100775-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 22 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 22 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Islamabad",
       "days": 22,
@@ -3197,12 +3120,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-22-days-umrah-package-ug-100776-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100779 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100779",
       "code": "100779",
       "city": "Islamabad",
       "days": 15,
@@ -3238,12 +3160,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100779-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 29 Days Umrah Package UG-100782 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 29 Days Umrah Package UG-100782",
       "code": "100782",
       "city": "Islamabad",
       "days": 29,
@@ -3279,12 +3200,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-29-days-umrah-package-ug-100782-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100783 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100783",
       "code": "100783",
       "city": "Islamabad",
       "days": 21,
@@ -3320,12 +3240,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100783-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -3361,12 +3280,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -3402,12 +3320,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100797 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100797",
       "code": "100797",
       "city": "Islamabad",
       "days": 21,
@@ -3443,12 +3360,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100797-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100794 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100794",
       "code": "100794",
       "city": "Islamabad",
       "days": 21,
@@ -3484,12 +3400,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100794-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100795 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100795",
       "code": "100795",
       "city": "Islamabad",
       "days": 21,
@@ -3525,12 +3440,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100795-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -3566,12 +3480,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-6/",
       "optionNumber": 6,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 20 Days Umrah Package UG-100793 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 20 Days Umrah Package UG-100793",
       "code": "100793",
       "city": "Islamabad",
       "days": 20,
@@ -3607,12 +3520,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-20-days-umrah-package-ug-100793-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -3648,12 +3560,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-6/",
       "optionNumber": 6,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100805 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100805",
       "code": "100805",
       "city": "Karachi",
       "days": 21,
@@ -3689,12 +3600,11 @@
         "Complete ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100805-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100808 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100808",
       "code": "100808",
       "city": "Karachi",
       "days": 21,
@@ -3730,12 +3640,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100808-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100807 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100807",
       "code": "100807",
       "city": "Karachi",
       "days": 21,
@@ -3771,12 +3680,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100807-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100632 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100632",
       "code": "100632",
       "city": "Lahore",
       "days": 21,
@@ -3812,12 +3720,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100632-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100576 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100576",
       "code": "100576",
       "city": "Karachi",
       "days": 21,
@@ -3853,12 +3760,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100576-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100577 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100577",
       "code": "100577",
       "city": "Karachi",
       "days": 21,
@@ -3894,12 +3800,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100577-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100657 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100657",
       "code": "100657",
       "city": "Islamabad",
       "days": 21,
@@ -3935,12 +3840,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100657-7/",
       "optionNumber": 7,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100665 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100665",
       "code": "100665",
       "city": "Peshawar",
       "days": 21,
@@ -3976,12 +3880,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100665-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100666 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100666",
       "code": "100666",
       "city": "Peshawar",
       "days": 22,
@@ -4017,12 +3920,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100666-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100661 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100661",
       "code": "100661",
       "city": "Peshawar",
       "days": 21,
@@ -4058,12 +3960,11 @@
         "Ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100661-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100698 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100698",
       "code": "100698",
       "city": "Peshawar",
       "days": 21,
@@ -4099,12 +4000,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100698-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 17 Days Umrah Package UG-100699 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 17 Days Umrah Package UG-100699",
       "code": "100699",
       "city": "Islamabad",
       "days": 17,
@@ -4140,12 +4040,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-17-days-umrah-package-ug-100699-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 16 Days Umrah Package UG-100700 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 16 Days Umrah Package UG-100700",
       "code": "100700",
       "city": "Islamabad",
       "days": 16,
@@ -4181,12 +4080,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-16-days-umrah-package-ug-100700-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Faisalabad 21 Days Umrah Package UG-100712 - Meezab Group | Hajj & Umrah Services",
+      "title": "Faisalabad 21 Days Umrah Package UG-100712",
       "code": "100712",
       "city": "Faisalabad",
       "days": 21,
@@ -4222,12 +4120,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/faisalabad-21-days-umrah-package-ug-100712-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100701 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100701",
       "code": "100701",
       "city": "Lahore",
       "days": 21,
@@ -4263,12 +4160,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100701-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 23 Days Umrah Package UG-100732 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 23 Days Umrah Package UG-100732",
       "code": "100732",
       "city": "Islamabad",
       "days": 23,
@@ -4304,12 +4200,11 @@
         "Transport & Ziyarat included",
         "Baggage allowance 20kg/30kg"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-23-days-umrah-package-ug-100732-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100731 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100731",
       "code": "100731",
       "city": "Islamabad",
       "days": 15,
@@ -4345,12 +4240,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100731-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100730 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100730",
       "code": "100730",
       "city": "Islamabad",
       "days": 21,
@@ -4386,12 +4280,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100730-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100728 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100728",
       "code": "100728",
       "city": "Islamabad",
       "days": 21,
@@ -4427,12 +4320,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100728-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100729 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100729",
       "code": "100729",
       "city": "Islamabad",
       "days": 21,
@@ -4468,12 +4360,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100729-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100744 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100744",
       "code": "100744",
       "city": "Islamabad",
       "days": 21,
@@ -4509,12 +4400,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100744-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100745 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100745",
       "code": "100745",
       "city": "Islamabad",
       "days": 21,
@@ -4550,12 +4440,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100745-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 22 Days Umrah Package UG-100750 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 22 Days Umrah Package UG-100750",
       "code": "100750",
       "city": "Lahore",
       "days": 22,
@@ -4591,12 +4480,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-22-days-umrah-package-ug-100750-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 22 Days Umrah Package UG-100751 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 22 Days Umrah Package UG-100751",
       "code": "100751",
       "city": "Lahore",
       "days": 22,
@@ -4632,12 +4520,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-22-days-umrah-package-ug-100751-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 15 Days Umrah Package UG-100749 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 15 Days Umrah Package UG-100749",
       "code": "100749",
       "city": "Lahore",
       "days": 15,
@@ -4673,12 +4560,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-15-days-umrah-package-ug-100749-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100767 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100767",
       "code": "100767",
       "city": "Peshawar",
       "days": 22,
@@ -4714,12 +4600,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100767-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100764 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100764",
       "code": "100764",
       "city": "Peshawar",
       "days": 22,
@@ -4755,12 +4640,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100764-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100769 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100769",
       "code": "100769",
       "city": "Peshawar",
       "days": 22,
@@ -4796,12 +4680,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100769-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100773 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100773",
       "code": "100773",
       "city": "Peshawar",
       "days": 22,
@@ -4837,12 +4720,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100773-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100774 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100774",
       "code": "100774",
       "city": "Peshawar",
       "days": 22,
@@ -4878,12 +4760,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100774-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100770 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100770",
       "code": "100770",
       "city": "Peshawar",
       "days": 22,
@@ -4919,12 +4800,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100770-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100771 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100771",
       "code": "100771",
       "city": "Peshawar",
       "days": 22,
@@ -4936,12 +4816,11 @@
       "outbound": null,
       "return": null,
       "inclusions": [],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100771-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100772 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100772",
       "code": "100772",
       "city": "Peshawar",
       "days": 21,
@@ -4977,12 +4856,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100772-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 30 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 30 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Lahore",
       "days": 30,
@@ -5018,12 +4896,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-30-days-umrah-package-ug-100776-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100775 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100775",
       "code": "100775",
       "city": "Lahore",
       "days": 21,
@@ -5059,12 +4936,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100775-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 22 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 22 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Islamabad",
       "days": 22,
@@ -5100,12 +4976,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-22-days-umrah-package-ug-100776-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100779 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100779",
       "code": "100779",
       "city": "Islamabad",
       "days": 15,
@@ -5141,12 +5016,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100779-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 29 Days Umrah Package UG-100782 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 29 Days Umrah Package UG-100782",
       "code": "100782",
       "city": "Islamabad",
       "days": 29,
@@ -5182,12 +5056,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-29-days-umrah-package-ug-100782-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100783 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100783",
       "code": "100783",
       "city": "Islamabad",
       "days": 21,
@@ -5223,12 +5096,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100783-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -5264,12 +5136,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100808 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100808",
       "code": "100808",
       "city": "Karachi",
       "days": 21,
@@ -5305,12 +5176,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100808-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100807 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100807",
       "code": "100807",
       "city": "Karachi",
       "days": 21,
@@ -5346,12 +5216,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100807-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100576 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100576",
       "code": "100576",
       "city": "Karachi",
       "days": 21,
@@ -5387,12 +5256,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100576-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100577 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100577",
       "code": "100577",
       "city": "Karachi",
       "days": 21,
@@ -5428,12 +5296,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100577-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100657 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100657",
       "code": "100657",
       "city": "Islamabad",
       "days": 21,
@@ -5469,12 +5336,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100657-8/",
       "optionNumber": 8,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100698 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100698",
       "code": "100698",
       "city": "Peshawar",
       "days": 21,
@@ -5510,12 +5376,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100698-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 17 Days Umrah Package UG-100699 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 17 Days Umrah Package UG-100699",
       "code": "100699",
       "city": "Islamabad",
       "days": 17,
@@ -5551,12 +5416,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-17-days-umrah-package-ug-100699-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 16 Days Umrah Package UG-100700 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 16 Days Umrah Package UG-100700",
       "code": "100700",
       "city": "Islamabad",
       "days": 16,
@@ -5592,12 +5456,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-16-days-umrah-package-ug-100700-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Faisalabad 21 Days Umrah Package UG-100712 - Meezab Group | Hajj & Umrah Services",
+      "title": "Faisalabad 21 Days Umrah Package UG-100712",
       "code": "100712",
       "city": "Faisalabad",
       "days": 21,
@@ -5633,12 +5496,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/faisalabad-21-days-umrah-package-ug-100712-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100701 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100701",
       "code": "100701",
       "city": "Lahore",
       "days": 21,
@@ -5674,12 +5536,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100701-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 23 Days Umrah Package UG-100732 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 23 Days Umrah Package UG-100732",
       "code": "100732",
       "city": "Islamabad",
       "days": 23,
@@ -5715,12 +5576,11 @@
         "Transport & Ziyarat included",
         "Baggage allowance 20kg/30kg"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-23-days-umrah-package-ug-100732-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100731 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100731",
       "code": "100731",
       "city": "Islamabad",
       "days": 15,
@@ -5756,12 +5616,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100731-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100730 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100730",
       "code": "100730",
       "city": "Islamabad",
       "days": 21,
@@ -5797,12 +5656,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100730-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100728 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100728",
       "code": "100728",
       "city": "Islamabad",
       "days": 21,
@@ -5838,12 +5696,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100728-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100729 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100729",
       "code": "100729",
       "city": "Islamabad",
       "days": 21,
@@ -5879,12 +5736,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100729-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100767 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100767",
       "code": "100767",
       "city": "Peshawar",
       "days": 22,
@@ -5920,12 +5776,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100767-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100764 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100764",
       "code": "100764",
       "city": "Peshawar",
       "days": 22,
@@ -5961,12 +5816,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100764-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100769 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100769",
       "code": "100769",
       "city": "Peshawar",
       "days": 22,
@@ -6002,12 +5856,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100769-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100773 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100773",
       "code": "100773",
       "city": "Peshawar",
       "days": 22,
@@ -6043,12 +5896,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100773-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100774 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100774",
       "code": "100774",
       "city": "Peshawar",
       "days": 22,
@@ -6084,12 +5936,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100774-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-1007704 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-1007704",
       "code": "100770",
       "city": "Peshawar",
       "days": 22,
@@ -6125,12 +5976,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-1007704/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 22 Days Umrah Package UG-100771 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 22 Days Umrah Package UG-100771",
       "code": "100771",
       "city": "Peshawar",
       "days": 22,
@@ -6166,12 +6016,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-22-days-umrah-package-ug-100771-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100772 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100772",
       "code": "100772",
       "city": "Peshawar",
       "days": 21,
@@ -6207,12 +6056,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100772-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 30 Days Umrah Package UG-100776 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 30 Days Umrah Package UG-100776",
       "code": "100776",
       "city": "Lahore",
       "days": 30,
@@ -6248,12 +6096,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-30-days-umrah-package-ug-100776-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Lahore 21 Days Umrah Package UG-100775 - Meezab Group | Hajj & Umrah Services",
+      "title": "Lahore 21 Days Umrah Package UG-100775",
       "code": "100775",
       "city": "Lahore",
       "days": 21,
@@ -6289,12 +6136,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/lahore-21-days-umrah-package-ug-100775-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 15 Days Umrah Package UG-100779 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 15 Days Umrah Package UG-100779",
       "code": "100779",
       "city": "Islamabad",
       "days": 15,
@@ -6330,12 +6176,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-15-days-umrah-package-ug-100779-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 29 Days Umrah Package UG-100782 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 29 Days Umrah Package UG-100782",
       "code": "100782",
       "city": "Islamabad",
       "days": 29,
@@ -6371,12 +6216,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-29-days-umrah-package-ug-100782-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100783 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100783",
       "code": "100783",
       "city": "Islamabad",
       "days": 21,
@@ -6412,12 +6256,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100783-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -6453,12 +6296,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -6494,12 +6336,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-1007974 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-1007974",
       "code": "100797",
       "city": "Islamabad",
       "days": 21,
@@ -6535,12 +6376,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-1007974/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100794 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100794",
       "code": "100794",
       "city": "Islamabad",
       "days": 21,
@@ -6576,12 +6416,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100794-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100795 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100795",
       "code": "100795",
       "city": "Islamabad",
       "days": 21,
@@ -6617,12 +6456,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100795-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -6658,12 +6496,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-8/",
       "optionNumber": 8,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 20 Days Umrah Package UG-100793 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 20 Days Umrah Package UG-100793",
       "code": "100793",
       "city": "Islamabad",
       "days": 20,
@@ -6699,12 +6536,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-20-days-umrah-package-ug-100793-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -6740,12 +6576,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-8/",
       "optionNumber": 8,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100808 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100808",
       "code": "100808",
       "city": "Karachi",
       "days": 21,
@@ -6781,12 +6616,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100808-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-1008054 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-1008054",
       "code": "100805",
       "city": "Karachi",
       "days": 21,
@@ -6822,12 +6656,11 @@
         "Complete ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-1008054/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100807 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100807",
       "code": "100807",
       "city": "Karachi",
       "days": 21,
@@ -6863,12 +6696,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100807-4/",
       "optionNumber": 4,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Peshawar 21 Days Umrah Package UG-100661 - Meezab Group | Hajj & Umrah Services",
+      "title": "Peshawar 21 Days Umrah Package UG-100661",
       "code": "100661",
       "city": "Peshawar",
       "days": 21,
@@ -6904,12 +6736,11 @@
         "Ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/peshawar-21-days-umrah-package-ug-100661-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 17 Days Umrah Package UG-100699 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 17 Days Umrah Package UG-100699",
       "code": "100699",
       "city": "Islamabad",
       "days": 17,
@@ -6945,12 +6776,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-17-days-umrah-package-ug-100699-2/",
       "optionNumber": 2,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -6986,12 +6816,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100797V - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100797V",
       "code": "100797",
       "city": "Islamabad",
       "days": 21,
@@ -7027,12 +6856,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100797v/",
       "optionNumber": "v",
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100794 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100794",
       "code": "100794",
       "city": "Islamabad",
       "days": 21,
@@ -7068,12 +6896,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100794-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100795 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100795",
       "code": "100795",
       "city": "Islamabad",
       "days": 21,
@@ -7109,12 +6936,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100795-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100792 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100792",
       "code": "100792",
       "city": "Islamabad",
       "days": 21,
@@ -7150,12 +6976,11 @@
         "Complete ground transportation",
         "Makkah and Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100792-7/",
       "optionNumber": 7,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 20 Days Umrah Package UG-100793 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 20 Days Umrah Package UG-100793",
       "code": "100793",
       "city": "Islamabad",
       "days": 20,
@@ -7191,12 +7016,11 @@
         "Complete ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-20-days-umrah-package-ug-100793-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Islamabad 21 Days Umrah Package UG-100798 - Meezab Group | Hajj & Umrah Services",
+      "title": "Islamabad 21 Days Umrah Package UG-100798",
       "code": "100798",
       "city": "Islamabad",
       "days": 21,
@@ -7232,12 +7056,11 @@
         "Ground transport",
         "Ziyarat in Makkah and Madinah"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/islamabad-21-days-umrah-package-ug-100798-7/",
       "optionNumber": 7,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     },
     {
-      "title": "Karachi 21 Days Umrah Package UG-100805 - Meezab Group | Hajj & Umrah Services",
+      "title": "Karachi 21 Days Umrah Package UG-100805",
       "code": "100805",
       "city": "Karachi",
       "days": 21,
@@ -7273,9 +7096,8 @@
         "Complete ground transport",
         "Makkah & Madinah Ziyarat included"
       ],
-      "sourceUrl": "https://meezabgroup.com/umrah-packages/karachi-21-days-umrah-package-ug-100805-3/",
       "optionNumber": 3,
-      "sourceStatus": "Published source itinerary — reconfirm dates, fares, hotels and seats"
+      "sourceStatus": "Reference itinerary only — Meeqan must reconfirm current dates, fares, hotels, seats, baggage and availability before quotation."
     }
   ],
   "errors": []
