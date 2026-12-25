@@ -65,7 +65,8 @@
     if(inviteFlow){showMode("password");showMessage("Welcome to Meeqan. Please create your private password to continue.","success");return;}
     const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id,booking_id,status,expires_at").eq("user_id",session.user.id).maybeSingle();
     if(linkError || !link){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage(linkError?.message || "This login is not linked to a customer profile yet. Please contact Meeqan to link an existing customer account.", "error");return;}
-    const customerId=link.customer_id;\n    const scoped = query => link.booking_id ? query.eq("booking_id",link.booking_id) : query;
+    const customerId=link.customer_id;
+    const scoped = query => link.booking_id ? query.eq("booking_id",link.booking_id) : query;
     if(link.status!=="active"||(link.expires_at&&new Date(link.expires_at).getTime()<=Date.now())){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage("Your trip portal access has ended. Please contact Meeqan if you need assistance.","error");return;}
     const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes]=await Promise.all([
       client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
