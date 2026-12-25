@@ -500,9 +500,9 @@ async function initDashboard(){
     ["customers","Customers","♙"],["bookings","Bookings","▣"],["inquiries","Inquiries","✉"],
     ["payments","Payments","＄"],["packages","Packages","◇"],["hotels","Hotels","⌂"],
     ["flight_requests","Flights","✈"],["transport_requests","Transport","⇄"],
-    ["visa_cases","Visas","▤"],["tours","Tours","◎"],["suppliers","Suppliers","♙"],["invoices","Invoices","▧"]
+    ["visa_cases","Visas","▤"],["tours","Tours","◎"],["suppliers","Suppliers","♙"],["invoices","Invoices","▧"],["vouchers","Vouchers","▤"]
   ];
-  if(role()==="accounts")resources.splice(0,resources.length,["payments","Payments","＄"],["invoices","Invoices","▧"],["expenses","Expenses","＄"],["supplier_transactions","Supplier Ledger","♙"],["suppliers","Suppliers","♙"]);
+  if(role()==="accounts")resources.splice(0,resources.length,["payments","Payments","＄"],["invoices","Invoices","▧"],["vouchers","Vouchers","▤"],["expenses","Expenses","＄"],["supplier_transactions","Supplier Ledger","♙"],["suppliers","Suppliers","♙"]);
   if(role()==="admin")resources.push(["expenses","Expenses","＄"],["supplier_transactions","Supplier Ledger","♙"]);
   const box=$("#dashboard-stats"),activity=$("#activity-bars"),health=$("#quick-health");
   const drawBars=values=>{
