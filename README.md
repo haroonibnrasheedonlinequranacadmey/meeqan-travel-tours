@@ -21,9 +21,9 @@ The CRM uses the existing Supabase project `jrzxymykwcelpxxkbwlz` (Meeqan Travel
 ## Current limitations to complete before full commercial production
 - No live airline inventory, hotel availability feed, visa-processing provider, or payment gateway is connected.
 - Public enquiry forms guide visitors to contact the business; they do not create confirmed third-party reservations.
-- An audit-log table and automated business-event notification triggers are not configured.
+- Admin-only audit logging and automatic inquiry, booking, payment, and visa status notifications are configured.
 - Enable Supabase leaked-password protection and verify email/password reset delivery in the project Auth settings.
-- Test sign-in, password recovery, staff provisioning, and every CRM module with separate admin, staff, and accounts users before handling real customer/passport/payment information.
+- Test sign-in, password recovery, staff invitations, and every CRM module with separate admin, staff, and accounts users before handling real customer/passport/payment information.
 - Verify all travel rates, hotel details, and visa requirements with providers before publishing or confirming bookings.
 
 ## Deploy
