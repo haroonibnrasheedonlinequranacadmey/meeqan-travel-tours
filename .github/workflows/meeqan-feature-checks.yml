@@ -47,7 +47,7 @@ jobs:
           for page in crm.glob('*.html'):
               html = page.read_text(encoding='utf-8')
               versions = re.findall(r'assets/js/crm\.js\?v=([0-9.]+)', html)
-              expected = '20261225.38' if page.name in ['hotels.html', 'flights.html', 'transport.html', 'visas.html', 'bookings.html'] else ('20261225.34' if page.name == 'vouchers.html' else ('20261225.33' if page.name == 'expenses.html' else '20261225.31'))
+              expected = '20261225.39' if page.name in ['hotels.html', 'flights.html', 'transport.html', 'visas.html', 'bookings.html'] else ('20261225.34' if page.name == 'vouchers.html' else ('20261225.33' if page.name == 'expenses.html' else '20261225.31'))
               if any(version != expected for version in versions):
                   stale.append(page.name)
           router = re.search(r'async function initPage\(\)\s*\{(.*?)\n\}', source, re.S)
