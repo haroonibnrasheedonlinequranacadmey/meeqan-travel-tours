@@ -93,16 +93,46 @@ function openWhatsApp(message){
   const url="https://wa.me/923097570707?text="+encodeURIComponent(message);
   window.open(url,"_blank","noopener,noreferrer");
 }
+async function submitPublicInquiry(form,payload,whatsappMessage){
+  const button=form.querySelector('button[type="submit"]');
+  let status=form.querySelector(".public-form-status");
+  if(!status){status=document.createElement("p");status.className="public-form-status";status.setAttribute("role","status");form.appendChild(status);}
+  if(payload.website){status.textContent="Thank you.";return;}
+  if(button){button.disabled=true;button.dataset.originalText=button.textContent;button.textContent="Sending…";}
+  try{
+    if(!window.meeqanSupabase)throw new Error("Secure enquiry service is temporarily unavailable.");
+    const {error}=await window.meeqanSupabase.from("inquiries").insert({
+      customer_name:String(payload.name||"").trim(),
+      name:String(payload.name||"").trim(),
+      phone:String(payload.phone||"").trim(),
+      contact:String(payload.phone||"").trim(),
+      email:String(payload.email||"").trim()||null,
+      service_type:String(payload.service||"Travel enquiry").trim(),
+      interest:String(payload.service||"Travel enquiry").trim(),
+      message:String(payload.details||"").trim()||null,
+      status:"new"
+    });
+    if(error)throw error;
+    form.reset();
+    status.textContent="Your enquiry has been received. Meeqan Travel & Tours will contact you soon.";
+  }catch(error){
+    status.textContent=(error?.message||"Unable to save your enquiry.")+" You can still contact us on WhatsApp.";
+    if(whatsappMessage)openWhatsApp(whatsappMessage);
+  }finally{
+    if(button){button.disabled=false;button.textContent=button.dataset.originalText||"Send enquiry";}
+  }
+}
 const bookingForm=document.getElementById("bookingForm");
 if(bookingForm) bookingForm.addEventListener("submit",e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(e.currentTarget).entries());
   const message=`Meeqan Travel & Tours — Travel Enquiry\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email||"Not provided"}\nService: ${d.service}\nTravel details: ${d.details||"Not provided"}`;
-  openWhatsApp(message);
+  submitPublicInquiry(e.currentTarget,{...d,service:d.service,details:d.details},message);
 });
 const flightForm=document.getElementById("flightForm");
 if(flightForm) flightForm.addEventListener("submit",e=>{
   e.preventDefault();
   const d=Object.fromEntries(new FormData(e.currentTarget).entries());
-  openWhatsApp(`Meeqan Travel & Tours — Flight Enquiry\nFrom: ${d.from}\nTo: ${d.to}\nDeparture: ${d.date}\nPassengers: ${d.passengers}`);
+  const message=`Meeqan Travel & Tours — Flight Enquiry\nFrom: ${d.from}\nTo: ${d.to}\nDeparture: ${d.date}\nPassengers: ${d.passengers}`;
+  submitPublicInquiry(e.currentTarget,{name:"Flight enquiry",phone:"Not provided",service:"Flight tickets",details:`From: ${d.from}; To: ${d.to}; Departure: ${d.date}; Passengers: ${d.passengers}`},message);
 });
