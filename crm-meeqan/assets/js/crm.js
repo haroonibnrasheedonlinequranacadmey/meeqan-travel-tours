@@ -70,7 +70,7 @@ function canWrite(page){
   if(page==="payments") return ["admin","accounts"].includes(currentRole);
   return false;
 }
-function canDelete(page){return role()==="admin"}
+function canDelete(page){return role()==="admin" && page!=="staff"}
 function setConnectionUI(){
   const name=currentProfile?.full_name||currentSession?.user?.email||"CRM User";
   const roleText=(currentProfile?.role||"staff").replace("_"," ");
@@ -166,13 +166,14 @@ function renderTable(data){
 function openForm(row={}){
   const cfg=PAGE_CONFIG;if(!cfg)return;
   const modal=$("#record-modal"); if(!modal)return;
-  $("#record-id").value=row.id||"";$("#modal-title").textContent=row.id?"Edit "+cfg.singular:"Add "+cfg.singular;
+  $("#record-id").value=row.id||"";$("#modal-title").textContent=pageConfig?.table==="profiles"?(row.id?"Edit Staff Member":"Invite Staff Member"):(row.id?"Edit "+cfg.singular:"Add "+cfg.singular);
   const fields=$("#form-fields");
-  fields.innerHTML=cfg.fields.map(f=>{
+  const formFields=document.body.dataset.page==="staff" && row.id ? cfg.fields.filter(f=>f.key!=="email") : cfg.fields;
+  fields.innerHTML=formFields.map(f=>{
     const val=row[f.key]??"";
     if(f.type==="select")return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}>${f.options.map(o=>`<option value="${esc(o)}" ${String(val||f.options[0])===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
     if(f.type==="textarea")return `<div class="field full"><label for="f-${f.key}">${esc(f.label)}</label><textarea id="f-${f.key}" name="${f.key}" rows="3">${esc(val)}</textarea></div>`;
-    return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.type==="number"?'min="0" step="0.01"':""}></div>`;
+    return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>`;
   }).join("");
   modal.classList.add("open");modal.setAttribute("aria-hidden","false");
 }
@@ -198,7 +199,16 @@ async function initCrud(){
   $("#record-form")?.addEventListener("submit",async e=>{
     e.preventDefault(); if(!canWrite(page)){toast("Your role does not have permission for this action.",true);return}
     const id=$("#record-id").value; const ui={};
-    PAGE_CONFIG.fields.forEach(f=>ui[f.key]=$(`[name="${f.key}"]`,e.currentTarget).value.trim());
+    const formFields=page==="staff" && id ? PAGE_CONFIG.fields.filter(f=>f.key!=="email") : PAGE_CONFIG.fields;
+    formFields.forEach(f=>{const el=$(`[name="${f.key}"]`,e.currentTarget);ui[f.key]=el?el.value.trim():""});
+    if(page==="staff" && !id){
+      const requestedRole=String(ui.role||"Staff").toLowerCase();
+      if(!["staff","accounts"].includes(requestedRole)){toast("Only Staff or Accounts can be invited here.",true);return}
+      const {data,error}=await supabaseClient.functions.invoke("invite-crm-staff",{body:{email:ui.email,full_name:ui.name,role:requestedRole}});
+      if(error || data?.error){toast(data?.error||error?.message||"Unable to send staff invitation.",true);return}
+      toast("Staff invitation sent. Ask them to check their email.");
+      closeForm();currentData=await loadRows(page);renderTable(currentData);return;
+    }
     let payload=cfg.fromUi(ui);
     if(!id && page==="customers")payload.created_by=currentSession.user.id;
     if(!id && page==="bookings")payload.created_by=currentSession.user.id;
@@ -215,7 +225,7 @@ async function initCrud(){
   });
   $("#data-rows")?.addEventListener("click",async e=>{
     const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
-    if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row)openForm(row)}
+    if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row){if(page==="staff" && row.role==="Admin"){toast("The Admin owner profile is protected.",true);return}openForm(row)}}
     if(del && canDelete(page) && confirm("Delete this record?")){
       const {error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete);
       if(error){toast(error.message||"Delete failed.",true);return}
