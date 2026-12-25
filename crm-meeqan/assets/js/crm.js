@@ -659,7 +659,7 @@ async function initVoucherPage(){
   }catch(error){toast(error.message||"Unable to load vouchers.",true);return}
   function draw(){
     const q=(val("voucher-search")).toLowerCase();
-    const filtered=rows.filter(x=>[x.voucher_number,x.customer_name,x.customer_phone,x.voucher_type,x.destination,x.supplier_name,x.status].join(" ").toLowerCase().includes(q));
+    const filtered=rows.filter(x=>[x.voucher_number,x.verification_code,x.customer_name,x.customer_phone,x.voucher_type,x.destination,x.supplier_name,x.status].join(" ").toLowerCase().includes(q));
     rowsEl.innerHTML=filtered.map(x=>'<tr><td><strong>'+esc(x.voucher_number)+'</strong><small style="display:block;color:#718096">Issued '+esc(x.issue_date||"")+'</small></td><td>'+esc(x.customer_name)+'<small style="display:block;color:#718096">'+esc(x.customer_phone||"")+'</small></td><td>'+esc(x.voucher_type)+'<small style="display:block;color:#718096">'+esc(x.service_name||"")+'</small></td><td>'+esc(x.destination||"—")+'</td><td>'+esc(x.start_date||"—")+(x.end_date?" → "+esc(x.end_date):"")+'</td><td>'+money(x.total_amount,x.currency)+'</td><td><span class="status '+esc(String(x.status).toLowerCase())+'">'+esc(x.status)+'</span></td><td><button class="btn" data-print="'+esc(x.id)+'">Print / PDF</button> <button class="btn" data-share="'+esc(x.id)+'">WhatsApp</button> '+(canWrite("vouchers")?'<button class="btn" data-edit="'+esc(x.id)+'">Edit</button> ':"")+(canDelete("vouchers")?'<button class="btn danger" data-delete="'+esc(x.id)+'">Delete</button>':"")+'</td></tr>').join("")||'<tr><td colspan="8" class="empty">No vouchers found. Create the first voucher using “Create Voucher”.</td></tr>';
     $("#voucher-count").textContent=filtered.length+" voucher"+(filtered.length===1?"":"s");
   }
