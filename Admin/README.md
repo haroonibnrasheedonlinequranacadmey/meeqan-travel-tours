@@ -1,18 +1,7 @@
-# Meeqan Admin Panel — Preview
+# Legacy Meeqan Admin Preview
 
-Open `index.html` in this folder to view the admin dashboard. The current version is a client-side demo using browser localStorage, with example records for demonstration.
+This localStorage-only demonstration panel has been retired and now redirects to the secure Supabase CRM login at `../crm-login.html`.
 
-Included modules:
-- Dashboard overview and quick actions
-- Booking list, status updates, search/filter and CSV export
-- Hajj/Umrah package management
-- Hotel/room listing management
-- Flight offers (enquiry-only, no ticket issuance)
-- Tours and Ziyarat
-- Public website service cards
-- Inquiry tracking and CSV export
-- Customer section placeholder
-- Staff/admin role planning (not real user accounts)
-- Reports and business contact settings
+It is not connected to the production database and must not be used to enter customer, booking, payment, passport, or staff information. The active CRM is maintained in `../crm-meeqan/` and uses the existing Supabase project.
 
-No real authentication, database, payment processing, email delivery, or passport/document upload is implemented. Do not enter real or sensitive customer data. Connect Supabase Auth + Row Level Security and a database before production use.
+The old preview JavaScript and CSS are retained in the repository for reference only; they are not part of the active CRM workflow.
