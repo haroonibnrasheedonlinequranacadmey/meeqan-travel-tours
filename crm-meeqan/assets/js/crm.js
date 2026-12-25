@@ -485,7 +485,7 @@ async function initPage(){
   if(page==="vouchers")return initVoucherPage();
   return initCrud();
 }
-(async()=>{if(await enforceLogin()){if(document.body.dataset.page==="login")await initLogin();else{try{await initPage()}catch(e){toast(e.message||"Unable to load CRM.",true)}}}})();function setupLayout(){
+function setupLayout(){
  setupMeeqanAppShell();
  $("#logout")?.addEventListener("click",async()=>{await supabaseClient.auth.signOut();location.href="crm-login.html"});
  if($("#today"))$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
@@ -734,6 +734,7 @@ async function initPage(){
   if(page==="notifications")return initNotifications();
   if(page==="reports")return initReports();
   if(page==="settings")return initSettings();
+  if(page==="vouchers")return initVoucherPage();
   return initCrud();
 }
 (async()=>{if(await enforceLogin()){if(document.body.dataset.page==="login")await initLogin();else{try{await initPage()}catch(e){toast(e.message||"Unable to load CRM.",true)}}}})();
