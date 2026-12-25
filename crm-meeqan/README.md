@@ -30,7 +30,7 @@ The project already contains the CRM schema. Do not run the old `sql/00_core.sql
 - Profile creation runs through a database trigger; the trigger function is not directly executable by anon/authenticated API roles.
 - Enable leaked-password protection in Supabase Auth settings (currently disabled; shown as Action required in CRM Settings).
 - Verify email confirmation and password-reset redirect URLs in the Supabase Dashboard.
-- The audit-log table and automated business-event notifications are not configured yet.
+- Admin-only audit logging and automatic notifications for inquiry, booking, payment, and visa status changes are configured. Audit entries record changed column names, not sensitive field values.
 - Test each role and every CRM workflow before entering real customer, passport, visa, or payment data.
 
 ## Deployment
