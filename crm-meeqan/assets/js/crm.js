@@ -63,6 +63,12 @@ function toast(msg,error=false){
   setTimeout(()=>{t.classList.remove("show");t.style.background=""},3200);
 }
 function role(){return String(currentProfile?.role||"").toLowerCase()}
+function canAccessPage(page){
+  if(role()==="admin")return true;
+  if(role()==="staff")return page!=="staff";
+  if(role()==="accounts")return ["dashboard","payments"].includes(page);
+  return false;
+}
 function canWrite(page){
   const currentRole=role();
   if(page==="staff") return currentRole==="admin";
@@ -88,7 +94,9 @@ async function enforceLogin(){
   const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("id,full_name,role,active").eq("id",session.user.id).maybeSingle();
   if(profileError){await supabaseClient.auth.signOut();location.replace("crm-login.html?error=profile");return false}
   if(!profile||profile.active===false){await supabaseClient.auth.signOut();location.replace("crm-login.html");return false}
-  currentSession=session; currentProfile=profile; setConnectionUI(); return true;
+  currentSession=session; currentProfile=profile;
+  if(!canAccessPage(document.body.dataset.page)){location.replace("dashboard.html?access=denied");return false}
+  setConnectionUI(); return true;
 }
 async function initLogin(){
   const form=$("#login-form"), resetForm=$("#reset-form"), newPasswordForm=$("#new-password-form");
@@ -136,7 +144,8 @@ function setupLayout(){
   overlay?.addEventListener("click",()=>{sidebar?.classList.remove("open");overlay?.classList.remove("open")});
   $("#logout")?.addEventListener("click",async()=>{await supabaseClient.auth.signOut();location.href="crm-login.html"});
   const page=document.body.dataset.page;
-  $$(".nav a").forEach(a=>{if(a.dataset.page===page)a.classList.add("active")});
+  $(".nav a").forEach(a=>{if(a.dataset.page===page)a.classList.add("active");a.hidden=!canAccessPage(a.dataset.page)});
+  $(".list a[href$='.html']").forEach(a=>{const target=a.getAttribute("href").replace(/\.html$/,"");if(PAGE_MAP[target]||["dashboard","notifications","reports","settings"].includes(target))a.hidden=!canAccessPage(target)});
   if($("#today"))$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",year:"numeric",month:"short",day:"numeric"});
 }
 async function loadRows(page){
@@ -253,6 +262,7 @@ async function initDashboard(){
     ["visa_cases","Total Visas","▤"],
     ["tours","Total Tours","◎"]
   ];
+  if(role()==="accounts")resources.splice(0,resources.length,["payments","Total Payments","＄"]);
   const results=await Promise.all(resources.map(([table])=>supabaseClient.from(table).select("id",{count:"exact",head:true})));
   const failed=results.find(r=>r.error);
   const box=$("#dashboard-stats");if(!box)return;
