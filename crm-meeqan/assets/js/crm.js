@@ -545,7 +545,7 @@ async function initReports(){
   const visaPipeline=(visas.data||[]).filter(x=>!["approved","rejected"].includes(String(x.application_status||x.status||"not_started").toLowerCase())).length;
   const stats=[["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Live paid payments"],["Bookings",bookings.data?.length||0,"Live booking records"],["Lead conversion",`${conversion}%`,"Converted inquiries"],["Visa pipeline",visaPipeline,"Open visa applications"]];
   const grid=$(".stats");if(grid)grid.innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top">${s[0]}</div><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
-  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true});
+  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true}).eq("active",true).in("role",["staff","accounts"]);
   if(staffResult.error)throw staffResult.error;
   const panel=$(".panel");if(panel)panel.innerHTML=`<div class="panel-head"><h3>Live business reports</h3><span class="muted">Updated from Supabase</span></div>
   <div class="list">
