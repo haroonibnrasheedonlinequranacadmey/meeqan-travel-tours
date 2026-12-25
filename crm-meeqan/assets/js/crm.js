@@ -194,14 +194,30 @@ function renderTable(data){
   }).join("")}<td>${canWrite(document.body.dataset.page)?`<button class="btn" data-edit="${esc(row.id)}">Edit</button>`:""} ${canDelete(document.body.dataset.page)?`<button class="btn danger" data-delete="${esc(row.id)}">Delete</button>`:""}</td></tr>`).join("")||`<tr><td colspan="${cfg.keys.length+1}" class="empty">No records found.</td></tr>`;
   if($("#record-count"))$("#record-count").textContent=`${rows.length} record${rows.length===1?"":"s"}`;
 }
-function openForm(row={}){
+async function openForm(row={}){
   const cfg=PAGE_CONFIG;if(!cfg)return;
   const modal=$("#record-modal"); if(!modal)return;
+  const page=document.body.dataset.page;
+  let supplierOptions=[];
+  if(page==="supplier-transactions"){
+    const {data,error}=await supabaseClient.from("suppliers").select("id,supplier_code,name,status").order("name");
+    if(error){toast(error.message||"Unable to load registered suppliers.",true);return}
+    supplierOptions=(data||[]).filter(s=>row.id||String(s.status||"").toLowerCase()==="active");
+    if(!supplierOptions.length){
+      toast(row.id?"The linked supplier could not be found. Refresh and try again.":"Add an active supplier in Suppliers before recording a bill, payment or refund.",true);
+      return;
+    }
+  }
   $("#record-id").value=row.id||"";$("#modal-title").textContent=pageConfig?.table==="profiles"?(row.id?"Edit Staff Member":"Invite Staff Member"):(row.id?"Edit "+cfg.singular:"Add "+cfg.singular);
   const fields=$("#form-fields");
-  const formFields=document.body.dataset.page==="staff" ? (row.id ? cfg.fields.filter(f=>f.key!=="email") : cfg.fields.filter(f=>f.key!=="status")) : cfg.fields;
+  const formFields=page==="staff" ? (row.id ? cfg.fields.filter(f=>f.key!=="email") : cfg.fields.filter(f=>f.key!=="status")) : cfg.fields;
   fields.innerHTML=formFields.map(f=>{
     const val=row[f.key]??"";
+    if(f.type==="supplier"){
+      const hasCurrent=supplierOptions.some(s=>s.id===val);
+      const currentOption=val&&!hasCurrent?`<option value="${esc(val)}" selected disabled>Current supplier unavailable</option>`:"";
+      return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" required><option value="">Choose a registered supplier</option>${currentOption}${supplierOptions.map(s=>{const label=[s.name,s.supplier_code].filter(Boolean).join(" · ")+(String(s.status||"").toLowerCase()==="inactive"?" (Inactive)":"");return `<option value="${esc(s.id)}" ${s.id===val?"selected":""}>${esc(label)}</option>`}).join("")}</select></div>`;
+    }
     if(f.type==="select")return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><select id="f-${f.key}" name="${f.key}" ${f.required?"required":""}>${f.options.map(o=>`<option value="${esc(o)}" ${String(val||f.options[0])===o?"selected":""}>${esc(o)}</option>`).join("")}</select></div>`;
     if(f.type==="textarea")return `<div class="field full"><label for="f-${f.key}">${esc(f.label)}</label><textarea id="f-${f.key}" name="${f.key}" rows="3">${esc(val)}</textarea></div>`;
     return `<div class="field"><label for="f-${f.key}">${esc(f.label)}</label><input id="f-${f.key}" name="${f.key}" type="${f.type}" value="${esc(val)}" ${f.required?"required":""} ${f.type==="number"?`min="${f.min??0}" step="${f.step??"0.01"}"`:""}></div>`;
@@ -253,6 +269,9 @@ async function initCrud(){
     const id=$("#record-id").value; const ui={};
     const formFields=page==="staff" ? (id ? PAGE_CONFIG.fields.filter(f=>f.key!=="email") : PAGE_CONFIG.fields.filter(f=>f.key!=="status")) : PAGE_CONFIG.fields;
     formFields.forEach(f=>{const el=$(`[name="${f.key}"]`,e.currentTarget);ui[f.key]=el?el.value.trim():""});
+    if(page==="supplier-transactions" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(ui.supplier||"")){
+      toast("Choose a registered supplier from the list. A supplier code or number is not a valid Supplier ID.",true);return;
+    }
     if(page==="staff" && !id){
       const requestedRole=String(ui.role||"Staff").toLowerCase();
       if(!["staff","accounts"].includes(requestedRole)){toast("Only Staff or Accounts can be invited here.",true);return}
