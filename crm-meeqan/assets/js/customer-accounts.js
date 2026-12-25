@@ -29,6 +29,30 @@
     setMessage(verified.length+" verified portal account(s) are ready for manual linking. "+unlinkedCustomers.length+" CRM customer record(s) are not yet linked.");
   }
 
+
+  async function loadSupportRequests(){
+    const [requests,customers]=await Promise.all([
+      client.from("pilgrim_support_requests").select("id,customer_id,user_id,booking_id,category,subject,message,status,admin_reply,created_at").order("created_at",{ascending:false}).limit(100),
+      client.from("customers").select("id,full_name,email")
+    ]);
+    if(requests.error||customers.error){$("pilgrim-support-rows").innerHTML='<tr><td colspan="6" class="empty">Unable to load support requests.</td></tr>';return;}
+    const byId=new Map((customers.data||[]).map(x=>[x.id,x]));
+    $("pilgrim-support-rows").innerHTML=(requests.data||[]).length?(requests.data||[]).map(r=>{
+      const c=byId.get(r.customer_id)||{};
+      return '<tr><td>'+esc(c.full_name||c.email||"Customer")+'</td><td>'+esc(r.subject)+'<small>'+esc(r.category)+'</small></td><td>'+esc(r.message)+'</td><td><select data-support-status="'+esc(r.id)+'"><option value="open" '+(r.status==="open"?"selected":"")+'>Open</option><option value="in_progress" '+(r.status==="in_progress"?"selected":"")+'>In progress</option><option value="resolved" '+(r.status==="resolved"?"selected":"")+'>Resolved</option><option value="closed" '+(r.status==="closed"?"selected":"")+'>Closed</option></select></td><td><textarea data-support-reply="'+esc(r.id)+'" maxlength="3000" rows="3" placeholder="Write a reply">'+esc(r.admin_reply||"")+'</textarea></td><td><button class="btn" type="button" data-support-save="'+esc(r.id)+'">Send reply</button></td></tr>';
+    }).join(""):'<tr><td colspan="6" class="empty">No support requests yet.</td></tr>';
+  }
+  $("pilgrim-support-rows").addEventListener("click",async e=>{
+    const button=e.target.closest("[data-support-save]");if(!button)return;
+    const id=button.dataset.supportSave,status=$("pilgrim-support-rows").querySelector('[data-support-status="'+id+'"]').value,reply=$("pilgrim-support-rows").querySelector('[data-support-reply="'+id+'"]').value.trim();
+    if(!reply){toast("Write a short reply for the customer.",true);return;}
+    const patch={status,admin_reply:reply,updated_at:new Date().toISOString()};
+    if(status==="resolved")patch.resolved_at=new Date().toISOString();
+    button.disabled=true;
+    const {error}=await client.from("pilgrim_support_requests").update(patch).eq("id",id);
+    if(error){toast("Support reply could not be saved: "+error.message,true);button.disabled=false;return;}
+    toast("Reply sent. A notification is now in the customer's portal.");await loadSupportRequests();
+  });
   async function loadTravelDocuments(){
     const [docs,customers]=await Promise.all([
       client.from("pilgrim_travel_documents").select("id,customer_id,user_id,booking_id,document_type,title,description,storage_path,file_name,is_published,created_at").order("created_at",{ascending:false}).limit(150),
@@ -119,7 +143,7 @@
     if(error||!data?.success){setMessage(data?.error||error?.message||"Unable to load customer portal accounts.",true);$("pending-rows").innerHTML='<tr><td colspan="4" class="empty">Unable to load records.</td></tr>';return;}
     draw(data);
     await loadPilgrimReviews();
-    await loadTravelDocuments();
+    await loadTravelDocuments();\n    await loadSupportRequests();
   }
   $("invite-customer").addEventListener("change",()=>{
     const c=unlinkedCustomers.find(x=>x.id===$("invite-customer").value);
