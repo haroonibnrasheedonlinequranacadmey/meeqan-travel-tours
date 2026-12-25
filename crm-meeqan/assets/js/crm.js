@@ -5,7 +5,7 @@ const CRM = {
   modules: [
     ["overview","Dashboard Overview"],["travel-suite","Travel ERP Suite"],["admin-center","Admin Control Center"],["employee-portal","Employee Self-Service"],["notifications","Notifications"],["operations-reports","Operations Reports"],["customers","Customers"],
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["travel-operations","Travel Operations"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
-    ["hotels","Hotels"],["hotel-contracts","Hotel Contracts & Seasonal Rates"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
+    ["hotels","Hotels"],["hotel-contracts","Hotel Contracts"],["hotel-seasonal-rates","Seasonal Room Rates"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
     ["suppliers","Suppliers"],["vouchers","Voucher Management"],["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
@@ -201,7 +201,7 @@ async function loadRows(page){
     const bv=b?.[cfg.order]||b?.updated_at||b?.created_at||"";
     return String(bv).localeCompare(String(av));
   });
-  return rows.map(r=>{const ui=cfg.toUi(r);if(page==="supplier-transactions"){ui.supplierName=relationCache.suppliers.find(x=>x.id===r.supplier_id)?.name||"Unknown supplier";ui.bookingName=relationCache.bookings.find(x=>x.id===r.booking_id)?.booking_number||"—";}return ui;});
+  return rows.map(r=>{const ui=cfg.toUi(r);if(page==="supplier-transactions"){ui.supplierName=relationCache.suppliers.find(x=>x.id===r.supplier_id)?.name||"Unknown supplier";ui.bookingName=relationCache.bookings.find(x=>x.id===r.booking_id)?.booking_number||"—";}if(page==="hotel-contracts"||page==="hotel-seasonal-rates"){ui.hotelName=relationCache.hotels.find(x=>x.id===r.hotel_id)?.name||"Unknown hotel";ui.supplierName=relationCache.suppliers.find(x=>x.id===r.supplier_id)?.name||"—";if(page==="hotel-seasonal-rates")ui.contractName=relationCache.contracts.find(x=>x.id===r.contract_id)?.contract_number||"—";}return ui;});
 }
 function renderTable(data){
   const cfg=PAGE_CONFIG;if(!cfg)return;
