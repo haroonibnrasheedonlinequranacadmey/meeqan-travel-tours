@@ -29,7 +29,8 @@
   async function loadPilgrimReviews(){
     const [subs,customers,paymentProofs]=await Promise.all([
       client.from("pilgrim_submissions").select("id,customer_id,user_id,full_name,passport_number,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").order("created_at",{ascending:false}).limit(100),
-      client.from("customers").select("id,full_name,email")
+      client.from("customers").select("id,full_name,email"),
+      client.from("pilgrim_payment_submissions").select("id,customer_id,amount,currency,payment_method,payment_date,reference_number,proof_path,status,admin_note,created_at").order("created_at",{ascending:false}).limit(100)
     ]);
     if(subs.error||customers.error||paymentProofs.error){$("pilgrim-review-rows").innerHTML='<tr><td colspan="7" class="empty">Unable to load pilgrim submissions.</td></tr>';return;}
     const byId=new Map((customers.data||[]).map(c=>[c.id,c]));
