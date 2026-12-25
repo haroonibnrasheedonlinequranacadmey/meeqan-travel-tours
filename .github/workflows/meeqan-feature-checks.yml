@@ -103,7 +103,7 @@ jobs:
           from pathlib import Path
           html = Path('crm-meeqan/settings.html').read_text(encoding='utf-8')
           js = Path('crm-meeqan/assets/js/settings-profile.js').read_text(encoding='utf-8')
-          for item in ['account-profile', 'account-user-id', 'account-full-name', 'account-email', 'account-role',
+          for item in ['account-profile', 'account-user-id', 'account-full-name', 'account-email', 'account-role', 'account-address', 'account-mobile', 'account-phone', 'save-profile-contact',
                        'change-password-form', 'new-password', 'confirm-new-password']:
               if 'id="' + item + '"' not in html:
                   raise SystemExit('Missing account settings field: ' + item)
@@ -112,7 +112,11 @@ jobs:
                   raise SystemExit('Missing password update validation: ' + item)
           if '.from("profiles").update(' in js:
               raise SystemExit('Profile settings must not permit self-role or profile privilege updates')
-          print('Profile details and Supabase Auth password-change safeguards verified.')
+          if 'db.rpc("update_my_profile_contact"' not in js:
+              raise SystemExit('Restricted self-service profile contact RPC is missing')
+          if 'update_my_profile_contact' not in Path('supabase/migrations/20261225172600_add_self_service_profile_contact_fields.sql').read_text(encoding='utf-8'):
+              raise SystemExit('Profile contact migration is missing')
+          print('Profile contact fields, restricted self-update RPC and Supabase Auth password-change safeguards verified.')
           PY
       - name: Verify Finance Workspace data and currency safeguards
         run: |
@@ -173,6 +177,23 @@ jobs:
           if 'meeqan_brand_admin_insert' not in migration or 'meeqan_private_docs_insert' not in migration:
               raise SystemExit('Storage upload RLS policies are missing')
           print('Admin-only public logo upload and private staff document bucket policies verified.')
+          PY
+      - name: Verify private visa document workflow
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('crm-meeqan/visas.html').read_text(encoding='utf-8')
+          js = Path('crm-meeqan/assets/js/visa-documents.js').read_text(encoding='utf-8')
+          migration = Path('supabase/migrations/20261225172435_secure_voucher_assignment_and_storage.sql').read_text(encoding='utf-8')
+          for item in ['visa-document-case','visa-document-file','visa-document-upload','visa-document-refresh','visa-document-rows']:
+              if 'id="' + item + '"' not in html:
+                  raise SystemExit('Private visa document UI is missing: ' + item)
+          for guard in ['meeqan-private-documents','application/pdf','10*1024*1024','createSignedUrl','60','profile.role','visa-files/']:
+              if guard not in js:
+                  raise SystemExit('Private visa document safeguard is missing: ' + guard)
+          if "'meeqan-private-documents', 'meeqan-private-documents', false" not in migration:
+              raise SystemExit('Private documents bucket migration is missing')
+          print('Private visa upload, role checks, MIME/size validation and expiring download links verified.')
           PY
       - name: Verify public CMS loader cache version
         run: |
