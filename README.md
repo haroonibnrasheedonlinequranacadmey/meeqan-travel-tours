@@ -34,7 +34,9 @@ The CRM uses the existing Meeqan project `jrzxymykwcelpxxkbwlz`. Browser code mu
 - Quotation and invoice line totals are calculated by database triggers.
 - Verified payments are allocated to invoices; rejected, pending and refunded payments do not count as paid balances.
 - Reports must not add amounts across different currencies without an explicit exchange-rate conversion.
-- Printable receipts/PDF templates and full browser end-to-end testing remain part of the production-readiness checklist.
+- Invoices, quotations and payment receipts can be printed or saved as PDF from their CRM records. Unverified payments are visibly marked as unverified and are not presented as confirmed receipts.
+- Financial reports include date/currency filters, verified payment receipts, paid expenses, invoice balances, supplier ledger balances and operational counts. Totals remain grouped by currency; no cross-currency addition or conversion is implied.
+- Full browser end-to-end testing remains part of the production-readiness checklist.
 
 ## Deployment and branch safety
 - GitHub Pages deploys from `main`.
