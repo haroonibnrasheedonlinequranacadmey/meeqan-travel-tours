@@ -23,6 +23,11 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 
 ## Implemented on the feature branch
 
+### Account profile and security settings
+- Settings now displays the signed-in user's own profile ID, name, email and role as read-only data from `profiles`.
+- Password change is wired to Supabase Auth `updateUser`, validates minimum length plus upper/lowercase, number and special character, confirms matching input, and signs the session out after success.
+- Profile address/mobile/phone fields are not present in the current `profiles` schema, password-history reuse enforcement is not exposed by this client flow, and My Logo Storage upload remains pending. No substitute fields or fake upload were added.
+
 ### Customer Portal foundation
 - Separate `customer-portal.html` with registration, sign-in, password reset, and customer dashboard.
 - Trusted `customer_accounts` mapping between Auth user and customer record.
@@ -50,7 +55,7 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 ### Quality checks
 - JavaScript syntax checks passed for all project JavaScript files in CI after the package calculator and KSA report additions.
 - Feature CI run #395 passed registry, cache-version, public-CMS asset and local HTML reference checks; run #396 passed after the approved voucher migration was recorded.
-- Latest reconciliation CI run #51819332441 passed JavaScript syntax, CRM module registry, package calculator live-source/read-only checks, six KSA report/filter/read-only checks, KSA print action, public CMS cache version and local HTML asset references.
+- Latest reconciliation CI run #51819332441 passed JavaScript syntax, CRM module registry, package calculator live-source/read-only checks, six KSA report/filter/read-only checks, KSA print action, public CMS cache version and local HTML asset references. The subsequent profile-settings CI run is being rerun after correcting a test assertion to match the actual Supabase client variable.
 - RLS verification confirms 25/25 public tables have RLS, zero anonymous SELECT policies, and no Staff policies on the finance tables.
 - Browser end-to-end testing is still required.
 
@@ -59,7 +64,7 @@ The current project is a single-agency website and Supabase-backed CRM. The work
 ### Customer and travel operations
 1. Complete authenticated browser E2E for registration, email verification, sign-in, password recovery, sign-out, Admin linking, and customer A vs customer B data isolation. This is still unverified.
 2. Finish browser verification of passenger manifests, itinerary, ticket/e-ticket and PNR workflows, supplier confirmations, passenger transfer and voucher passenger capacity; the current code and database foundation still need real authenticated session testing.
-3. Audit Storage buckets and policies before storing passport, visa, or other identity documents.
+3. Audit Storage buckets and policies before storing passport, visa, or other identity documents; implement My Logo upload only after an authorized bucket and its access policies are confirmed.
 
 ### Finance
 1. Verify print/PDF/QR flows end-to-end with real authenticated sessions; the Operations Reports and Package Calculator now have print/Save PDF actions, but quotation, invoice, receipt and service voucher document outputs still need authenticated verification.
