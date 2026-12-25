@@ -502,7 +502,7 @@ async function initDashboard(){
     ["visa_cases","Visas","▤"],["tours","Tours","◎"],["suppliers","Suppliers","♙"],["invoices","Invoices","▧"]
   ];
   if(role()==="accounts")resources.splice(0,resources.length,["payments","Payments","＄"],["invoices","Invoices","▧"],["expenses","Expenses","＄"],["supplier_transactions","Supplier Ledger","♙"],["suppliers","Suppliers","♙"]);
-  if(role()==="staff")resources.splice(resources.length,0,["suppliers","Suppliers","♙"],["invoices","Invoices","▧"]);
+  if(role()==="admin")resources.push(["expenses","Expenses","＄"],["supplier_transactions","Supplier Ledger","♙"]);
   const box=$("#dashboard-stats"),activity=$("#activity-bars"),health=$("#quick-health");
   const drawBars=values=>{
     if(!activity)return;
