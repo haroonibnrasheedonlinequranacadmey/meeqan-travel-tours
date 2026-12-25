@@ -44,7 +44,8 @@
     const {error}=await client.auth.updateUser({password});
     busy(newPasswordForm,false,"Update Password");
     if(error){showMessage(error.message || "Unable to update password.","error");return;}
-    inviteFlow=false;\n    showMessage("Password saved. Opening your customer portal…","success");
+    inviteFlow=false;
+    showMessage("Password saved. Opening your customer portal…","success");
     await loadPortal();
   });
   $("voucher-list").addEventListener("click",e=>{
