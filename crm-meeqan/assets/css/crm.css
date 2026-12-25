@@ -559,3 +559,18 @@ body[data-page="dashboard"] .activity-bar.bar-5{animation-duration:11s,3.2s!impo
 @media(prefers-reduced-motion:reduce){
   body[data-page="dashboard"] .activity-bar{animation:none!important}
 }
+
+
+/* Final motion tuning: one smooth colour animation, alternating faster/slower phases */
+body[data-page="dashboard"] .activity-bar{
+  animation-name:meeqanBarHueCycle!important;
+  animation-timing-function:linear!important;
+  animation-iteration-count:infinite!important;
+}
+@keyframes meeqanBarHueCycle{
+  0%{filter:hue-rotate(0deg) brightness(.94) saturate(1.08)}
+  12%{filter:hue-rotate(105deg) brightness(1.2) saturate(1.2)}
+  52%{filter:hue-rotate(205deg) brightness(1.02) saturate(1.12)}
+  68%{filter:hue-rotate(290deg) brightness(1.2) saturate(1.2)}
+  100%{filter:hue-rotate(360deg) brightness(.94) saturate(1.08)}
+}
