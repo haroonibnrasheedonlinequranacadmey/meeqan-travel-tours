@@ -243,14 +243,17 @@ function closeForm(){$("#record-modal")?.classList.remove("open");$("#record-mod
 async function writeWithSchemaFallback(builderFactory,payload){
   let working={...payload};
   for(let attempt=0;attempt<12;attempt++){
-    const {error}=await builderFactory(working);
-    if(!error)return {error:null};
+    let result;
+    try{result=await builderFactory(working)}catch(error){return {error,data:null}}
+    const {data,error}=result||{};
+    if(!error)return {error:null,data};
     const msg=String(error.message||"");
-    const m=msg.match(/column\s+[\"']?([A-Za-z0-9_]+)[\"']?\s+does not exist/i);
-    if(!m || !(m[1] in working))return {error};
+    const m=msg.match(/column\s+[\"']?([A-Za-z0-9_]+)[\"']?\s+does not exist/i)
+      || msg.match(/Could not find the ['"]([A-Za-z0-9_]+)['"] column of ['"][A-Za-z0-9_]+['"] in the schema cache/i);
+    if(!m || !(m[1] in working))return {error,data:null};
     delete working[m[1]];
   }
-  return {error:new Error("Unable to save record because the Supabase table schema could not be reconciled.")};
+  return {error:new Error("Unable to save record because the Supabase table schema could not be reconciled."),data:null};
 }
 async function initCrud(){
   const page=document.body.dataset.page; const cfg=PAGE_MAP[page]; if(!cfg)return;
@@ -278,10 +281,11 @@ async function initCrud(){
     if(!id && page==="website-content")payload.updated_by=currentSession.user.id;
     if(id && page==="website-content")payload.updated_by=currentSession.user.id;
     const result=await writeWithSchemaFallback(working=>id
-      ? supabaseClient.from(cfg.table).update(working).eq("id",id)
-      : supabaseClient.from(cfg.table).insert(working), payload);
-    const {error}=result;
+      ? supabaseClient.from(cfg.table).update(working).eq("id",id).select("id")
+      : supabaseClient.from(cfg.table).insert(working).select("id"), payload);
+    const {error,data}=result;
     if(error){toast(error.message||"Save failed.",true);return}
+    if(!data?.length){toast("Supabase did not confirm a saved record. Refresh and try again.",true);return}
     toast(id?"Record updated successfully.":"Record added successfully.");
     closeForm();currentData=await loadRows(page);renderTable(currentData);
   });
@@ -343,7 +347,8 @@ async function initNotifications(){
   const list=document.createElement("div");list.className="list";
   list.innerHTML=data.map(n=>`<div class="list-item"><span><strong>${esc(n.title)}</strong><small>${esc(n.body||"")} · ${esc(new Date(n.created_at).toLocaleString())}</small></span><span class="status ${n.is_read?"completed":"new"}">${n.is_read?"Read":"New"}</span></div>`).join("");
   panel.appendChild(list);
-  await supabaseClient.from("notifications").update({is_read:true}).eq("is_read",false);
+  const {error:markError}=await supabaseClient.from("notifications").update({is_read:true}).eq("is_read",false);
+  if(markError)toast(markError.message||"Notifications loaded, but read status could not be updated.",true);
 }
 async function initReports(){
   const [payments,bookings,inquiries,visas]=await Promise.all([
@@ -352,23 +357,28 @@ async function initReports(){
     supabaseClient.from("inquiries").select("*"),
     supabaseClient.from("visa_cases").select("*")
   ]);
+  const failed=[payments,bookings,inquiries,visas].find(result=>result.error);
+  if(failed)throw failed.error;
   const revenue=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="verified").reduce((s,p)=>s+Number(p.amount||0),0);
   const outstanding=(payments.data||[]).filter(p=>String(p.status||"").toLowerCase()==="pending").reduce((s,p)=>s+Number(p.amount||0),0);
   const conversion=(inquiries.data||[]).length?Math.round((inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length/(inquiries.data||[]).length*100):0;
-  const visaPipeline=(visas.data||[]).filter(x=>!["Approved","Rejected"].includes(x.status)).length;
+  const visaPipeline=(visas.data||[]).filter(x=>!["approved","rejected"].includes(String(x.application_status||x.status||"not_started").toLowerCase())).length;
   const stats=[["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Live paid payments"],["Bookings",bookings.data?.length||0,"Live booking records"],["Lead conversion",`${conversion}%`,"Converted inquiries"],["Visa pipeline",visaPipeline,"Open visa applications"]];
   const grid=$(".stats");if(grid)grid.innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top">${s[0]}</div><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
+  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true});
+  if(staffResult.error)throw staffResult.error;
   const panel=$(".panel");if(panel)panel.innerHTML=`<div class="panel-head"><h3>Live business reports</h3><span class="muted">Updated from Supabase</span></div>
   <div class="list">
     <div class="list-item"><span><strong>Bookings by date / service</strong><small>${bookings.data?.length||0} total bookings across ${new Set((bookings.data||[]).map(x=>x.service_type)).size} services</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Revenue and outstanding balances</strong><small>Paid PKR ${revenue.toLocaleString("en-PK")} · Outstanding PKR ${outstanding.toLocaleString("en-PK")}</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length} confirmed · ${(inquiries.data||[]).filter(x=>x.follow_up_date).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length} confirmed · ${(inquiries.data||[]).filter(x=>x.follow_up_at||x.followup).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Visa application status</strong><small>${visaPipeline} applications currently open</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Staff activity and workload</strong><small>${(await supabaseClient.from("profiles").select("id",{count:"exact",head:true})).count||0} staff profiles configured</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Staff activity and workload</strong><small>${staffResult.count||0} staff profiles configured</small></span><span class="status completed">Live</span></div>
   </div>`;
 }
 async function initSettings(){
-  const {data}=await supabaseClient.from("crm_settings").select("*");
+  const {data,error}=await supabaseClient.from("crm_settings").select("*");
+  if(error){toast(error.message||"Unable to load CRM settings.",true);return}
   const settings=Object.fromEntries((data||[]).map(x=>[x.key,x.value]));
   const name=$("#business-name"),email=$("#business-email"),currency=$("#default-currency"),tz=$("#timezone");
   if(name)name.value=settings.business_name?.value??settings.business_name??"Meeqan Travel & Tours";
@@ -383,9 +393,10 @@ async function initSettings(){
       {key:"default_currency",value:{value:currency.value}},
       {key:"timezone",value:{value:tz.value}}
     ];
-    const result=await writeWithSchemaFallback(working=>supabaseClient.from("crm_settings").upsert(working),rows.map(r=>({...r,updated_by:currentSession.user.id})));
-    const {error}=result;
+    const result=await writeWithSchemaFallback(working=>supabaseClient.from("crm_settings").upsert(working).select("key"),rows.map(r=>({...r,updated_by:currentSession.user.id})));
+    const {error,data}=result;
     if(error){toast(error.message||"Unable to save settings.",true);return}
+    if(data?.length!==rows.length){toast("Supabase did not confirm all settings were saved. Please retry.",true);return}
     toast("Settings saved to Supabase.");
   });
   if(!["admin","staff"].includes(role()))$("#save-settings")?.setAttribute("disabled","true");
