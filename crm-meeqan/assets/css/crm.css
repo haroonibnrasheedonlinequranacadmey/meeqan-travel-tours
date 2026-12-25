@@ -574,3 +574,24 @@ body[data-page="dashboard"] .activity-bar{
   68%{filter:hue-rotate(290deg) brightness(1.2) saturate(1.2)}
   100%{filter:hue-rotate(360deg) brightness(.94) saturate(1.08)}
 }
+
+
+/* Dashboard app icons: keep the solid colour tiles, remove neon/glow lighting */
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon.icon-tone-1,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon.icon-tone-2,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon.icon-tone-3,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon.icon-tone-4,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon.icon-tone-5 {
+  box-shadow: none !important;
+  border-color: rgba(255,255,255,.42) !important;
+  filter: none !important;
+}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-icon::after {
+  display: none !important;
+}
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile,
+body[data-page="dashboard"] #meeqan-app-launcher .launcher-tile:hover {
+  box-shadow: none !important;
+  filter: none !important;
+}
