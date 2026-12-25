@@ -58,7 +58,10 @@ jobs:
               raise SystemExit('CRM must have exactly one login/bootstrap initializer')
           if stale:
               raise SystemExit('CRM script cache version is stale on: ' + ', '.join(stale))
-          fleet = crm / 'fleet-manager.html'\n  if not fleet.is_file(): raise SystemExit('Fleet & Service Media Manager page is missing')\n  print(f'All {len(ids)} CRM module pages exist; Fleet Manager is present; CRM script cache version is current.')
+          fleet = crm / 'fleet-manager.html'
+          if not fleet.is_file():
+              raise SystemExit('Fleet & Service Media Manager page is missing')
+          print(f'All {len(ids)} CRM module pages exist; Fleet Manager is present; CRM script cache version is current.')
           PY
       - name: Verify package calculator integration
         run: |
