@@ -191,6 +191,7 @@ function applyMeeqanBackground(){
   content.style.backgroundImage=data?'linear-gradient(rgba(245,247,250,.78),rgba(245,247,250,.78)),url("'+data+'")':"";
 }
 function setupLayout(){
+  setupMeeqanAppShell();
   const sidebar=$(".sidebar"),overlay=$(".mobile-overlay");
   $("#menu-toggle")?.addEventListener("click",()=>{sidebar?.classList.toggle("open");overlay?.classList.toggle("open")});
   overlay?.addEventListener("click",()=>{sidebar?.classList.remove("open");overlay?.classList.remove("open")});
