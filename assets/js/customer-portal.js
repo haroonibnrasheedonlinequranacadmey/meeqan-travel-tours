@@ -14,7 +14,6 @@
   let inviteFlow = hashParams.get("type") === "invite" || queryParams.get("type") === "invite";
   const authError = hashParams.get("error_description") || queryParams.get("error_description");
   if (authError) showMessage(decodeURIComponent(authError.replace(/\\+/g, " ")), "error");
-  $("tab-register").hidden = true;
   const showMode = mode => {
     loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset"; newPasswordForm.hidden = mode !== "password";
     $("tab-login").classList.toggle("active", mode === "login"); $("tab-register").classList.toggle("active", mode === "register");
@@ -32,7 +31,31 @@
     if(error){showMessage(error.message || "Unable to sign in.", "error");return;}
     await loadPortal();
   });
-  registerForm.hidden = true;
+  registerForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email=$("register-email").value.trim().toLowerCase();
+    const password=$("register-password").value;
+    if(password.length<8){showMessage("Please use a password with at least 8 characters.","error");return;}
+    busy(registerForm,true,"Create Customer Account");
+    const {data,error}=await client.auth.signUp({
+      email,
+      password,
+      options:{
+        emailRedirectTo:window.location.origin+window.location.pathname,
+        data:{
+          account_type:"customer",
+          full_name:$("register-name").value.trim(),
+          phone:$("register-phone").value.trim(),
+          country:$("register-country").value.trim()
+        }
+      }
+    });
+    busy(registerForm,false,"Create Customer Account");
+    if(error){showMessage(error.message||"Unable to create your account.","error");return;}
+    if(data?.session) await client.auth.signOut();
+    showMode("login");
+    showMessage("Your account request has been created. Check your email to verify your address. After verification, Meeqan will link your login to your customer record and booking. You can then sign in here.","success");
+  });
   resetForm.addEventListener("submit", async e => {
     e.preventDefault(); busy(resetForm,true,"Send Password Reset Email");
     const {error}=await client.auth.resetPasswordForEmail($("reset-email").value.trim(),{redirectTo:window.location.origin+window.location.pathname});
