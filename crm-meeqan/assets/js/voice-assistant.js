@@ -78,13 +78,22 @@
   function speak(text){
     if(!voiceEnabled||!("speechSynthesis" in window)){setMode("","جواب مکمل","آپ دوبارہ بات کر سکتے ہیں");return;}
     window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);utterance.lang="ur-PK";utterance.rate=.9;utterance.pitch=1;
     const voices=window.speechSynthesis.getVoices();
-    const urduVoice=voices.find(v=>/^ur(-|_)/i.test(v.lang))||voices.find(v=>/urdu/i.test(v.name));
-    if(urduVoice)utterance.voice=urduVoice;
-    utterance.onstart=()=>setMode("speaking","جواب دے رہا ہوں…","میری بات سنیں");
+    const isUrdu=v=>/^ur(-|_|$)/i.test(v.lang)||/urdu/i.test(v.name);
+    const isFemale=v=>/female|woman|zira|heera|hira|uzma|sara|sania|saba|ayesha|aisha|susan|jenny|aria/i.test(v.name);
+    const urduVoices=voices.filter(isUrdu);
+    const femaleUrdu=urduVoices.find(isFemale);
+    const hindiFemale=voices.find(v=>/^hi(-|_|$)/i.test(v.lang)&&isFemale(v));
+    const femaleVoice=femaleUrdu||hindiFemale||voices.find(isFemale);
+    const selectedVoice=femaleVoice||urduVoices[0]||voices.find(v=>/urdu/i.test(v.name));
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang=selectedVoice?.lang||"ur-PK";
+    utterance.rate=.9;
+    utterance.pitch=femaleVoice?1.08:1.22;
+    if(selectedVoice)utterance.voice=selectedVoice;
+    utterance.onstart=()=>setMode("speaking","جواب دے رہی ہوں…",femaleVoice?"خواتین کی آواز میں جواب":"آپ کے براؤزر کی دستیاب آواز استعمال ہو رہی ہے");
     utterance.onend=()=>setMode("","جواب مکمل","اب آپ اپنی بات کر سکتے ہیں");
-    utterance.onerror=()=>setMode("","جواب مکمل","اگر آواز نہ آئے تو آواز آن/ڈیوائس کی آواز چیک کریں");
+    utterance.onerror=()=>setMode("","جواب مکمل","اگر آواز نہ آئے تو ڈیوائس کی آواز اور دستیاب اردو وائس چیک کریں");
     window.speechSynthesis.speak(utterance);
   }
   function stopListening(){
