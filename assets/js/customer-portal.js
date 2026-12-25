@@ -68,7 +68,7 @@
     const customerId=link.customer_id;
     const scoped = query => link.booking_id ? query.eq("booking_id",link.booking_id) : query;
     if(link.status!=="active"||(link.expires_at&&new Date(link.expires_at).getTime()<=Date.now())){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage("Your trip portal access has ended. Please contact Meeqan if you need assistance.","error");return;}
-    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes,travelDocsRes]=await Promise.all([
+    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes,travelDocsRes,supportRes,notificationsRes]=await Promise.all([
       client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
       link.booking_id ? client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("id",link.booking_id).limit(1) : client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
       scoped(client.from("quotations").select("quotation_number,issue_date,valid_until,status,currency,total,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30)),
@@ -80,9 +80,11 @@
       scoped(client.from("pilgrim_submissions").select("id,full_name,date_of_birth,nationality,phone,address,passport_number,passport_issue_date,passport_expiry_date,family_members,document_paths,status,admin_note,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(10),
       scoped(client.from("vouchers").select("voucher_number,verification_code,voucher_type,service_name,destination,start_date,end_date,guest_count,room_or_vehicle,currency,total_amount,status,hotel_address,room_type,lead_guest_name,created_at").eq("customer_id",customerId)).in("status",["Final","Confirmed","Used","Expired"]).order("created_at",{ascending:false}).limit(30),
       scoped(client.from("pilgrim_payment_submissions").select("id,amount,currency,payment_method,payment_date,reference_number,status,admin_note,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(20),
-      scoped(client.from("pilgrim_travel_documents").select("id,document_type,title,description,storage_path,file_name,created_at").eq("user_id",session.user.id).eq("is_published",true)).order("created_at",{ascending:false}).limit(50)
+      scoped(client.from("pilgrim_travel_documents").select("id,document_type,title,description,storage_path,file_name,created_at").eq("user_id",session.user.id).eq("is_published",true)).order("created_at",{ascending:false}).limit(50),
+      scoped(client.from("pilgrim_support_requests").select("id,category,subject,message,status,admin_reply,created_at,updated_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(30),
+      scoped(client.from("pilgrim_notifications").select("id,category,title,body,read_at,created_at").eq("user_id",session.user.id)).order("created_at",{ascending:false}).limit(50)
     ]);
-    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes,travelDocsRes].find(x=>x.error);
+    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes,voucherRes,paymentProofRes,travelDocsRes,supportRes,notificationsRes].find(x=>x.error);
     if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
     customerVouchers=voucherRes.data||[];
     const travelDocs=await Promise.all((travelDocsRes.data||[]).map(async d=>{
@@ -92,6 +94,11 @@
     $("travel-document-list").innerHTML=travelDocs.length?travelDocs.join(""):'<div class="portal-empty">Your approved travel documents will appear here when Meeqan uploads them.</div>';
 
     const proofRows=paymentProofRes.data||[];
+    const supportRows=supportRes.data||[];
+    $("support-list").innerHTML=supportRows.length?supportRows.map(x=>'<div class="portal-row"><span><strong>'+escapeHtml(x.subject)+'</strong><small>'+escapeHtml(x.category)+' · '+escapeHtml(x.message)+(x.admin_reply?" · Meeqan reply: "+escapeHtml(x.admin_reply):"")+'</small></span><span class="portal-pill">'+escapeHtml(x.status)+'</span></div>').join(""):'<div class="portal-empty">No support requests yet.</div>';
+    const notices=notificationsRes.data||[];
+    $("notification-list").innerHTML=notices.length?notices.map(n=>'<div class="portal-row"><span><strong>'+escapeHtml(n.title)+'</strong><small>'+escapeHtml(n.body)+' · '+escapeHtml(new Date(n.created_at).toLocaleString())+'</small></span><span>'+(n.read_at?'<span class="portal-pill">Read</span>':'<button class="portal-primary" type="button" data-notification-read="'+escapeHtml(n.id)+'">Mark read</button>')+'</span></div>').join(""):'<div class="portal-empty">No notifications yet. Meeqan will post important trip updates here.</div>';
+
     $("payment-proof-list").innerHTML=proofRows.length?proofRows.map(x=>'<div class="portal-row"><span><strong>'+escapeHtml(Number(x.amount||0).toLocaleString())+' '+escapeHtml(x.currency)+'</strong><small>'+escapeHtml(x.payment_date)+' · '+escapeHtml(x.payment_method)+' · '+escapeHtml(x.reference_number||"No reference")+(x.admin_note?" · Meeqan: "+escapeHtml(x.admin_note):"")+'</small></span><span class="portal-pill">'+escapeHtml(x.status)+'</span></div>').join(""):'<div class="portal-empty">No payment proofs submitted yet.</div>';
 
     $("voucher-list").innerHTML=customerVouchers.length?customerVouchers.map((v,i)=>'<div class="portal-row"><span><strong>'+escapeHtml(v.voucher_number||"Official Voucher")+' · '+escapeHtml(v.voucher_type||"Travel service")+'</strong><small>'+escapeHtml(v.service_name||v.destination||"Meeqan service")+' · '+escapeHtml(v.start_date||"Date pending")+(v.end_date?" to "+escapeHtml(v.end_date):"")+' · '+escapeHtml(v.guest_count||1)+' traveller(s)</small></span><span><span class="portal-pill">'+escapeHtml(v.status)+'</span> <button class="portal-primary" type="button" data-voucher-print="'+i+'">Print / Save PDF</button></span></div>').join(""):'<div class="portal-empty">Your approved vouchers will appear here when Meeqan issues them.</div>';
@@ -126,6 +133,21 @@
     $("pilgrim-document").value="";status.textContent="Thank you. Your details have been sent to Meeqan for review.";await loadPortal();
   });
 
+  $("support-form").addEventListener("submit",async e=>{
+    e.preventDefault();const status=$("support-status");status.textContent="Sending your question to Meeqan…";
+    const {data:{session}}=await client.auth.getSession();if(!session){status.textContent="Please sign in again.";return;}
+    const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id,booking_id").eq("user_id",session.user.id).maybeSingle();
+    if(linkError||!link||!link.booking_id){status.textContent="Your trip booking is not linked yet. Please contact Meeqan.";return;}
+    const {error}=await client.from("pilgrim_support_requests").insert({customer_id:link.customer_id,user_id:session.user.id,booking_id:link.booking_id,category:$("support-category").value,subject:$("support-subject").value.trim(),message:$("support-message").value.trim(),status:"open"});
+    if(error){status.textContent="Your message could not be sent: "+error.message;return;}
+    e.target.reset();status.textContent="Your question has been sent. Meeqan will reply in this portal.";await loadPortal();
+  });
+  $("notification-list").addEventListener("click",async e=>{
+    const button=e.target.closest("[data-notification-read]");if(!button)return;
+    button.disabled=true;const {data,error}=await client.rpc("mark_pilgrim_notification_read",{p_notification_id:button.dataset.notificationRead});
+    if(error||data!==true){showMessage(error?.message||"Could not update notification.", "error");button.disabled=false;return;}
+    await loadPortal();
+  });
   $("payment-proof-form").addEventListener("submit",async e=>{
     e.preventDefault();const message=$("proof-message");message.textContent="Sending your payment proof securely…";
     const {data:{session}}=await client.auth.getSession();if(!session){message.textContent="Please sign in again.";return;}
