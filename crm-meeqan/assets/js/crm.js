@@ -293,8 +293,9 @@ async function initCrud(){
     const edit=e.target.closest("[data-edit]"),del=e.target.closest("[data-delete]");
     if(edit){const row=currentData.find(r=>r.id===edit.dataset.edit);if(row){if(page==="staff" && row.role==="Admin"){toast("The Admin owner profile is protected.",true);return}openForm(row)}}
     if(del && canDelete(page) && confirm("Delete this record?")){
-      const {error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete);
+      const {data,error}=await supabaseClient.from(cfg.table).delete().eq("id",del.dataset.delete).select("id");
       if(error){toast(error.message||"Delete failed.",true);return}
+      if(!data?.length){toast("Supabase did not confirm the record was deleted.",true);return}
       toast("Record deleted.");currentData=await loadRows(page);renderTable(currentData);
     }
   });
