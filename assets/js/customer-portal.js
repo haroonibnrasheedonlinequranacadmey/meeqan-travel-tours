@@ -8,7 +8,7 @@
   $("year").textContent = new Date().getFullYear();
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const showMessage = (text, type="") => { message.textContent = text; message.className = "portal-message" + (type ? " "+type : ""); };
-  const showMode = mode => {
+  let inviteFlow = /(?:^|[&#])type=invite(?:&|$)/.test(window.location.hash);\n  $("tab-register").hidden = true;\n  const showMode = mode => {
     loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset"; newPasswordForm.hidden = mode !== "password";
     $("tab-login").classList.toggle("active", mode === "login"); $("tab-register").classList.toggle("active", mode === "register");
     $("tab-login").parentElement.hidden = mode === "reset" || mode === "password"; showMessage("");
@@ -59,10 +59,14 @@
   async function loadPortal(){
     showMessage(""); const {data:{session},error:sessionError}=await client.auth.getSession();
     if(sessionError || !session){dashboard.hidden=true;authPanel.hidden=false;return;}
-    const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id").eq("user_id",session.user.id).maybeSingle();
+    const {data:activation,error:activationError}=await client.functions.invoke("activate-pilgrim-portal",{body:{}});
+    if(activationError||!activation?.success){dashboard.hidden=true;authPanel.hidden=false;showMessage(activation?.error||activationError?.message||"Your invitation is not active. Contact Meeqan support.","error");return;}
+    if(inviteFlow){showMode("password");showMessage("Welcome to Meeqan. Please create your private password to continue.","success");}
+    const {data:link,error:linkError}=await client.from("customer_accounts").select("customer_id,status,expires_at").eq("user_id",session.user.id).maybeSingle();
     if(linkError || !link){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage(linkError?.message || "This login is not linked to a customer profile yet. Please contact Meeqan to link an existing customer account.", "error");return;}
     const customerId=link.customer_id;
-    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes]=await Promise.all([
+    if(link.status!=="active"||(link.expires_at&&new Date(link.expires_at).getTime()<=Date.now())){await client.auth.signOut();dashboard.hidden=true;authPanel.hidden=false;showMessage("Your trip portal access has ended. Please contact Meeqan if you need assistance.","error");return;}
+    const [customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes]=await Promise.all([
       client.from("customers").select("full_name,email,phone,country").eq("id",customerId).maybeSingle(),
       client.from("bookings").select("booking_number,service_type,travel_date,return_date,passengers,status,total_amount,currency,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
       client.from("quotations").select("quotation_number,issue_date,valid_until,status,currency,total,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(30),
@@ -72,9 +76,13 @@
       client.from("flight_requests").select("airline,origin,destination,departure_date,return_date,passengers,status,reference_number,pnr,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20),
       client.from("transport_requests").select("pickup_location,dropoff_location,pickup_at,vehicle_type,passengers,status,created_at").eq("customer_id",customerId).order("created_at",{ascending:false}).limit(20)
     ]);
-    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes].find(x=>x.error);
+    const failed=[customerRes,bookingRes,quotationRes,invoiceRes,paymentRes,visaRes,flightRes,transportRes,pilgrimRes].find(x=>x.error);
     if(failed){showMessage(failed.error.message || "Unable to load your account records.", "error");return;}
     const customer=customerRes.data||{};
+    const submissions=pilgrimRes.data||[];
+    const latest=submissions[0];
+    if(latest){$("pilgrim-name").value=latest.full_name||"";$("pilgrim-dob").value=latest.date_of_birth||"";$("pilgrim-nationality").value=latest.nationality||"";$("pilgrim-phone").value=latest.phone||"";$("pilgrim-address").value=latest.address||"";$("pilgrim-passport").value=latest.passport_number||"";$("pilgrim-issue").value=latest.passport_issue_date||"";$("pilgrim-expiry").value=latest.passport_expiry_date||"";$("pilgrim-family").value=(latest.family_members||[]).map(x=>[x.full_name,x.date_of_birth,x.passport_number].filter(Boolean).join(" | ")).join("\\n");}
+    $("pilgrim-submission-list").innerHTML=submissions.length?submissions.map(x=>'<div class="portal-row"><span><strong>'+escapeHtml(x.full_name||"Traveller details")+'</strong><small>'+escapeHtml(new Date(x.created_at).toLocaleDateString())+(x.admin_note?' · Meeqan: '+escapeHtml(x.admin_note):'')+'</small></span><span class="portal-pill">'+escapeHtml(x.status||"Submitted")+'</span></div>').join(""):'<div class="portal-empty">No details submitted yet.</div>';
     $("welcome-name").textContent="Welcome, "+(customer.full_name||"Customer");
     $("customer-email").textContent=customer.email||session.user.email||"";
     const bookings=bookingRes.data||[],quotations=quotationRes.data||[],invoices=invoiceRes.data||[],payments=paymentRes.data||[],visas=visaRes.data||[],flights=flightRes.data||[],transports=transportRes.data||[];
@@ -88,7 +96,19 @@
     $("visa-list").innerHTML=visas.length?visas.map(v=>'<div class="portal-row"><span><strong>'+escapeHtml(v.country||"Visa application")+' · '+escapeHtml(v.type||"Visa")+'</strong><small>Documents: '+escapeHtml(v.documents_status||"Pending")+(v.passport_expiry?" · Passport expiry: "+escapeHtml(v.passport_expiry):"")+'</small></span><span class="portal-pill">'+escapeHtml(v.application_status||"Not started")+'</span></div>').join(""):'<div class="portal-empty">No visa applications are linked to your account yet.</div>';
     authPanel.hidden=true;dashboard.hidden=false;
   }
-  client.auth.onAuthStateChange((event) => {
+
+  $("pilgrim-details-form").addEventListener("submit",async e=>{
+    e.preventDefault();const status=$("pilgrim-message");status.textContent="Submitting your details securely…";
+    const {data:{session}}=await client.auth.getSession();if(!session){status.textContent="Please sign in again.";return;}
+    const {data:link}=await client.from("customer_accounts").select("customer_id").eq("user_id",session.user.id).maybeSingle();if(!link){status.textContent="Customer account link not found.";return;}
+    const family= $("pilgrim-family").value.split("\\n").map(line=>line.trim()).filter(Boolean).map(line=>{const [full_name,date_of_birth,passport_number]=line.split("|").map(x=>x.trim());return {full_name,date_of_birth:date_of_birth||null,passport_number:passport_number||null};});
+    const paths=[];const file=$("pilgrim-document").files[0];
+    if(file){if(file.size>10*1024*1024){status.textContent="Please choose a file smaller than 10 MB.";return;}const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=session.user.id+"/pilgrim/"+Date.now()+"-"+safe;const {error:uploadError}=await client.storage.from("meeqan-private-documents").upload(path,file,{upsert:false,contentType:file.type});if(uploadError){status.textContent="Document upload failed: "+uploadError.message;return;}paths.push({path,name:file.name});}
+    const payload={customer_id:link.customer_id,user_id:session.user.id,submission_type:"traveller_details",full_name:$("pilgrim-name").value.trim(),date_of_birth:$("pilgrim-dob").value||null,nationality:$("pilgrim-nationality").value.trim(),phone:$("pilgrim-phone").value.trim(),address:$("pilgrim-address").value.trim(),passport_number:$("pilgrim-passport").value.trim(),passport_issue_date:$("pilgrim-issue").value||null,passport_expiry_date:$("pilgrim-expiry").value||null,family_members:family,document_paths:paths,status:"submitted",submitted_at:new Date().toISOString()};
+    const {error}=await client.from("pilgrim_submissions").insert(payload);if(error){status.textContent="Could not submit: "+error.message;return;}
+    $("pilgrim-document").value="";status.textContent="Thank you. Your details have been sent to Meeqan for review.";await loadPortal();
+  });
+\n  client.auth.onAuthStateChange((event) => {
     if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Choose a new password for your account.");}
   });
   loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
