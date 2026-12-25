@@ -32,19 +32,17 @@
   @media(max-width:480px){#mq-voice-launch{right:14px;bottom:14px}#mq-voice-panel{right:8px;bottom:72px;width:calc(100vw - 16px);min-height:400px}}
   @media(prefers-reduced-motion:reduce){#mq-jv-orb,#mq-jv-orb:before,#mq-jv-orb:after{animation:none!important}}
   `;
+  style.textContent += "#mq-voice-panel{height:min(650px,calc(100vh - 110px));min-height:0;overflow:hidden}#mq-jv-core{gap:7px;padding:8px 0;flex-shrink:0}#mq-jv-orb{width:62px;height:62px;font-size:24px}#mq-jv-messages{flex:1;min-height:90px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 3px} .mq-jv-msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.mq-jv-msg.user{align-self:flex-end;background:#126d7c;color:#fff}.mq-jv-msg.bot{align-self:flex-start;background:#ffffff14;border:1px solid #ffffff18;color:#effcff}#mq-jv-compose{display:flex;gap:7px;border-top:1px solid #ffffff20;padding-top:9px;flex-shrink:0}#mq-jv-input{flex:1;min-width:0;border:1px solid #6c9cad88;background:#ffffff12;color:#fff;border-radius:11px;padding:10px;font-size:13px}#mq-jv-input::placeholder{color:#a5c0cb}#mq-jv-send{border:0;background:#138b99;color:#fff;border-radius:11px;padding:10px 12px;font-weight:800}#mq-jv-foot{font-size:9px;color:#7196a9;text-align:center;padding-top:7px}@media(max-width:480px){#mq-voice-panel{height:calc(100vh - 88px);max-height:680px}}";
   document.head.appendChild(style);
   const launch=document.createElement("button");
   launch.id="mq-voice-launch";launch.type="button";launch.textContent="✦  JARVIS سے بات کریں";
   const panel=document.createElement("section");panel.id="mq-voice-panel";panel.setAttribute("aria-label","JARVIS voice assistant");
-  panel.innerHTML=`
-    <div id="mq-jv-top"><div><div id="mq-jv-title">J A R V I S</div><div id="mq-jv-sub">MEEQAN VOICE ASSISTANT</div></div><button id="mq-jv-close" type="button" aria-label="Close">×</button></div>
-    <div id="mq-jv-core"><div id="mq-jv-orb">✦</div><div id="mq-jv-state">السلام علیکم، میں JARVIS ہوں</div><div id="mq-jv-hint">بات شروع کرنے کے لیے مائیک دبائیں۔ میں سنوں گا اور آواز میں جواب دوں گا۔</div></div>
-    <div id="mq-jv-controls"><button class="mq-jv-btn primary" id="mq-jv-mic" type="button">🎙 بات کریں</button><button class="mq-jv-btn" id="mq-jv-stop" type="button">■ روکیں</button></div>
-    <div id="mq-jv-foot">صرف آواز میں گفتگو · CRM ریکارڈز تک رسائی نہیں</div>`;
+  panel.innerHTML="<div id=\"mq-jv-top\"><div><div id=\"mq-jv-title\">J A R V I S</div><div id=\"mq-jv-sub\">MEEQAN AI ASSISTANT</div></div><button id=\"mq-jv-close\" type=\"button\" aria-label=\"Close\">×</button></div>\n    <div id=\"mq-jv-core\"><div id=\"mq-jv-orb\">✦</div><div id=\"mq-jv-state\">JARVIS tayyar hai</div><div id=\"mq-jv-hint\">Roman Urdu mein likhein ya mic se bol kar baat karein.</div></div>\n    <div id=\"mq-jv-controls\"><button class=\"mq-jv-btn primary\" id=\"mq-jv-mic\" type=\"button\">🎙 Bolein</button><button class=\"mq-jv-btn\" id=\"mq-jv-stop\" type=\"button\">■ Rokein</button><button class=\"mq-jv-btn\" id=\"mq-jv-voice\" type=\"button\">🔊 Awaaz ON</button></div>\n    <div id=\"mq-jv-messages\" aria-live=\"polite\"><div class=\"mq-jv-msg bot\">Assalam-o-alaikum! Main JARVIS hoon. Aap Roman Urdu mein likh kar ya bol kar baat kar sakte hain.</div></div>\n    <form id=\"mq-jv-compose\"><input id=\"mq-jv-input\" type=\"text\" autocomplete=\"off\" placeholder=\"Roman Urdu mein message likhein...\"><button id=\"mq-jv-send\" type=\"submit\">Bhejein</button></form>\n    <div id=\"mq-jv-foot\">Sirf guftagu · CRM records ya bookings ko access nahi karta</div>";
   document.body.append(launch,panel);
-  const $=id=>panel.querySelector("#"+id),state=$("mq-jv-state"),hint=$("mq-jv-hint"),mic=$("mq-jv-mic");
+  const $=id=>panel.querySelector("#"+id),state=$("mq-jv-state"),hint=$("mq-jv-hint"),mic=$("mq-jv-mic"),messages=$("mq-jv-messages"),input=$("mq-jv-input");
   let history=[],busy=false,recognition=null,listening=false,closed=false,voiceEnabled=true;
   function mode(m,t,h){panel.classList.remove("mq-listening","mq-speaking","mq-thinking");if(m)panel.classList.add("mq-"+m);state.textContent=t;hint.textContent=h||"";}
+  function addMessage(text,who){const el=document.createElement("div");el.className="mq-jv-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
   function stopListening(){listening=false;if(recognition){try{recognition.onend=null;recognition.stop();}catch{}recognition=null;}mic.classList.remove("active");mic.textContent="🎙 بات کریں";}
   function startListening(){
     const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -68,20 +66,22 @@
     window.speechSynthesis.speak(u);
   }
   async function send(said){
-    if(!said||busy)return;stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();
-    busy=true;mode("thinking","JARVIS سمجھ رہا ہے…","");history.push({role:"user",text:said});
+    said=String(said||"").trim();if(!said||busy)return;stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();
+    busy=true;addMessage(said,"user");mode("thinking","JARVIS soch raha hai…","");history.push({role:"user",text:said});
     try{
       const session=await window.meeqanSupabase?.auth?.getSession(),token=session?.data?.session?.access_token;
       if(!token)throw new Error("پہلے CRM میں لاگ اِن کریں۔");
       const result=await window.meeqanSupabase.functions.invoke("meeqan-urdu-assistant",{body:{messages:history},headers:{Authorization:"Bearer "+token}});
       if(result.error)throw new Error(result.data?.error||"AI سے رابطہ نہیں ہو سکا۔");
       const reply=result.data?.reply;if(!reply)throw new Error(result.data?.error||"جواب موصول نہیں ہوا۔");
-      history.push({role:"model",text:reply});speak(reply);
-    }catch(e){busy=false;mode("","JARVIS سے رابطہ نہیں ہو سکا",e.message||"دوبارہ کوشش کریں۔");}
+      history.push({role:"model",text:reply});addMessage(reply,"bot");speak(reply);
+    }catch(e){busy=false;history.pop();mode("","JARVIS se rabta nahi ho saka",e.message||"Dobara koshish karein.");addMessage("Maazrat, abhi jawab nahi mil saka: "+(e.message||"dobara koshish karein."),"bot");}
   }
-  launch.addEventListener("click",()=>{closed=false;panel.classList.add("open");mode("","JARVIS تیار ہے","مائیک دبائیں، میں سن رہا ہوں۔");});
+  launch.addEventListener("click",()=>{closed=false;panel.classList.add("open");input.focus();mode("","JARVIS tayyar hai","Roman Urdu mein type karein ya mic dabayein.");});
   $("mq-jv-close").addEventListener("click",()=>{closed=true;stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();panel.classList.remove("open");});
-  mic.addEventListener("click",()=>{if(listening){stopListening();mode("","سننا روک دیا","دوبارہ بات کرنے کے لیے مائیک دبائیں۔");}else{if("speechSynthesis"in window)window.speechSynthesis.cancel();startListening();}});
+  mic.addEventListener("click",()=>{if(listening){stopListening();mode("","Sunna rok diya","Dobara baat karne ke liye mic dabayein.");}else{if("speechSynthesis"in window)window.speechSynthesis.cancel();startListening();}});
+  $("mq-jv-compose").addEventListener("submit",e=>{e.preventDefault();if(busy)return;const value=input.value;input.value="";send(value);});
+  $("mq-jv-voice").addEventListener("click",()=>{voiceEnabled=!voiceEnabled;$("mq-jv-voice").textContent=voiceEnabled?"🔊 Awaaz ON":"🔇 Awaaz OFF";if(!voiceEnabled&&"speechSynthesis"in window)window.speechSynthesis.cancel();});
   $("mq-jv-stop").addEventListener("click",()=>{stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();busy=false;mode("","JARVIS رک گیا","جب چاہیں مائیک دبا کر دوبارہ بات کریں۔");});
   document.addEventListener("visibilitychange",()=>{if(document.hidden){stopListening();if("speechSynthesis"in window)window.speechSynthesis.cancel();}});
 })();
