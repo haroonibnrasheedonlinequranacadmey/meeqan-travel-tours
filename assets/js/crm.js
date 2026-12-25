@@ -81,12 +81,30 @@ function setConnectionUI(){
   });
   $$(".sidebar-bottom").forEach(el=>el.innerHTML=`CRM Workspace<br><span>Supabase connected · ${esc(roleText)}</span>`);
 }
+function isMissingProfileActiveColumn(error){
+  const message=String(error?.message||"").toLowerCase();
+  const code=String(error?.code||"");
+  return code==="42703" || code==="PGRST204" ||
+    /could not find.*active.*column|column .*active.*does not exist|active.*schema cache/.test(message);
+}
+async function getCrmProfile(userId){
+  const readProfile=field=>supabaseClient.from("profiles")
+    .select(`id,full_name,role,${field}`).eq("id",userId).maybeSingle();
+  let result=await readProfile("active");
+  if(result.error && isMissingProfileActiveColumn(result.error)){
+    result=await readProfile("is_active");
+    if(!result.error && result.data){
+      result.data={...result.data,active:result.data.is_active};
+    }
+  }
+  return result;
+}
 async function enforceLogin(){
   if(!supabaseClient){location.replace("crm-login.html");return false}
   if(document.body.dataset.page==="login")return true;
   const {data:{session},error}=await supabaseClient.auth.getSession();
   if(error||!session){location.replace("crm-login.html");return false}
-  const {data:profile,error:profileError}=await supabaseClient.from("profiles").select("id,full_name,role,active").eq("id",session.user.id).maybeSingle();
+  const {data:profile,error:profileError}=await getCrmProfile(session.user.id);
   if(profileError){await supabaseClient.auth.signOut();location.replace("crm-login.html?error=profile");return false}
   if(!profile||profile.active===false){await supabaseClient.auth.signOut();location.replace("crm-login.html");return false}
   currentSession=session; currentProfile=profile; setConnectionUI(); return true;
@@ -104,7 +122,7 @@ async function initLogin(){
     const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
     if(b)b.disabled=false;if(error){toast(error.message||"Login failed.",true);return}
     if(!data.user){toast("Login failed. Please try again.",true);return}
-    const {data:profile,error:pe}=await supabaseClient.from("profiles").select("id,full_name,role,active").eq("id",data.user.id).maybeSingle();
+    const {data:profile,error:pe}=await getCrmProfile(data.user.id);
     if(pe){await supabaseClient.auth.signOut();toast(`CRM profile lookup failed: ${pe.message||"Unable to read profile."}`,true);return}
     if(!profile){await supabaseClient.auth.signOut();toast("Your CRM profile is not configured. Contact the administrator.",true);return}
     if(profile.active===false){await supabaseClient.auth.signOut();toast("Your CRM account is inactive.",true);return}
