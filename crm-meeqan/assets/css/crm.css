@@ -229,3 +229,81 @@ body[data-page="overview"] .health-ring:before{background:#fff;border:1px solid 
 body[data-page="overview"] .health-ring strong{color:#243d5b}
 body[data-page="overview"] .health-ring small{color:#7a8b9e}
 @media(max-width:650px){body[data-page="overview"] .analytics-grid{grid-template-columns:1fr}}
+
+
+/* Global CRM readability repair — applied consistently to every module */
+:root{
+  color-scheme:light;
+  --crm-text:#20364f;
+  --crm-heading:#172f4a;
+  --crm-muted:#52677d;
+  --crm-border:#dce6ef;
+}
+body[data-page]{
+  color:var(--crm-text)!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body[data-page] .content,
+body[data-page] .content *{
+  text-shadow:none;
+}
+body[data-page] .page-head h1,
+body[data-page] .panel h1,
+body[data-page] .panel h2,
+body[data-page] .panel h3,
+body[data-page] .panel h4,
+body[data-page] .panel-head,
+body[data-page] .panel-head h3,
+body[data-page] .analytics-head,
+body[data-page] .stat strong,
+body[data-page] .list-item strong,
+body[data-page] .modal-head h3{
+  color:var(--crm-heading)!important;
+}
+body[data-page] .page-head p,
+body[data-page] .panel p,
+body[data-page] .panel .muted,
+body[data-page] .panel-head .muted,
+body[data-page] .list-item small,
+body[data-page] .stat small,
+body[data-page] .stat-top,
+body[data-page] .empty,
+body[data-page] .analytics-head small{
+  color:var(--crm-muted)!important;
+}
+body[data-page] .stat,
+body[data-page] .panel,
+body[data-page] .analytics-panel{
+  background:#fff!important;
+  color:var(--crm-text)!important;
+  border-color:var(--crm-border)!important;
+}
+body[data-page] .stat strong{
+  font-weight:800;
+  font-size:clamp(24px,2vw,32px);
+  line-height:1.25;
+}
+body[data-page] .panel-head h3{font-weight:800;font-size:17px}
+body[data-page] .list-item{color:var(--crm-text)!important;border-color:#e7edf3!important}
+body[data-page] .list-item strong{font-size:14px;font-weight:750}
+body[data-page] th{color:#40566d!important;background:#f1f5f9!important}
+body[data-page] td{color:#263d55!important}
+body[data-page] .field label{color:#344c65!important;font-weight:750}
+body[data-page] input,
+body[data-page] select,
+body[data-page] textarea{
+  color:#20364f!important;
+  background:#fff!important;
+  border-color:#cbd9e6!important;
+}
+body[data-page] input::placeholder,
+body[data-page] textarea::placeholder{color:#718399!important;opacity:1}
+body[data-page] .btn:not(.primary):not(.danger),
+body[data-page] .icon-btn{color:#294761!important;background:#fff!important;border-color:#cbd9e6!important}
+body[data-page] .status{font-weight:800}
+body[data-page] .notice{color:#684b16}
+@media(max-width:760px){
+  body[data-page] .panel-head h3{font-size:15px}
+  body[data-page] .list-item strong{font-size:13px}
+}
