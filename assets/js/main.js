@@ -136,3 +136,11 @@ if(flightForm) flightForm.addEventListener("submit",e=>{
   const message=`Meeqan Travel & Tours — Flight Enquiry\nFrom: ${d.from}\nTo: ${d.to}\nDeparture: ${d.date}\nPassengers: ${d.passengers}`;
   submitPublicInquiry(e.currentTarget,{name:"Flight enquiry",phone:"Not provided",service:"Flight tickets",details:`From: ${d.from}; To: ${d.to}; Departure: ${d.date}; Passengers: ${d.passengers}`},message);
 });
+
+const contactForm=document.getElementById("contactForm");
+if(contactForm)contactForm.addEventListener("submit",e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.currentTarget).entries());
+  const message=`Meeqan Travel & Tours — Contact Enquiry\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email||"Not provided"}\nService: ${d.service}\nDetails: ${d.details||"Not provided"}`;
+  submitPublicInquiry(e.currentTarget,d,message);
+});
