@@ -3,15 +3,15 @@
   const client = window.meeqanSupabase;
   const $ = id => document.getElementById(id);
   const authPanel = $("auth-panel"), dashboard = $("dashboard-panel"), message = $("auth-message");
-  const loginForm = $("login-form"), registerForm = $("register-form"), resetForm = $("reset-form");
+  const loginForm = $("login-form"), registerForm = $("register-form"), resetForm = $("reset-form"), newPasswordForm = $("new-password-form");
   if (!client) { message.textContent = "Secure connection is unavailable. Please contact Meeqan."; message.className = "portal-message error"; return; }
   $("year").textContent = new Date().getFullYear();
   const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const showMessage = (text, type="") => { message.textContent = text; message.className = "portal-message" + (type ? " "+type : ""); };
   const showMode = mode => {
-    loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset";
+    loginForm.hidden = mode !== "login"; registerForm.hidden = mode !== "register"; resetForm.hidden = mode !== "reset"; newPasswordForm.hidden = mode !== "password";
     $("tab-login").classList.toggle("active", mode === "login"); $("tab-register").classList.toggle("active", mode === "register");
-    $("tab-login").parentElement.hidden = mode === "reset"; showMessage("");
+    $("tab-login").parentElement.hidden = mode === "reset" || mode === "password"; showMessage("");
   };
   $("tab-login").addEventListener("click", () => showMode("login"));
   $("tab-register").addEventListener("click", () => showMode("register"));
@@ -43,6 +43,18 @@
     busy(resetForm,false,"Send Password Reset Email");
     showMessage(error ? (error.message || "Unable to send reset email.") : "Password reset email sent. Check your inbox.", error?"error":"success");
   });
+  newPasswordForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const password=$("new-password").value, confirm=$("confirm-password").value;
+    if(password.length<8){showMessage("Use a password with at least 8 characters.","error");return;}
+    if(password!==confirm){showMessage("Passwords do not match.","error");return;}
+    busy(newPasswordForm,true,"Update Password");
+    const {error}=await client.auth.updateUser({password});
+    busy(newPasswordForm,false,"Update Password");
+    if(error){showMessage(error.message || "Unable to update password.","error");return;}
+    showMessage("Password updated successfully. Opening your customer portal…","success");
+    await loadPortal();
+  });
   $("signout-button").addEventListener("click", async () => { await client.auth.signOut(); dashboard.hidden=true;authPanel.hidden=false;showMode("login"); });
   async function loadPortal(){
     showMessage(""); const {data:{session},error:sessionError}=await client.auth.getSession();
@@ -69,7 +81,7 @@
     authPanel.hidden=true;dashboard.hidden=false;
   }
   client.auth.onAuthStateChange((event) => {
-    if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("reset");showMessage("Enter your new password in your email recovery link flow. If you need to set a new password, contact Meeqan support.");}
+    if(event==="PASSWORD_RECOVERY"){authPanel.hidden=false;dashboard.hidden=true;showMode("password");showMessage("Choose a new password for your account.");}
   });
   loadPortal().catch(error=>showMessage(error.message||"Unable to load customer portal.","error"));
 })();
