@@ -143,7 +143,7 @@ function setupMeeqanAppShell(){
   const topLeft=$(".topbar-left");
   if(topLeft&&!$("#app-shell-actions")){
     const actions=document.createElement("div");actions.id="app-shell-actions";actions.className="topbar-shell-actions";
-    actions.innerHTML='<button type="button" class="shell-action" id="back-to-apps" title="Back to app launcher">← Apps</button><button type="button" class="shell-action" id="choose-crm-background" title="Change admin background">▧ Background</button><input id="crm-background-file" type="file" accept="image/*" hidden>';
+    actions.innerHTML='<button type="button" class="shell-action" id="back-to-apps" title="Return to all apps">← All Apps</button><button type="button" class="shell-action" id="choose-crm-background" title="Change admin background">▧ Background</button><input id="crm-background-file" type="file" accept="image/*" hidden>';
     topLeft.appendChild(actions);
     $("#back-to-apps")?.addEventListener("click",()=>{if(page==="dashboard"){window.scrollTo({top:0,behavior:"smooth"});return;}location.href="dashboard.html";});
     $("#choose-crm-background")?.addEventListener("click",()=>$("#crm-background-file")?.click());
@@ -168,20 +168,20 @@ function setupMeeqanAppShell(){
     });
   }
   applyMeeqanBackground();
-  if(page==="dashboard"&&!$("#meeqan-app-launcher")){
-    const content=$(".content");const stats=$("#dashboard-stats");
-    if(content&&stats){
-      const launcher=document.createElement("section");launcher.className="app-launcher";launcher.id="meeqan-app-launcher";
-      launcher.innerHTML='<div class="launcher-head"><div><h2>Meeqan Admin App Launcher</h2><p>Choose a workspace module to open its management pages.</p></div><div class="launcher-tools"><button type="button" id="launcher-change-bg">▧ Change background</button><button type="button" id="launcher-reset-bg">↺ Reset background</button></div></div><div class="launcher-grid" id="launcher-grid"></div>';
-      content.insertBefore(launcher,stats);
-      $("#launcher-change-bg")?.addEventListener("click",()=>$("#crm-background-file")?.click());
-      $("#launcher-reset-bg")?.addEventListener("click",()=>{localStorage.removeItem("meeqan_crm_background");applyMeeqanBackground();toast("Default background restored.");});
-      const icons={dashboard:"⌂",notifications:"♧",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",staff:"♧",reports:"▥","website-content":"▧",settings:"⚙"};
-      const descriptions={dashboard:"Overview",notifications:"Alerts & updates",customers:"Customer records",inquiries:"Leads & follow-ups",bookings:"Travel reservations",packages:"Hajj & Umrah",hotels:"Hotels & rooms",flights:"Flight requests",transport:"Transfers",visas:"Visa cases",tours:"Tours & Ziyarat",payments:"Payments & invoices",staff:"Team access",reports:"Business insights","website-content":"Website pages",settings:"Preferences"};
-      const grid=$("#launcher-grid");
-      grid.innerHTML=CRM.modules.filter(([id])=>canAccessPage(id)).map(([id,label])=>'<a class="launcher-tile" href="'+id+'.html"><span class="launcher-icon">'+icons[id]+'</span><strong>'+label+'</strong><small>'+descriptions[id]+'</small></a>').join("");
-      const dashTile=grid.querySelector('[href="dashboard.html"]');if(dashTile)dashTile.addEventListener("click",e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
+  if(page==="dashboard"){
+    const content=$(".content");
+    if(!content)return;
+    let launcher=$("#meeqan-app-launcher");
+    if(!launcher){
+      content.innerHTML='<section class="app-launcher" id="meeqan-app-launcher"><div class="launcher-head"><div><h2>Meeqan Admin App Launcher</h2><p>Open any workspace from here. Every module stays inside Meeqan CRM.</p></div><div class="launcher-tools"><button type="button" id="launcher-change-bg">▧ Change background</button><button type="button" id="launcher-reset-bg">↺ Reset background</button></div></div><div class="launcher-grid" id="launcher-grid"></div></section>';
+      launcher=$("#meeqan-app-launcher");
     }
+    $("#launcher-change-bg")?.addEventListener("click",()=>$("#crm-background-file")?.click());
+    $("#launcher-reset-bg")?.addEventListener("click",()=>{localStorage.removeItem("meeqan_crm_background");applyMeeqanBackground();toast("Default background restored.");});
+    const icons={dashboard:"⌂",notifications:"♧",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎",payments:"＄",staff:"♧",reports:"▥","website-content":"▧",settings:"⚙"};
+    const descriptions={dashboard:"Overview & app home",notifications:"Alerts & updates",customers:"Customer records",inquiries:"Leads & follow-ups",bookings:"Travel reservations",packages:"Travel packages",hotels:"Hotels & rooms",flights:"Flights & ticketing",transport:"Transfers & vehicles",visas:"Visa applications",tours:"Tours & Ziyarat",payments:"Payments & invoices",staff:"Team access",reports:"Business insights","website-content":"Website pages",settings:"Preferences & security"};
+    const grid=$("#launcher-grid");
+    if(grid)grid.innerHTML=CRM.modules.filter(([id])=>canAccessPage(id)).map(([id,label])=>'<a class="launcher-tile" href="'+id+'.html" aria-label="Open '+label+'"><span class="launcher-icon">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong><small>'+(descriptions[id]||"Open module")+'</small></a>').join("");
   }
 }
 function applyMeeqanBackground(){
