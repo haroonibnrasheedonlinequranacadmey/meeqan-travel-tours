@@ -100,7 +100,8 @@ function setConnectionUI(){
     const strong=chip.querySelector("strong"); const small=chip.querySelector("small"); const avatar=chip.querySelector(".avatar");
     if(strong)strong.textContent=name; if(small)small.textContent=`Supabase connected · ${roleText}`; if(avatar)avatar.textContent=name.trim().charAt(0).toUpperCase()||"M";
   });
-  $$(".sidebar-bottom").forEach(el=>el.innerHTML=`CRM Workspace<br><span>Supabase connected · ${esc(roleText)}</span>`);
+  $(".sidebar-bottom").forEach(el=>el.innerHTML=`CRM Workspace<br><span>Supabase connected · ${esc(roleText)}</span>`);
+  $(".nav a[data-page]").forEach(link=>{link.hidden=!canAccessPage(link.dataset.page);});
 }
 async function enforceLogin(){
   if(!supabaseClient){location.replace("crm-login.html");return false}
@@ -276,6 +277,8 @@ async function initCrud(){
       closeForm();currentData=await loadRows(page);renderTable(currentData);return;
     }
     let payload=cfg.fromUi(ui);
+    if(page==="invoices" && Number(ui.paid||0)>Number(ui.total||0)){toast("Paid amount cannot exceed invoice total.",true);return;}
+    if(page==="payments" && !ui.customer && !ui.booking){toast("Link this payment to a customer or booking before saving.",true);return;}
     if(!id && page==="customers")payload.created_by=currentSession.user.id;
     if(!id && page==="bookings")payload.created_by=currentSession.user.id;
     if(!id && page==="inquiries" && role()!=="read_only")payload.assigned_to=currentSession.user.id;
