@@ -41,6 +41,12 @@ The current project is a functioning single-agency static website + Supabase-bac
 - Add customer ownership checks using auth.uid() and a verified customer-account mapping. Never trust user-editable metadata for authorization.
 - Keep passport and payment details behind authenticated access and private Storage policies.
 
+## Current feature-branch additions (2026-12-25)
+- `crm-meeqan/quotations.html`, `invoices.html`, `expenses.html`, `suppliers.html`, and `supplier-transactions.html` added with shared CRUD engine.
+- Finance pages use existing database tables and link customers, bookings, and suppliers through dropdown selectors.
+- Accounts role can access finance modules; Staff role cannot access finance modules; only Admin can delete records.
+- A GitHub Actions workflow was added to run Node syntax checks for CRM and portal JavaScript when the branch workflow is enabled.
+
 ## Delivery plan
 ### Phase 0 — Audit & baseline (this document)
 Complete before production schema changes.
@@ -51,11 +57,11 @@ Customer identity mapping, customer portal login/register/reset pages, own-profi
 ### Phase 2 — Booking operations
 Improve booking lifecycle, passengers, itinerary, tickets/PNR, vouchers, Hajj/Umrah group handling, and service-provider confirmation.
 
-### Phase 3 — Finance ERP
-Add expenses, supplier ledger/payables, refunds, commissions, multi-currency accounting, booking-level cost/profit, invoices and receipts.
+### Phase 3 — Finance ERP (first admin modules implemented)
+The feature branch now includes admin CRUD pages for quotations, invoices, expenses, suppliers and supplier ledger, with customer/supplier/booking selectors, multi-currency fields, role restrictions, and database-aligned status options. Payments were aligned to the actual payment schema. Remaining: line-item editors for quotations/invoices, payment-to-invoice allocation, receipt/PDF generation, supplier balance reconciliation, exchange-rate history, commissions, and booking-level profit reporting.
 
 ### Phase 4 — Staff operations & automation
-Fine-grained roles/permissions, task assignment, reminders, WhatsApp/email integration, notifications, audit trail and reporting.
+Fine-grained roles/permissions, task assignment, reminders, WhatsApp/email integration, notifications, audit trail and reporting. Finance pages are restricted in the frontend to Admin and Accounts roles; staff navigation is hidden for these modules. Database RLS remains the enforcement boundary.
 
 ### Phase 5 — Production readiness
 Backup/restore drill, auth/email testing, RLS negative tests, mobile/PWA, accessibility, performance and deployment verification.
