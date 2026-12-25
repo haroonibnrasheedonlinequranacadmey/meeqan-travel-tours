@@ -296,13 +296,14 @@ jobs:
           proof = Path('supabase/migrations/20261226200000_pilgrim_payment_proof_submissions.sql').read_text(encoding='utf-8')
           booking_fk = Path('supabase/migrations/20261226201500_customer_portal_booking_fk.sql').read_text(encoding='utf-8')
           review_lock = Path('supabase/migrations/20261226203000_lock_pilgrim_review_metadata.sql').read_text(encoding='utf-8')
+          trip_lock = Path('supabase/migrations/20261226204500_restrict_deletion_of_linked_pilgrim_booking.sql').read_text(encoding='utf-8')
           for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
           for item in ['pilgrim_submissions','pilgrim_payment_submissions','activate-pilgrim-portal','payment-proof-form','Print / Save PDF']:
               if item not in portal_js:
                   raise SystemExit('Customer portal workflow missing: ' + item)
-          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
+          for item in ['pilgrim-review-rows','pilgrim-payment-rows','invite-booking','link-booking','invite-expiry','link-expiry','data-pbooking','linked-rows']:
               if item not in admin:
                   raise SystemExit('Admin pilgrim workspace missing: ' + item)
           for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions','booking_id:bookingId','link-expiry']:
@@ -330,6 +331,8 @@ jobs:
                   raise SystemExit('Payment proof RLS workflow missing: ' + item)
           if 'customer_accounts_booking_id_fkey' not in booking_fk:
               raise SystemExit('Portal booking foreign-key integrity missing')
+          if 'on delete restrict' not in trip_lock.lower():
+              raise SystemExit('Linked pilgrim trip must not be deleted while access is assigned')
           if 'win.opener=null' not in portal_js:
               raise SystemExit('Voucher print popup must open safely and reliably')
           if 'drop policy if exists pilgrim_submissions_customer_update' not in review_lock:
