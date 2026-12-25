@@ -5,7 +5,7 @@ const CRM = {
   modules: [
     ["overview","Dashboard Overview"],["notifications","Notifications"],["customers","Customers"],
     ["inquiries","Inquiries & Leads"],["bookings","Bookings"],["travel-operations","Travel Operations"],["customer-accounts","Customer Portal Accounts"],["packages","Packages"],
-    ["hotels","Hotels"],["flights","Flights & Ticketing"],["transport","Transport"],
+    ["hotels","Hotels"],["flights","Flights & Ticketing"],["ticketing","Ticket Groups & Sales"],["transport","Transport"],
     ["visas","Visa Management"],["tours","Tours & Ziyarat"],["payments","Payments & Invoices"],
     ["suppliers","Suppliers"],["vouchers","Voucher Management"],["quotations","Quotations"],["quotation-items","Quotation Items"],["invoices","Invoices"],["invoice-items","Invoice Items"],["expenses","Expenses"],["supplier-transactions","Supplier Ledger"],["staff","Staff Management"],["reports","Reports & Analytics"],["website-content","Website Content"],
     ["settings","Settings"]
@@ -89,13 +89,13 @@ function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
   if(role()==="staff")return !["staff","customer-accounts","payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports"].includes(page);
-  if(role()==="accounts")return ["dashboard","overview","payments","vouchers","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","vouchers","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions","reports","ticketing"].includes(page);
   return false;
 }
 function canWrite(page){
   const currentRole=role();
   if(page==="staff") return currentRole==="admin";
-  if(["customers","inquiries","bookings","packages","hotels","flights","transport","visas","tours","website-content","vouchers"].includes(page)) return ["admin","staff"].includes(currentRole);
+  if(["customers","inquiries","bookings","packages","hotels","flights","ticketing","transport","visas","tours","website-content","vouchers"].includes(page)) return ["admin","staff"].includes(currentRole);
   if(["payments","quotations","quotation-items","invoices","invoice-items","expenses","suppliers","supplier-transactions"].includes(page)) return ["admin","accounts"].includes(currentRole);
   return false;
 }
@@ -171,7 +171,7 @@ function setupMeeqanAppShell(){
  if(page==="dashboard"){
   const content=$(".content");if(!content)return;
   content.innerHTML='<section class="dashboard-overview"><div class="dashboard-welcome"><div><div class="eyebrow">MEEQAN TRAVEL & TOURS · LIVE OVERVIEW</div><h1>Business Dashboard</h1><p>Your operations at a glance. Live data from your Meeqan CRM.</p></div><span class="live-pill"><i></i> LIVE DATABASE</span></div><section class="grid stats" id="dashboard-stats"><article class="stat stat-glow"><strong>…</strong><small>Loading live data</small></article></section><section class="analytics-grid"><article class="analytics-panel"><div class="analytics-head"><span>Business Activity</span><small>Live database overview</small></div><div class="activity-bars" id="activity-bars"></div></article><article class="analytics-panel"><div class="analytics-head"><span>Quick Health</span><small>Current</small></div><div class="quick-health" id="quick-health"></div></article></section></section><section class="launcher-screen" id="meeqan-app-launcher"><div class="launcher-heading"><div><div class="eyebrow">WORKSPACE</div><h2>Management Center</h2><p>Choose an app to open its complete workspace.</p></div><span class="launcher-count" id="launcher-count"></span></div><div class="launcher-grid" id="launcher-grid"></div></section>';
-  const icons={overview:"▥",notifications:"♢",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",transport:"⇄",visas:"▤",tours:"◎","customer-accounts":"◎",payments:"＄",vouchers:"▤",quotations:"▧","quotation-items":"☷",invoices:"▤","invoice-items":"☷",expenses:"↘",suppliers:"♙","supplier-transactions":"⇄",staff:"♧",reports:"▤","website-content":"▧",settings:"⚙"};
+  const icons={overview:"▥",notifications:"♢",customers:"♙",inquiries:"✉",bookings:"▣",packages:"◇",hotels:"⌂",flights:"✈",ticketing:"🎟",transport:"⇄",visas:"▤",tours:"◎","customer-accounts":"◎",payments:"＄",vouchers:"▤",quotations:"▧","quotation-items":"☷",invoices:"▤","invoice-items":"☷",expenses:"↘",suppliers:"♙","supplier-transactions":"⇄",staff:"♧",reports:"▤","website-content":"▧",settings:"⚙"};
   const availableModules=CRM.modules.filter(([id])=>canAccessPage(id));const grid=$("#launcher-grid");if(grid)grid.innerHTML=availableModules.map(([id,label],i)=>'<a class="launcher-tile" href="'+(id==="overview"?"overview.html":id+".html")+'" aria-label="Open '+label+'"><span class="launcher-icon icon-tone-'+(i%6)+'">'+(icons[id]||"▦")+'</span><strong>'+label+'</strong></a>').join("");if($("#launcher-count"))$("#launcher-count").textContent=availableModules.length+" APPS";
  }
 }
