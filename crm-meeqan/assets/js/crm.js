@@ -317,7 +317,7 @@ async function initReports(){
   const visaPipeline=(visas.data||[]).filter(x=>!["approved","rejected"].includes(String(x.application_status||x.status||"not_started").toLowerCase())).length;
   const stats=[["Revenue",`PKR ${revenue.toLocaleString("en-PK")}`,"Live paid payments"],["Bookings",bookings.data?.length||0,"Live booking records"],["Lead conversion",`${conversion}%`,"Converted inquiries"],["Visa pipeline",visaPipeline,"Open visa applications"]];
   const grid=$(".stats");if(grid)grid.innerHTML=stats.map(s=>`<div class="stat"><div class="stat-top">${s[0]}</div><strong>${s[1]}</strong><small>${s[2]}</small></div>`).join("");
-  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true});
+  const staffResult=await supabaseClient.from("profiles").select("id",{count:"exact",head:true}).eq("active",true).in("role",["staff","accounts"]);
   if(staffResult.error)throw staffResult.error;
   const panel=$(".panel");if(panel)panel.innerHTML=`<div class="panel-head"><h3>Live business reports</h3><span class="muted">Updated from Supabase</span></div>
   <div class="list">
@@ -500,11 +500,11 @@ async function initDashboard(){
   // Paint the charts immediately so they never remain empty while database requests run.
   drawBars(resources.map(()=>0));drawHealth(0,0);
   if(box)box.innerHTML=resources.map(([table,label,icon])=>'<div class="stat stat-glow"><div class="stat-top"><span>Total '+label+'</span><span class="stat-icon">'+icon+'</span></div><strong>…</strong><small>Loading live data</small></div>').join("");
-  const count=async table=>{
-    try{const r=await supabaseClient.from(table).select("id",{count:"exact",head:true});return {count:r.count??0,error:r.error||null};}
+  const count=async (table,query)=>{
+    try{let q=supabaseClient.from(table).select("id",{count:"exact",head:true});if(query)q=query(q);const r=await q;return {count:r.count??0,error:r.error||null};}
     catch(error){return {count:0,error};}
   };
-  const [results,staffResult]=await Promise.all([Promise.all(resources.map(([table])=>count(table))),count("profiles")]);
+  const [results,staffResult]=await Promise.all([Promise.all(resources.map(([table])=>count(table))),count("profiles",q=>q.eq("active",true).in("role",["staff","accounts"]))]);
   const values=results.map(r=>r.count||0);
   drawBars(values);drawHealth(values[0]||0,staffResult.count||0);
   if(box)box.innerHTML=resources.map(([table,label,icon],i)=>'<div class="stat stat-glow glow-'+(i%4)+'"><div class="stat-top"><span>Total '+label+'</span><span class="stat-icon">'+icon+'</span></div><strong>'+(results[i].count||0)+'</strong><small>Live Supabase data</small></div>').join("");
