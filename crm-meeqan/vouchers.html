@@ -19,6 +19,12 @@
 <div class="field"><label for="v-customer-name">Customer name *</label><input id="v-customer-name" required maxlength="160"></div>
 <div class="field"><label for="v-phone">Customer phone / WhatsApp</label><input id="v-phone" type="tel" maxlength="40"></div>
 <div class="field"><label for="v-type">Voucher type *</label><select id="v-type" required><option>Hotel</option><option>Flight/Ticket</option><option>Transport</option><option>Umrah Package</option><option>Tour/Ziyarat</option><option>Other</option></select></div>
+<div class="field"><label for="v-group-name">Group name</label><input id="v-group-name" maxlength="160" placeholder="Umrah group / batch"></div>
+<div class="field"><label for="v-family-head">Family head</label><input id="v-family-head" maxlength="160"></div>
+<div class="field"><label for="v-branch">Branch</label><input id="v-branch" maxlength="120"></div>
+<div class="field"><label for="v-visa-company">Visa company / Shirkah</label><input id="v-visa-company" maxlength="160"></div>
+<div class="field"><label for="v-makkah-hotel">Makkah hotel</label><select id="v-makkah-hotel"><option value="">Select hotel</option></select></div>
+<div class="field"><label for="v-madinah-hotel">Madinah hotel</label><select id="v-madinah-hotel"><option value="">Select hotel</option></select></div>
 <div class="field"><label for="v-service">Service / package details</label><input id="v-service" maxlength="180" placeholder="e.g. 5 nights Makkah hotel"></div>
 <div class="field"><label for="v-supplier">Supplier / Hotel / Airline</label><input id="v-supplier" maxlength="160"></div>
 <div class="field"><label for="v-reference">Supplier booking reference / PNR</label><input id="v-reference" maxlength="100"></div>
@@ -39,7 +45,7 @@
 <div class="field"><label for="v-room">Room / Vehicle / Seat details</label><input id="v-room" maxlength="180"></div>
 <div class="field"><label for="v-currency">Currency</label><select id="v-currency"><option>PKR</option><option>SAR</option><option>USD</option><option>AED</option><option>GBP</option><option>EUR</option></select></div>
 <div class="field"><label for="v-amount">Total amount</label><input id="v-amount" type="number" min="0" step="0.01" value="0"></div>
-<div class="field"><label for="v-status">Voucher status</label><select id="v-status"><option>Pending</option><option>Confirmed</option><option>Cancelled</option><option>Used</option><option>Expired</option></select></div>
+<div class="field"><label for="v-status">Voucher status</label><select id="v-status"><option>Draft</option><option>Final</option><option>Void</option><option>Pending</option><option>Confirmed</option><option>Cancelled</option><option>Used</option><option>Expired</option></select></div>
 <div class="field full"><label for="v-notes">Notes / instructions</label><textarea id="v-notes" rows="2"></textarea></div>
 <div class="field full"><label for="v-terms">Terms & conditions</label><textarea id="v-terms" rows="3" placeholder="Supplier conditions, check-in rules, cancellation terms…"></textarea></div>
 </div><div class="modal-foot"><button type="button" class="btn" id="voucher-cancel">Cancel</button><button type="submit" class="btn primary">Save Voucher</button></div></form></div></div>
