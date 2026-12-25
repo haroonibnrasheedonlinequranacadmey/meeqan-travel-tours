@@ -40,8 +40,8 @@ const PAGE_MAP = {
     toUi:r=>({id:r.id,code:shortId(r.id,"TOUR"),name:r.name||"",destination:r.destination||"",date:dateOnly(r.start_date),capacity:r.capacity||0,status:r.status||"Planned",description:r.description||""}),
     fromUi:o=>({name:o.name,destination:o.destination||null,start_date:o.date||null,capacity:Number(o.capacity||0),status:o.status||"Planned",description:o.description||null})},
   payments: {table:"payments", singular:"Payment", order:"created_at",
-    toUi:r=>({id:r.id,code:shortId(r.id,"PAY"),reference:r.reference_number||r.reference||"",customer:r.customer_id||"",customerName:r.customer_display||r.customer||"",booking:r.booking_id||"",bookingName:r.booking_display||"",amount:Number(r.amount||0),currency:r.currency||"PKR",method:r.payment_method||"",date:dateOnly(r.payment_date||r.due),status:({pending:"Pending",verified:"Verified",rejected:"Rejected",refunded:"Refunded"})[String(r.status||"pending").toLowerCase()]||r.status||"Pending",notes:r.notes||""}),
-    fromUi:o=>({customer_id:o.customer||null,booking_id:o.booking||null,reference_number:o.reference||null,reference:o.reference||null,amount:Number(o.amount||0),currency:o.currency||"PKR",payment_method:o.method||null,payment_date:o.date||undefined,due:o.date||null,status:({"Pending":"pending","Verified":"verified","Rejected":"rejected","Refunded":"refunded"})[o.status]||"pending",notes:o.notes||null,recorded_by:currentSession?.user?.id})},
+    toUi:r=>({id:r.id,code:shortId(r.id,"PAY"),reference:r.reference_number||r.reference||"",customer:r.customer_id||"",customerName:r.customer_display||r.customer||"",invoice:r.invoice_id||"",invoiceName:r.invoice_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",amount:Number(r.amount||0),currency:r.currency||"PKR",method:r.payment_method||"",date:dateOnly(r.payment_date||r.due),status:({pending:"Pending",verified:"Verified",rejected:"Rejected",refunded:"Refunded"})[String(r.status||"pending").toLowerCase()]||r.status||"Pending",notes:r.notes||""}),
+    fromUi:o=>({invoice_id:o.invoice||null,customer_id:o.customer||null,booking_id:o.booking||null,reference_number:o.reference||null,reference:o.reference||null,amount:Number(o.amount||0),currency:o.currency||"PKR",payment_method:o.method||null,payment_date:o.date||undefined,due:o.date||null,status:({"Pending":"pending","Verified":"verified","Rejected":"rejected","Refunded":"refunded"})[o.status]||"pending",notes:o.notes||null,recorded_by:currentSession?.user?.id})},
 
   quotations: {table:"quotations", singular:"Quotation", order:"created_at",
     toUi:r=>({id:r.id,code:r.quotation_number,customer:r.customer_id||"",customerName:r.customer_display||"",booking:r.booking_id||"",bookingName:r.booking_display||"",issue:dateOnly(r.issue_date),valid:dateOnly(r.valid_until),status:r.status||"draft",currency:r.currency||"PKR",subtotal:Number(r.subtotal||0),discount:Number(r.discount||0),tax:Number(r.tax||0),total:Number(r.total||0),notes:r.notes||""}),
@@ -191,7 +191,7 @@ async function loadRows(page){
     if(customers.error||suppliers.error||bookings.error)throw customers.error||suppliers.error||bookings.error;
     const [quotations,invoices]=await Promise.all([
       ["quotation-items"].includes(page)?supabaseClient.from("quotations").select("id,quotation_number"):Promise.resolve({data:[],error:null}),
-      ["invoice-items"].includes(page)?supabaseClient.from("invoices").select("id,invoice_number"):Promise.resolve({data:[],error:null})
+      ["invoice-items","payments"].includes(page)?supabaseClient.from("invoices").select("id,invoice_number"):Promise.resolve({data:[],error:null})
     ]);
     if(quotations.error||invoices.error)throw quotations.error||invoices.error;
     const cm=new Map((customers.data||[]).map(x=>[x.id,x.full_name||x.name||"Customer"]));
@@ -199,7 +199,7 @@ async function loadRows(page){
     const bm=new Map((bookings.data||[]).map(x=>[x.id,x.booking_number||x.customer||"Booking"]));
     const qm=new Map((quotations.data||[]).map(x=>[x.id,x.quotation_number||"Quotation"]));
     const im=new Map((invoices.data||[]).map(x=>[x.id,x.invoice_number||"Invoice"]));
-    sourceRows=sourceRows.map(x=>({...x,customer_display:cm.get(x.customer_id)||x.customer||"",supplier_display:sm.get(x.supplier_id)||"",booking_display:bm.get(x.booking_id)||"",parent_display:page==="quotation-items"?(qm.get(x.quotation_id)||""):(im.get(x.invoice_id)||"")}));
+    sourceRows=sourceRows.map(x=>({...x,customer_display:cm.get(x.customer_id)||x.customer||"",supplier_display:sm.get(x.supplier_id)||"",booking_display:bm.get(x.booking_id)||"",parent_display:page==="quotation-items"?(qm.get(x.quotation_id)||""):(im.get(x.invoice_id)||""),invoice_display:im.get(x.invoice_id)||""}));
   }
   const rows=sourceRows.slice().sort((a,b)=>{
     const av=a?.[cfg.order]||a?.updated_at||a?.created_at||"";
@@ -292,7 +292,7 @@ async function initCrud(){
     }
     let payload=cfg.fromUi(ui);
     if(page==="invoices" && Number(ui.paid||0)>Number(ui.total||0)){toast("Paid amount cannot exceed invoice total.",true);return;}
-    if(page==="payments" && !ui.customer && !ui.booking){toast("Link this payment to a customer or booking before saving.",true);return;}
+    if(page==="payments" && !ui.customer && !ui.booking && !ui.invoice){toast("Link this payment to an invoice, customer or booking before saving.",true);return;}
     if(!id && page==="customers")payload.created_by=currentSession.user.id;
     if(!id && page==="bookings")payload.created_by=currentSession.user.id;
     if(!id && page==="inquiries" && role()!=="read_only")payload.assigned_to=currentSession.user.id;
