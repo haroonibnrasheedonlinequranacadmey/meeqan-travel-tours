@@ -302,13 +302,13 @@ jobs:
           for item in ['pilgrim-details-form','payment-proof-form','voucher-list','booking-list','proof-file','travel-document-list']:
               if item not in portal:
                   raise SystemExit('Customer portal UI missing: ' + item)
-          for item in ['pilgrim_submissions','pilgrim_payment_submissions','pilgrim_travel_documents','activate-pilgrim-portal','payment-proof-form','travel-document-list','Print / Save PDF']:
+          for item in ['pilgrim_submissions','pilgrim_payment_submissions','pilgrim_travel_documents','activate-pilgrim-portal','payment-proof-form','travel-document-list','travelDocsRes','Print / Save PDF']:
               if item not in portal_js:
                   raise SystemExit('Customer portal workflow missing: ' + item)
           for item in ['pilgrim-review-rows','pilgrim-payment-rows','travel-doc-user','travel-doc-booking','travel-doc-file','travel-doc-upload','travel-doc-rows','invite-booking','link-booking','invite-expiry','link-expiry','linked-rows']:
               if item not in admin:
                   raise SystemExit('Admin pilgrim workspace missing: ' + item)
-          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_submissions','booking_id:bookingId','link-expiry','data-pbooking']:
+          for item in ['admin-invite-pilgrim','admin-list-customer-links','admin-update-pilgrim-access','pilgrim_payment_submissions','pilgrim_travel_documents','pilgrim_submissions','booking_id:bookingId','link-expiry','data-pbooking','userId+\"/\"+bookingId+\"/\"+visibility']:
               if item not in admin_js:
                   raise SystemExit('Admin review/access workflow missing: ' + item)
           for item in ['profile.role!=="admin"','bookingId','!uuid.test(bookingId)','Choose a future portal expiry date','status:"invited"']:
