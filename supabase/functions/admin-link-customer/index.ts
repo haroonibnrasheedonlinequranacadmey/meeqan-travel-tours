@@ -54,11 +54,11 @@ Deno.serve(async (req: Request) => {
   const userId = String(body.user_id || "").trim();
   const customerId = String(body.customer_id || "").trim();
   const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
-  if (!uuid.test(userId) || !uuid.test(customerId)) {
+  if (!uuid.test(userId) || !uuid.test(customerId) || (bookingId && !uuid.test(bookingId))) {
     return json({ error: "A valid portal user ID and CRM customer ID are required." }, 400);
   }
 
-  const { data: authUser, error: userError } = await adminClient.auth.admin.getUserById(userId);
+  if (!expiry || !Number.isFinite(expiry.getTime()) || expiry.getTime() <= Date.now()) return json({ error: "Choose a future portal expiry date. Pilgrim access must be temporary." }, 400);\n\n  const { data: authUser, error: userError } = await adminClient.auth.admin.getUserById(userId);
   if (userError || !authUser?.user || authUser.user.deleted_at) {
     return json({ error: "The customer portal account does not exist or is deleted." }, 404);
   }
@@ -68,7 +68,7 @@ Deno.serve(async (req: Request) => {
   if (customerError) return json({ error: "Unable to verify the CRM customer record." }, 500);
   if (!customer) return json({ error: "The selected CRM customer record was not found." }, 404);
 
-  const { data: existingUserLink, error: userLinkError } = await adminClient
+  if (bookingId) {\n    const { data: booking, error: bookingError } = await adminClient.from("bookings").select("id,customer_id").eq("id", bookingId).maybeSingle();\n    if (bookingError) return json({ error: "Unable to verify the selected booking." }, 500);\n    if (!booking || booking.customer_id !== customerId) return json({ error: "The selected booking does not belong to this customer." }, 400);\n  }\n\n  const { data: existingUserLink, error: userLinkError } = await adminClient
     .from("customer_accounts").select("user_id, customer_id").eq("user_id", userId).maybeSingle();
   if (userLinkError) return json({ error: "Unable to check existing customer account links." }, 500);
   if (existingUserLink) {
