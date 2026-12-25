@@ -81,8 +81,8 @@ function toast(msg,error=false){
 function role(){return String(currentProfile?.role||"").toLowerCase()}
 function canAccessPage(page){
   if(role()==="admin")return true;
-  if(role()==="staff")return page!=="staff";
-  if(role()==="accounts")return ["dashboard","overview","payments"].includes(page);
+  if(role()==="staff")return page!=="staff" && !["quotations","invoices","expenses","suppliers","supplier-transactions"].includes(page);
+  if(role()==="accounts")return ["dashboard","overview","payments","quotations","invoices","expenses","suppliers","supplier-transactions","reports"].includes(page);
   return false;
 }
 function canWrite(page){
