@@ -361,7 +361,7 @@ async function initReports(){
   <div class="list">
     <div class="list-item"><span><strong>Bookings by date / service</strong><small>${bookings.data?.length||0} total bookings across ${new Set((bookings.data||[]).map(x=>x.service_type)).size} services</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Revenue and outstanding balances</strong><small>Paid PKR ${revenue.toLocaleString("en-PK")} · Outstanding PKR ${outstanding.toLocaleString("en-PK")}</small></span><span class="status completed">Live</span></div>
-    <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>x.status==="Converted").length} converted · ${(inquiries.data||[]).filter(x=>x.follow_up_date).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
+    <div class="list-item"><span><strong>Inquiry conversion and follow-ups</strong><small>${(inquiries.data||[]).filter(x=>String(x.status||"").toLowerCase()==="confirmed").length} confirmed · ${(inquiries.data||[]).filter(x=>x.follow_up_date).length} with follow-up dates</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Visa application status</strong><small>${visaPipeline} applications currently open</small></span><span class="status completed">Live</span></div>
     <div class="list-item"><span><strong>Staff activity and workload</strong><small>${(await supabaseClient.from("profiles").select("id",{count:"exact",head:true})).count||0} staff profiles configured</small></span><span class="status completed">Live</span></div>
   </div>`;
