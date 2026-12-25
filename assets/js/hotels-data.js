@@ -53,7 +53,21 @@ window.MEEQAN_HOTELS = [
     "distance": "Approx. 500 m",
     "location": "Ibrahim Khalil Road",
     "slug": "arfat-golden-rushd",
-    "image": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=85"
+    "image": "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-4-1.jpg",
+    "photoVerified": true,
+    "photoSource": "https://meezabgroup.com/hotels/arfat-golden-rushd/",
+    "gallery": [
+      "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-4-1.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-5.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/ARFAT-GOLDEN-RUSHD-3-1.jpg",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/WhatsApp-Image-2025-10-28-at-12.22.58-PM-1024x576.webp",
+      "https://meezabgroup.com/wp-content/uploads/2026/09/f5273f9a-1d92-4e7a-9a85-1227108bc7fb-1024x1024.webp"
+    ],
+    "description": "Arfat Golden Rushd Hotel offers accommodation in Makkah on Ibrahim Khalil Road, with essential facilities for pilgrims and visitors.",
+    "checkIn": "After 4:00 PM",
+    "checkOut": "Before 12:00 PM",
+    "cancellation": "Not specified on the source page — confirm the applicable terms before payment.",
+    "documents": "Passport copy with the request"
   },
   {
     "name": "Diwan Al Bait",
