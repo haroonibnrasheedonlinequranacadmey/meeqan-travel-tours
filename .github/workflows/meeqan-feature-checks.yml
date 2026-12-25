@@ -145,9 +145,34 @@ jobs:
           for guard in ['new Set(selected)', 'voucher.guest_count', 'voucher.booking_id', 'assigned_by:session.user.id', 'result.data.length!==payload.length']:
               if guard not in js:
                   raise SystemExit('Passenger assignment safeguard is missing: ' + guard)
-          if 'db.from("voucher_passengers").insert(payload)' not in js:
-              raise SystemExit('Batch passenger assignment insert is missing')
-          print('Multi-passenger assignment UI, duplicate, booking-link and guest-capacity checks verified.')
+          if 'db.rpc("assign_voucher_passengers"' not in js:
+              raise SystemExit('Transactional server-side passenger assignment RPC is missing')
+          if 'db.from("voucher_passengers").insert(payload)' in js:
+              raise SystemExit('Client must not write voucher passenger assignments directly')
+          migration = Path('supabase/migrations/20261225172520_make_voucher_capacity_concurrency_safe.sql').read_text(encoding='utf-8')
+          for guard in ['assigned_guest_count', 'private.guard_voucher_passenger_assignment', 'private.release_voucher_passenger_capacity', 'for update']:
+              if guard not in migration:
+                  raise SystemExit('Server-side capacity migration is missing: ' + guard)
+          print('Transactional passenger assignment RPC, booking validation and atomic capacity guard verified.')
+          PY
+      - name: Verify Storage buckets and admin-only business logo upload
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('crm-meeqan/settings.html').read_text(encoding='utf-8')
+          js = Path('crm-meeqan/assets/js/settings-profile.js').read_text(encoding='utf-8')
+          migration = Path('supabase/migrations/20261225172435_secure_voucher_assignment_and_storage.sql').read_text(encoding='utf-8')
+          for item in ['business-logo-file','business-logo-preview','business-logo-message']:
+              if 'id="' + item + '"' not in html:
+                  raise SystemExit('Business logo UI is missing: ' + item)
+          for guard in ['meeqan-brand-assets','crypto.randomUUID()','file.size>5*1024*1024','data.role!=="admin"','db.storage.from("meeqan-brand-assets").upload']:
+              if guard not in js:
+                  raise SystemExit('Business logo upload safeguard missing: ' + guard)
+          if "'meeqan-private-documents', 'meeqan-private-documents', false" not in migration:
+              raise SystemExit('Private documents bucket is missing or not private')
+          if 'meeqan_brand_admin_insert' not in migration or 'meeqan_private_docs_insert' not in migration:
+              raise SystemExit('Storage upload RLS policies are missing')
+          print('Admin-only public logo upload and private staff document bucket policies verified.')
           PY
       - name: Verify public CMS loader cache version
         run: |
