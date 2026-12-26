@@ -180,3 +180,14 @@ document.querySelectorAll("form[data-inquiry-form]").forEach(form=>{
   script.dataset.meeqanPublicCms = "true";
   document.head.appendChild(script);
 })();
+
+
+// Load the shared WhatsApp chat popup across public pages that use this frontend bundle.
+(function loadMeeqanWhatsAppWidget(){
+  if(document.querySelector('script[data-meeqan-wa-widget]')) return;
+  const script=document.createElement("script");
+  script.src="assets/js/whatsapp-chat.js?v=20261226.1";
+  script.defer=true;
+  script.dataset.meeqanWaWidget="true";
+  document.body.appendChild(script);
+})();
