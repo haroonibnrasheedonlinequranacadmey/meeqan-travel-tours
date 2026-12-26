@@ -144,3 +144,14 @@ if(contactForm)contactForm.addEventListener("submit",e=>{
   const message=`Meeqan Travel & Tours — Contact Enquiry\nName: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email||"Not provided"}\nService: ${d.service}\nDetails: ${d.details||"Not provided"}`;
   submitPublicInquiry(e.currentTarget,d,message);
 });
+
+
+// Load the shared WhatsApp chat widget on public pages using this frontend bundle.
+(function loadMeeqanWhatsAppWidget(){
+  if(document.querySelector('script[data-meeqan-wa-widget]')) return;
+  const script=document.createElement("script");
+  script.src="assets/js/whatsapp-chat.js?v=20261226.1";
+  script.defer=true;
+  script.dataset.meeqanWaWidget="true";
+  document.body.appendChild(script);
+})();
